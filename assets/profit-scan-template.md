@@ -1,40 +1,37 @@
-# Квартальный скан прибыли: <квартал, год>
+# Profit Scan: Quarterly Review [Q# YYYY]
 
-Сроки: проводится раз в квартал, занимает один рабочий день владельца и одного аналитика. Результат пишется в `.agent/PROFIT-SCAN.md`.
+**Operating Lead:** Department I (Profit Office) · **Stage:** [growth | scale | enterprise]
 
-## 1. Уравнение прибыли
-- Цена (средняя реальная, после скидок): <…>
-- Переменные затраты на единицу: <…>
-- Объём: <…>
-- Постоянные затраты: <…>
-- Прибыль за квартал и отклонение от плана (PVM-мост): <…>
+---
 
-## 2. Маржа по уровням
-- CM1 (после переменных): <…>
-- CM2 (после прямых затрат на сегмент): <…>
-- CM3 (после распределённых постоянных): <…>
-- Сегменты с отрицательным CM2: <…>
+## 1. Value Chain Profit Pool Mapping
 
-## 3. Кэш
-- Runway и 13-недельный прогноз: <…>
-- Оборотный капитал (дебиторка, запасы, кредиторка): <…>
+- **Industry Stack:** Where do gross margins concentrate along the value chain?
+- **Profit Migration:** Which segments are experiencing margin compression vs pricing power?
 
-## 4. Ограничение
-- Текущее ограничение по лестнице (деньги → внимание владельца → мощности → спрос → дистрибуция → таланты → регулирование → технология → политика и мышление): <…>
-- Что его пробивает и сколько это стоит: <…>
+---
 
-## 5. Тест «10 клиентов за 30 дней»
-- Сколько клиентов готовы заплатить за решение текущей проблемы в течение 30 дней: <…>
-- Уровень доказательств по главной гипотезе: <L0–L5>
+## 2. Inefficiency & Disruption Scans
 
-## 6. Новые ниши и ставки
-- Лучшие три по скорингу (`opportunity_score.py`) и их устойчивость: <…>
-- Какие отклонены фильтром и почему: <…>
+- **Opaque Pricing & Intermediary Friction:** Where is value captured without corresponding delivery?
+- **High-ACV Manual Workflows:** Which workflows can be automated with 10x ROI?
+- **Unserved Customer Demand:** Who is priced out or over-served by bloated legacy incumbents?
 
-## 7. Решения на следующий квартал
-| Решение | Рычаг | Эффект P10/P50/P90 | Стоимость проверки | Владелец | Триггер пересмотра |
-|---|---|---|---|---|---|
-| <…> | <…> | <…> | <…> | <…> | <…> |
+---
 
-## 8. Допущения, требующие проверки
-- <…>
+## 3. High-Conviction Bets (Ranked by Opportunity Score)
+
+Run `python3 scripts/opportunity_score.py --input assets/opps.json`:
+
+| Rank | Opportunity / Thesis | Lever | P50 Δ Profit | Score | Owner | Stop-Loss Deadline |
+|---|---|---|---|---|---|---|
+| 1 | [Thesis 1] | [Lever] | $___ | ___ | [Name] | YYYY-MM-DD |
+| 2 | [Thesis 2] | [Lever] | $___ | ___ | [Name] | YYYY-MM-DD |
+| 3 | [Thesis 3] | [Lever] | $___ | ___ | [Name] | YYYY-MM-DD |
+
+---
+
+## 4. Immediate Validation Plan (7–14 Days)
+
+- **The 10-Customer Test:** Can we manually secure 10 paying commitments in 30 days without custom code?
+- **Capital Committed:** $___

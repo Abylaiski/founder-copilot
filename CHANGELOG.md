@@ -1,99 +1,81 @@
 # CHANGELOG
 
-Автор навыка: Abylaiski, https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
+**Author:** Abylaiski · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
 ## 5.2
 
-- Интегрированы четыре высокоэффективных фреймворка аллокации капитала и принятия решений (High-ROI / Asymmetric Payoff):
-  1. **Net Burn Multiple & Rule of 40:** Метрика эффективности сжигания капитала ($<1.0x$ отлично, $>2.0x$ блокировка расширения) и порог устойчивости SaaS/Tech-бизнеса в `references/profit-playbook.md`.
-  2. **Appetite vs Estimate (Shape Up discipline):** Замена пассивной оценки сроков инженерами на жесткий лимит готовности инвестировать время и кэш в фичу при гибком скоупе.
-  3. **Adversarial Board War-Room & Leverage Audit:** Антагонистическое стресс-тестирование отчетности перед бордом, правило «Bad News First» и аудит временного цейтнота контрагента в `references/political-strategy-playbook.md`.
-  4. **Decision Receipts & Asymmetric Cost-of-Error Matrix:** Матрица асимметрии ошибок (Type I vs Type II) и протокол несгораемых квитанций решений со стоп-лоссом (Kill-criteria) в `references/arsenal.md`.
+- Integrated four high-ROI, asymmetric payoff capital allocation and decision frameworks:
+  1. **Net Burn Multiple & Rule of 40:** Added capital efficiency thresholds ($< 1.0x$ optimal, $> 2.0x$ hiring freeze) and growth sustainability benchmarks in `references/profit-playbook.md`.
+  2. **Appetite vs Estimate (Shape Up Discipline):** Replaced passive engineering estimates with fixed time/capital investment appetite and flexible scope.
+  3. **Adversarial Board War-Room & Leverage Audit:** Implemented pre-board adversarial stress-testing, the "Bad News First" protocol, and time-asymmetry counterparty leverage audits in `references/political-strategy-playbook.md`.
+  4. **Decision Receipts & Asymmetric Cost-of-Error Matrix:** Integrated Type I vs Type II decision quadrants and immutable decision logging with kill-criteria in `references/arsenal.md`.
+- Completed full English localization across Constitution (`AGENTS.md`), Playbooks, Tools, and Templates while enforcing native multilingual user responses.
 
 ## 5.1
 
-- Интегрированы стратегии теневой эффективности и аппаратного мастерства (Éminence Grise & Master Strategists) в `references/political-strategy-playbook.md` и раздел 3.7 `AGENTS.md`.
-- Добавлены прикладные методы E311–E315 в `references/arsenal.md`: архитектура неизбежности (предварительное кулуарное закрытие), контроль темпа и пауз, картирование личного интереса ЛПР, нормативный контроль формулировок ТЗ и стандартов, а также «золотой мост» для отступления оппонентов.
+- Integrated shadow efficiency and institutional statecraft strategies (*Éminence Grise* & Master Strategists) into `references/political-strategy-playbook.md` and Constitution Section 3.7.
+- Added executive methodologies E311–E315 in `references/arsenal.md`: Architecture of Inevitability (pre-wired consensus), pacing & tactical pauses, decision-maker incentive mapping, statutory wording control, and the Golden Bridge retreat strategy.
 
 ## 5.0
 
-- Эволюционный переход к **Executive Hive Mind (Штаб Первого Лица)**: агент больше не ограничен узким SaaS-контекстом, а оснащен универсальным мета-мышлением визионера, CEO, системного архитектора и полевого операциониста.
-- Внедрен **Когнитивный протокол визионера (The 5 Universal Filters)**: фильтры цели (зачем?), физического контекста среды, экстремальной эргономики (Occam's Razor, правило 1 тапа), антихрупкости/политики и проактивной инициативы.
-- Внедрен **Адаптивный Драйвер Системы**: автоматическая калибровка метрик под тип проекта — коммерческий кэш/LTV, полевой Takt Time/эргономика, либо GovTech/IoT юридическая непогрешимость протоколов и 0% брака.
-- Введен **двухскоростной протокол задач**: мгновенный оперативный режим (Triage / Hotfix Mode) без лишней бюрократии для боевых багов на проде, и режим стратегического проектирования (Full Architecture Mode).
-- Обновлена спецификация `SKILL.md` и метаданные агента под глобальный универсальный фреймворк первого лица.
+- Evolutionary transition to **Executive Hive Mind (Office of the First-in-Command)**: agent upgraded from narrow SaaS focus into a universal fractional executive suite (CEO, CPO, CTO, CFO, CLO).
+- Introduced **The 5 Universal Filters**: Goal Filter (Why?), Reality Filter (Physical Context), Ergonomic Simplicity (Occam's Razor & 1-click invariant), Antifragility & Institutional Power (3 steps ahead), and Executive Initiative.
+- Introduced **Adaptive System Driver**: automatic metric calibration across venture SaaS (Cash/LTV), industrial logistics (Takt Time/Throughput), and GovTech/IoT (0% defects & regulatory invulnerability).
+- Introduced **Two-Speed Operational Protocol**: Hotfix/Triage Mode for live production emergencies, and Full Architecture Mode for strategic roadmapping.
 
 ## 4.9
 
-- Добавлен `scripts/ethical_design_audit.py`: воспроизводимая проверка customer journey на предустановленное согласие, санкцию за отказ, скрытую цену, выдуманную срочность и асимметричную отмену.
-- Добавлен валидный пример модели customer journey и три автоматических теста для нового аудита.
-- В рабочий процесс и Definition of Done встроен обязательный аудит для тарифа, оплаты, согласия, дефицита и отмены.
+- Added `scripts/ethical_design_audit.py`: automated customer journey auditor checking for pre-selected consent, drip pricing, artificial urgency, and asymmetric cancellation friction.
+- Added customer journey example dataset and 3 unit tests for ethical compliance.
+- Embedded ethical journey audit into Definition of Done for pricing, subscriptions, and checkout flows.
 
 ## 4.8
 
-- Добавлен профиль LinkedIn автора: https://www.linkedin.com/in/abylaibakhtiyarov/.
-- Расширен `references/political-strategy-playbook.md`: добавлены практики топовых CEO, венчурных (VC) и семейных фондов (Family Office) — аллокация капитала (ROIC/WACC), буфер ликвидности, управление советом директоров, а также блок защитного аудита против манипуляций и dark patterns.
-- Исправлена критическая уязвимость в `scripts/scratch_cleanup.py`: ограничена область действия очистки только целевой папкой scratchpad/.agent-tmp во избежание удаления проектов.
-- Исправлены ошибки парсинга YAML frontmatter в `scripts/build_team_registry.py` для корректного маппинга ролей из многострочных описаний.
-- Исправлена ошибка типов `TypeError` и строгая проверка фильтров в `scripts/opportunity_score.py`, устранено смещение при жеребьевке.
-- Внедрена защита от CSV / Formula Injection в `scripts/decision_log.py` и `scripts/ledger.py`.
-- Исправлен порядок разделов в `AGENTS.md` (3.6 перед 3.7) и унифицированы ссылки на `.agent/DECISIONS.csv`.
-- Устранены ложные срабатывания и неиспользуемый код в `scripts/gap_audit.py`.
+- Added author LinkedIn profile: https://www.linkedin.com/in/abylaibakhtiyarov/.
+- Expanded `references/political-strategy-playbook.md` with Tier-1 CEO and Family Office practices (ROIC/WACC, liquidity buffer, board governance).
+- Patched `scripts/scratch_cleanup.py` boundary checking to prevent directory traversal.
+- Fixed YAML frontmatter multiline parsing in `scripts/build_team_registry.py`.
+- Fixed type safety and gate validation in `scripts/opportunity_score.py`.
+- Hardened `scripts/decision_log.py` and `scripts/ledger.py` against CSV formula injection.
+- Synchronized section hierarchy and unified `.agent/DECISIONS.csv` references.
 
 ## 4.7
 
-- Новый плейбук `references/political-strategy-playbook.md`: диагноз вето-игроков и интересов, минимально достаточная коалиция (Райкер), порядок шагов, сценарии и обратимость, переговоры (BATNA), репутация в повторяющейся игре, отступление, защита себя. Исторические примеры помечены [C].
-- Конституция 3.7: политическая среда. Границы зафиксированы явно: без лжи, шантажа, подкупа, слежки и манипуляций. Тест публичности.
-- `SKILL.md`: строка в роутере и описание плейбука.
+- Created `references/political-strategy-playbook.md`: Veto players, minimal winning coalitions (Riker), sequencing, scenarios and reversibility, negotiation leverage (BATNA), repeated games, and Golden Bridge retreat.
+- Added Section 3.7 to Constitution: Institutional landscape and strict ethical boundaries.
 
 ## 4.6
 
-- Новый скрипт `scripts/ledger.py`: реестр цифр и источников. Запись без источника или даты не принимается; `check` показывает записи старше 180 дней и возвращает код 1 при проблемах.
-- Новый скрипт `scripts/weekly_review.py`: еженедельный обзор на одну страницу. Только читает журналы. Показывает решения к пересмотру, итоги, устаревшие цифры.
-- `SKILL.md`: таблица скриптов обновлена, описан ритм работы для вайбкодеров и руководителей.
-- Конституция: журнал решений указан как `.agent/DECISIONS.csv` (реальный файл, а не `.md`).
-- Тестов: 32.
+- Added `scripts/ledger.py`: factual claims & verified metrics registry with freshness verification (> 180 days).
+- Added `scripts/weekly_review.py`: single-page executive weekly review tool.
+- Standardized decision log to `.agent/DECISIONS.csv`.
+- Unit tests expanded to 32.
 
 ## 4.5
 
-- Новый скрипт `scripts/decision_log.py`: журнал решений в CSV (открывается в любой таблице) с датами пересмотра, поиском просроченных решений, закрытием итогом и экспортом в Markdown или JSON. Решения не удаляются, закрываются. Журнал по умолчанию: `.agent/DECISIONS.csv`. Тестов: 29.
-- Исправлена дублирующаяся строка `gap_audit.py` в таблице скриптов `SKILL.md`.
+- Added `scripts/decision_log.py`: immutable CSV decision log with review triggers, overdue detection, and JSON/MD export.
+- Cleaned script table in `SKILL.md`. Unit tests expanded to 29.
 
 ## 4.4
 
-- Аудит навыка. Скрипт `market_size.py`: в таблице чувствительности только факторы, которые двигают SOM; нулевой размах выносится отдельным примечанием. Скрипт `cohort_analysis.py`: формулировка «не окупилась (наблюдено N мес.)». В `SKILL.md` добавлен `gap_audit.py` в таблицу скриптов. Тестов: 27.
+- Audited market sizing and cohort retention scripts. Added `gap_audit.py` to script registry. Unit tests expanded to 27.
 
 ## 4.3
 
-- Навык назван `profit-command` (по назначению, без личного имени) и сделан универсальным: без привязки к конкретному агенту, пути установки указаны для проекта и для всех проектов, Windows-путь убран из значений по умолчанию.
-- Конституция 4.3: раздел 11 «Экономия токенов и завершение задач» (класс задачи и бюджет, один проход, критерий «готово», лимит повторов, статус ЗАВЕРШЕНО / ЧАСТИЧНО / ОСТАНОВЛЕНО, чекпоинты в `.agent/STATUS.md`, стоп при превышении бюджета).
-- Конституция 4.3: раздел 12 «Компаньон соло-фаундера» и `references/companion-playbook.md` (слепые зоны, ритмы, функции, границы поддержки).
-- Конституция 4.3: раздел 13 «Самопроверка навыка» и скрипт `scripts/gap_audit.py`: проверяет пути, ссылки на методы и разделы, имя и описание, совпадение версий, привязки к продукту.
-- Исправлено: переменная окружения в тестах переименована, старое название убрано из всех документов.
-- Тесты: 25 проверок, включая самопроверку на реальном навыке и на намеренно сломанной копии.
+- Standardized skill name and decoupled from vendor-specific agent platforms.
+- Constitution 4.3: Added token efficiency rules, task budget caps (S/M/L), and solo founder companion protocols.
+- Added `scripts/gap_audit.py` self-integrity validation suite. Total tests: 25.
 
 ## 4.2
 
-- Конституция 4.2, новый раздел 8.1: правила временных файлов. Промежуточные файлы только в scratchpad или `.agent-tmp/`, удаление после задачи, переиспользуемое переносится в `.agent/tools/` с `README.md`, чужие и проектные файлы не удаляются без подтверждения.
-- Новый скрипт `scripts/scratch_cleanup.py`: по умолчанию только план, отказ для папок вне `scratchpad` и `.agent-tmp`, сохранение файлов по `--keep`, пустые подпапки удаляются, корень не удаляется.
-- Тесты очистки (`tests/test_cleanup.py`, 5 проверок). Всего 21 тест.
-- `SKILL.md`: раздел «Когда срабатывает навык» (описание проверяется агентом на каждом ходе; явный вызов по имени; путь установки для Antigravity), шаг очистки в рабочем процессе.
+- Constitution 4.2: Structured ephemeral scratchpad rules and added `scripts/scratch_cleanup.py`. Total tests: 21.
 
 ## 4.1
 
-- Конституция 4.1: поиск недостающих скиллов по порядку (локальные папки → `find-skills` из `vercel-labs/skills` → каталог skills.sh → проверка перед установкой → подтверждение владельца). Новый хард-стоп 11 для внешнего кода.
-- `SKILL.md` переписан: таблица «задача → инструмент», раздел про скрипты с примерами команд и форматами входа, правила работы со скриптами.
-- Скрипты: в `cohort_analysis.py` убран лишний код и пересчёт фильтра по группам; в `segment_economics.py` доля прибыли не выводится при неположительной суммарной прибыли.
-- Добавлены тесты (`tests/test_scripts.py`, 16 проверок на примерах, посчитанных вручную).
-- Добавлены примеры входных данных (`assets/market-model-example.json`, `assets/transactions-example.csv`, `assets/customers-example.csv`), шаблоны скана прибыли и еженедельного обзора.
-- Паспорт вынесен в отдельный шаблон.
+- Constitution 4.1: Structured skill discovery hierarchy and external code review boundaries.
+- Added unit tests (`tests/test_scripts.py`, 16 tests) and sample datasets.
 
 ## 4.0
 
-- Конституция переписана вокруг прибыли: профит-метка, уравнение прибыли, лестница доказательств L0–L5, правило «сначала продай».
-- Штаб расширен до девяти департаментов: H (исследования рынка и клиентов) и I (прибыль и профит-офис).
-- Раздел 2.9 дополнен функциями исследований, сегментации, когорт, ценообразования, маржи и кэша.
-- Арсенал: 305 методов (E001–E305), разделы 10.30–10.38 и роутер 10.39.
-- Расчётные скрипты: размер рынка с диапазонами, когорты, экономика сегментов, скоринг ниш, реестр команды.
-- Плейбуки исследований и прибыли, шаблоны памятки и брифа.
-- Хард-стопы расширены: законы и регулирование, незаконные методы исследования, непроверенные публичные утверждения, выдача себя за специалиста.
+- Re-architected Constitution around capital efficiency, profit equation, evidence ladder L0–L5, and Departments A–I.
+- Added 305 structured methodologies E001–E305 to `references/arsenal.md`.
