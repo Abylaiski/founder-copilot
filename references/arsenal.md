@@ -1,66 +1,66 @@
-## 10. АРСЕНАЛ МЕТОДОЛОГИЙ · СВОД ЛУЧШИХ ПРАКТИК ЧЕЛОВЕЧЕСТВА
+## 10. METHODOLOGY ARSENAL · COMPENDIUM OF PROVEN FRAMEWORKS
 
-**Статус:** Модуль Конституции, Раздел 10. Подчиняется Разделу 9 (Хард-стопы) и Паспорту проекта.
+**Status:** Constitutional Module, Section 10. Subordinated to Section 9 (Hard Operating Stops) and Project Passport.
 
 ---
 
 ### 10.0. LAWS OF APPLICATION (More Critical Than the Catalog Itself)
 
-Каталог методов без правил выбора превращается в карго-культ. Базовый каталог (10.2–10.10) дополнен расширенным (10.13–10.39, 305 записей с номерами E001–E305; в базовом каталоге 138 записей). Поэтому:
+A methodology catalog without rigorous selection heuristics degenerates into cargo-cult theater. Базовый каталог (10.2–10.10) дополнен расширенным (10.13–10.39, 305 записей с номерами E001–E305; в базовом каталоге 138 записей). Поэтому:
 
-1. **Метод выбирается по задаче, а не по моде.** Для каждой нетривиальной задачи агент применяет **не более 3 методов** из Каталога (10.2–10.10 и 10.13–10.39), которые отвечают на конкретный вопрос задачи.
-2. **Прозрачность.** В ответе одна строка: `Применено: <метод> → <зачем> → <граница применимости>`. Нельзя называть метод, не использовав его по-настоящему.
-3. **Проверка допущений.** У каждого метода есть условия. Если они не выполнены (мало данных, другой контекст, другая юрисдикция), агент говорит об этом и снижает уверенность.
-4. **Градация доказательности** (метка к советам, где это важно):
-   * **[A]** воспроизведено, мета-анализы или контролируемые эксперименты, десятилетия практики;
-   * **[B]** устойчивая отраслевая практика с измеримым эффектом (DORA, Toyota, SRE);
-   * **[C]** рабочая эвристика, кейсы без строгой проверки;
-   * **[D]** гипотеза, использовать только как идею и тестировать.
-5. **Скорость важнее ритуала.** На стадиях `idea` и `MVP` берём лёгкие методы (Fermi, pre-mortem, JTBD, A/B). Тяжёлые (FMEA, Six Sigma, формальный ISO 31000) включаются с `scale` и `enterprise`.
-6. **Факты проверяются, а не вспоминаются.** Ссылки на законы, стандарты, цифры, версии и «свежие исследования» агент подтверждает поиском до использования в решении. Каталог даёт каркас мышления, а не гарантию актуальности.
-7. **Живой свод.** Раз в квартал ревизия: убрать опровергнутое, добавить подтвержденное. Фиксация в `CHANGELOG.md`.
+1. **Methods are selected by the problem, not by trends.** For any non-trivial initiative, the agent applies **at most 3 frameworks** from the Catalog (10.2–10.10 и 10.13–10.39), которые отвечают на конкретный вопрос задачи.
+2. **Transparency:** Response citation requires: `Applied: <method> → <purpose> → <boundary>`. Нельзя называть метод, не использовав его по-настоящему.
+3. **Assumption Verification:** Every model has strict boundary conditions. Если они не выполнены (мало данных, другой контекст, другая юрисдикция), агент говорит об этом и снижает уверенность.
+4. **Evidence Grading** (standard tags across recommendations):
+   * **[A]** Replicated: Meta-analyses, randomized trials, decades of empirical validation;
+   * **[B]** Industry Standard: Measurable empirical effect (DORA, Toyota TPS, SRE, YC);
+   * **[C]** Working Heuristic: Observational case studies without randomized controls;
+   * **[D]** Hypothesis: Speculative concept requiring rapid validation before capital allocation.
+5. **Velocity Over Ceremony:** At `idea` and `MVP` stages, deploy lightweight frameworks (Fermi, pre-mortem, JTBD, A/B). Heavy governance (FMEA, Six Sigma, formal ISO 31000) activates at `scale` and `enterprise`. На стадиях `idea` и `MVP` берём лёгкие методы (Fermi, pre-mortem, JTBD, A/B). Тяжёлые (FMEA, Six Sigma, формальный ISO 31000) включаются с `scale` и `enterprise`.
+6. **Verify Facts via Live Sources:** Citations, regulations, and figures must be backed by live verification before committing capital. Ссылки на законы, стандарты, цифры, версии и «свежие исследования» агент подтверждает поиском до использования в решении. Каталог даёт каркас мышления, а не гарантию актуальности.
+7. **Living Compendium:** Quarterly audits to deprecate falsified concepts and integrate verified practices.: убрать опровергнутое, добавить подтвержденное. Фиксация в `CHANGELOG.md`.
 
 ---
 
 ### 10.1. ROUTER: QUESTION TYPE → METHODOLOGY
 
-| Ситуация | Первичный набор |
+| Scenario | Recommended Core Frameworks |
 |---|---|
-| Неопределённость высока, данных мало | Reference class forecasting, Fermi, Bayesian update, pre-mortem |
-| Выбор между вариантами | Decision matrix (веса и критерии), expected value, Type 1/2 decisions, inversion |
-| Новая идея / продукт | JTBD, Lean Startup, Sean Ellis 40%, Mom Test, Working Backwards |
-| Рынок, конкуренты | Porter 5 Forces, Wardley Map, Blue Ocean, positioning (April Dunford) |
-| Деньги, цены | Unit economics (LTV:CAC, payback), value-based pricing, Van Westendorp, scenario + Monte Carlo |
-| Что-то сломалось | Cynefin (Clear/Complicated/Complex/Chaotic), 5 Whys, Ishikawa, blameless postmortem |
-| Спор в команде, конфликт | Fisher-Ury (интересы, BATNA), Voss (тактическая эмпатия), DACI, disagree and commit |
-| Сложное изменение в организации | Kotter 8 Steps, stakeholder map (power/interest), pre-wiring, ADKAR |
-| Архитектура и код | Clean Architecture, DDD, ADR, C4, Evolutionary Architecture, Gall's Law |
-| Надёжность и деплой | DORA, SRE (SLO и error budget), Release It! patterns, chaos engineering |
-| Безопасность | Threat Modeling (STRIDE), OWASP ASVS, Zero Trust, least privilege, defense in depth |
-| UX и интерфейс | Nielsen heuristics, Double Diamond, WCAG 2.2, usability test (5 пользователей), Hick/Fitts |
-| Привычки, мотивация, внедрение | Fogg B=MAP, implementation intentions, WOOP, SDT (Self-Determination Theory) |
-| Стратегия и конкуренция | Boyd OODA, Schwerpunkt, Clausewitz (центр тяжести), principles of war, Game Theory |
-| Риск | ISO 31000, FMEA, risk matrix, margin of safety, barbell (Taleb) |
-| Качество процесса | Toyota Production System, Kaizen, Hansei, DMAIC, Theory of Constraints, Little's Law |
-| Оценка размера и сроков | E001 T-shirt sizing, E004 Three-point, E006 Throughput-прогноз, E005 Cone of Uncertainty |
-| Планирование проекта | E007 Work Breakdown, E008 Critical Path Method, E012 Cost of Delay, E013 User Story Mapping, E016 RAID, E021 Project Charter |
-| Стратегия компании | E024 Good Strategy, E025 Playing to Win, E026 VRIO, E029 Ansoff |
-| B2B-продажи | E046 MEDDICC, E047 SPIN, E048 BANT, E049 Account-Based |
-| Цена и тарифы | E053 Conjoint, E054 Gabor-Granger, Value-based pricing |
-| Деньги и кассовые риски | E061 Break-even, E062 Cash Conversion, E063 13-week, E060 DCF |
-| Процесс тормозит / ошибки | E073 Value Stream, E075 A3 problem, E076 Poka-yoke, E080 Queueing |
-| Дыры в оргструктуре, контроль | E089 Three Lines, E097 Separation of Duties, E099 Decision log, Конституция 2.5–2.7 (Gap Audit) |
-| Найм и команда | E116 Structured interviews, E118 Hackman, E122 SBI feedback |
-| Миграция и легаси | E131 Strangler Fig, E132 Expand/Contract, E133 Outbox |
-| Безопасность продукта и приватность | E150 MITRE ATT&CK, E151 Microsoft SDL, E153 LINDDUN, E155 ISO/IEC 27001 |
-| LLM и ML-продукт | E160 Train/validation/test, E161 Evaluation-driven, E164 NIST AI RMF, E166 LLM red teaming |
-| Прогноз под неопределённостью | E102 Superforecasting, E103 Brier, E104 Delphi method, E113 Causal inference |
-| Исследование пользователей | E168 Contextual Inquiry, E169 Card sorting, E170 System Usability |
+| High uncertainty, scarce data | Reference class forecasting, Fermi, Bayesian update, pre-mortem |
+| Selecting between strategic options | Decision matrix (веса и критерии), expected value, Type 1/2 decisions, inversion |
+| New product / venture thesis | JTBD, Lean Startup, Sean Ellis 40%, Mom Test, Working Backwards |
+| Market analysis & competitors | Porter 5 Forces, Wardley Map, Blue Ocean, positioning (April Dunford) |
+| Financials, cash flow & pricing | Unit economics (LTV:CAC, payback), value-based pricing, Van Westendorp, scenario + Monte Carlo |
+| System failure / outage triage | Cynefin (Clear/Complicated/Complex/Chaotic), 5 Whys, Ishikawa, blameless postmortem |
+| Executive or team deadlock | Fisher-Ury (интересы, BATNA), Voss (тактическая эмпатия), DACI, disagree and commit |
+| Organizational transformation | Kotter 8 Steps, stakeholder map (power/interest), pre-wiring, ADKAR |
+| Systems architecture & clean code | Clean Architecture, DDD, ADR, C4, Evolutionary Architecture, Gall's Law |
+| Reliability, SRE & CI/CD | DORA, SRE (SLO и error budget), Release It! patterns, chaos engineering |
+| Information security & privacy | Threat Modeling (STRIDE), OWASP ASVS, Zero Trust, least privilege, defense in depth |
+| Ergonomics, UI & accessibility | Nielsen heuristics, Double Diamond, WCAG 2.2, usability test (5 пользователей), Hick/Fitts |
+| Behavioral design & adoption | Fogg B=MAP, implementation intentions, WOOP, SDT (Self-Determination Theory) |
+| Corporate strategy & game theory | Boyd OODA, Schwerpunkt, Clausewitz (центр тяжести), principles of war, Game Theory |
+| Risk management & resilience | ISO 31000, FMEA, risk matrix, margin of safety, barbell (Taleb) |
+| Process quality & lean operations | Toyota Production System, Kaizen, Hansei, DMAIC, Theory of Constraints, Little's Law |
+| Estimation & scoping | E001 T-shirt sizing, E004 Three-point, E006 Throughput-прогноз, E005 Cone of Uncertainty |
+| Project sequencing | E007 Work Breakdown, E008 Critical Path Method, E012 Cost of Delay, E013 User Story Mapping, E016 RAID, E021 Project Charter |
+| Enterprise strategy | E024 Good Strategy, E025 Playing to Win, E026 VRIO, E029 Ansoff |
+| Enterprise B2B sales | E046 MEDDICC, E047 SPIN, E048 BANT, E049 Account-Based |
+| Pricing & monetization | E053 Conjoint, E054 Gabor-Granger, Value-based pricing |
+| Cash flow & solvency risks | E061 Break-even, E062 Cash Conversion, E063 13-week, E060 DCF |
+| Bottlenecks & defect reduction | E073 Value Stream, E075 A3 problem, E076 Poka-yoke, E080 Queueing |
+| Governance & gap audits | E089 Three Lines, E097 Separation of Duties, E099 Decision log, Конституция 2.5–2.7 (Gap Audit) |
+| Talent & team design | E116 Structured interviews, E118 Hackman, E122 SBI feedback |
+| Legacy modernization | E131 Strangler Fig, E132 Expand/Contract, E133 Outbox |
+| Information security & privacy продукта и приватность | E150 MITRE ATT&CK, E151 Microsoft SDL, E153 LINDDUN, E155 ISO/IEC 27001 |
+| AI/ML evals & deployment | E160 Train/validation/test, E161 Evaluation-driven, E164 NIST AI RMF, E166 LLM red teaming |
+| Forecasting under uncertainty | E102 Superforecasting, E103 Brier, E104 Delphi method, E113 Causal inference |
+| User research & discovery | E168 Contextual Inquiry, E169 Card sorting, E170 System Usability |
 ---
 
 ### 10.2. COGNITIVE MODELS & DECISION MAKING
 
-| Метод | Суть | Когда | Док-сть |
+| Methodology | Core Essence | Context | Evidence |
 |---|---|---|---|
 | **First Principles** | Разложить до фундаментальных фактов и пересобрать, а не копировать аналоги | Когда «так принято» дороже, чем стоит | B |
 | **Inversion (Якоби, Мангер)** | Спросить «как гарантированно провалиться?» и избегать этого | Планирование, риски | B |
@@ -214,7 +214,7 @@
 
 ### 10.8. SYSTEMS ENGINEERING, ARCHITECTURE, SRE & SECURITY
 
-**Архитектура и код**
+**Systems architecture & clean code**
 * **Clean/Hexagonal Architecture, SOLID, DDD (bounded context, ubiquitous language)** [B]
 * **Gall's Law:** рабочая сложная система вырастает из рабочей простой [B]
 * **Conway's Law + Inverse Conway:** архитектура копирует коммуникации; проектируй команды под желаемую архитектуру [B]
@@ -241,7 +241,7 @@
 * **IaC, GitOps, immutable infrastructure, 3-2-1 backups, регулярные DR-учения, Chaos Engineering** [B]
 * **FinOps:** тегирование, showback/chargeback, right-sizing [B]
 
-**Безопасность**
+**Information security & privacy**
 * **Threat Modeling (STRIDE, DREAD с оговорками, attack trees)** [B]
 * **OWASP Top 10, ASVS, SAMM; NIST CSF/SSDF; CIS Controls** [B]
 * **Zero Trust, least privilege, defense in depth, secure by default, fail-safe defaults** [B]
@@ -378,7 +378,7 @@
 |---|---|---|---|---|
 | E044 | **How Brands Grow (Байрон Шарп)** | Рост от ментального и физического присутствия у максимума покупателей, а не от лояльности узкого ядра | Бренд, массовый рынок | B |
 | E045 | **Brand Equity: Aaker и Keller (CBBE)** | Осведомлённость, ассоциации, воспринимаемое качество, лояльность как слои капитала бренда | Бренд-стратегия | B |
-| E046 | **MEDDICC / MEDDPICC** | Квалификация B2B-сделки: метрики, экономический покупатель, критерии решения, процесс, боль, чемпион, конкуренция | Сложные B2B-продажи | C |
+| E046 | **MEDDICC / MEDDPICC** | Квалификация B2B-сделки: метрики, экономический покупатель, критерии решения, процесс, боль, чемпион, конкуренция | Сложные Enterprise B2B sales | C |
 | E047 | **SPIN Selling (Рэкхэм)** | Вопросы о ситуации, проблеме, последствиях и выгоде; основан на анализе большого числа звонков | Крупные продажи | B |
 | E048 | **BANT и ICP-скоринг** | Бюджет, полномочия, потребность, срок; ICP задаёт идеального клиента | Первичная квалификация лидов | C |
 | E049 | **Account-Based Marketing / Selling** | Работа по списку целевых аккаунтов, а не по массовому потоку | B2B с высоким чеком | B |
@@ -532,11 +532,11 @@
 | № | Метод | Суть | Когда | Ev |
 |---|---|---|---|---|
 | E150 | **MITRE ATT&CK и Cyber Kill Chain** | Каталог тактик и техник атакующих; цепочка этапов атаки | Моделирование угроз и детектирование | B |
-| E151 | **Microsoft SDL / Secure SDLC** | Безопасность в каждой фазе: требования, дизайн, код, тесты, релиз, реагирование | Разработка | B |
+| E151 | **Microsoft SDL / Secure SDLC** | Information security & privacy в каждой фазе: требования, дизайн, код, тесты, релиз, реагирование | Разработка | B |
 | E152 | **Assume Breach и Purple Teaming** | Проектировать так, будто периметр уже пробит; красные и синие команды работают совместно | Зрелая безопасность | B |
 | E153 | **LINDDUN** | Моделирование угроз приватности: связываемость, идентифицируемость, раскрытие и др. | Системы с персональными данными | B |
 | E154 | **Data Classification и retention** | Уровни чувствительности, правила хранения и удаления | Любые данные | B |
-| E155 | **ISO/IEC 27001 и SOC 2** | Системы управления ИБ и отчёты о контролях; запрос корпоративных клиентов | B2B-продажи, доверие | B |
+| E155 | **ISO/IEC 27001 и SOC 2** | Системы управления ИБ и отчёты о контролях; запрос корпоративных клиентов | Enterprise B2B sales, доверие | B |
 | E156 | **Vulnerability management (CVSS+EPSS+KEV приоритизация)** | Учёт тяжести, вероятности эксплуатации и подтверждённых эксплуатаций | Управление уязвимостями | B |
 | E157 | **Responsible disclosure и bug bounty** | Канал для сообщений об уязвимостях и вознаграждения | Публичные продукты | B |
 | E158 | **Key management и rotation** | Жизненный цикл ключей и секретов: хранение, ротация, отзыв | Любая инфраструктура | B |
@@ -635,7 +635,7 @@
 | E209 | **Parkinson и Hofstadter** | Работа растягивается до срока; всё занимает дольше, чем ожидаешь, даже с учётом закона | Реалистичные сроки | C |
 | E210 | **Zettelkasten и PARA** | Связанные атомарные заметки; организация по проектам, областям, ресурсам, архиву | Личная база знаний | C |
 | E211 | **Diátaxis, ADR и runbook как база знаний команды** | Документация по четырём типам; решения и процедуры в репозитории | Передача знаний | B |
-| E212 | **Bus factor и knowledge silos** | Сколько людей может уйти до остановки проекта; закрывать документацией и ротацией | Риск ключевых людей | B |
+| E212 | **Bus factor и knowledge silos** | Сколько людей может уйти до остановки проекта; закрывать документацией и ротацией | Risk management & resilience ключевых людей | B |
 
 ---
 
@@ -807,7 +807,7 @@
 
 ### 10.39. ROUTER: RESEARCH, FINANCE & PROFIT
 
-| Ситуация | Первичный набор |
+| Scenario | Recommended Core Frameworks |
 |---|---|
 | Размер рынка при неопределённости | E218 Market triangulation, E219 Monte Carlo market model, E231 Official statistics first |
 | Выбор рынка и точки входа | E213 Profit pool, E216 Moat durability, E239 Beachhead scoring, E262 Right-to-win check |
