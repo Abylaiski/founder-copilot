@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Самопроверка навыка: ищет пробелы и несогласованности в документах и файлах.
+
+Проверяет:
+- пути вида `scripts/x.py`, `references/x.md`, `assets/x` из SKILL.md и AGENTS.md существуют;
+- идентификаторы методов E### существуют в references/arsenal.md;
+- ссылки на разделы 10.NN есть в arsenal.md или в AGENTS.md;
+- имя папки совпадает с полем name, описание не длиннее 1024 символов и без угловых скобок;
+- версия Конституции в AGENTS.md совпадает с первой записью CHANGELOG.md;
+- в документах нет привязок к конкретному агенту или продукту (предупреждение);
+- нет старого названия навыка (ошибка).
+
+Код выхода: 0 без ошибок, 1 если есть ошибки. Предупреждения не меняют код выхода.
+
+Использование: gap_audit.py --root <папка навыка>
+"""
+import argparse
+import os
+import re
+import sys
+
+VENDOR_WORDS = ["Claude", "Antigravity", "SendUserFile", "ArtifactData", "ArtifactComments"]
+OLD_NAMES = ["apex-profit-command", "Apex Profit", "APEX PROFIT"]
+PATH_RE = re.compile(r"`((?:[A-Za-z0-9_.-]+/)+[A-Za-z0-9_.-]+\.(?:py|md|csv|json))`")
+METHOD_RE = re.compile(r"\bE\d{3}\b")
+SECTION_RE = re.compile(r"(?<![0-9.])10\.(?:[0-9]|[1-3][0-9])(?![0-9%])")
+
+
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def frontmatter(text):
+    m = re.match(r"^---\n(.*?)\n---", text, re.S)
+    meta = {}
+    if m:
+        for line in m.group(1).split("\n"):
+            if ":" in line and not line.startswith(" "):
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip()
+    body = text[m.end():] if m else text
+    desc = ""
+    dm = re.search(r"description:\s*>-\n((?:[ \t]+.*\n?)+)", text)
+    if dm:
+        desc = " ".join(x.strip() for x in dm.group(1).splitlines())
+    elif "description" in meta:
+        desc = meta["description"]
+    return meta, desc, body
+
+
+def audit(root):
+    errors, warnings = [], []
+    skill_path = os.path.join(root, "SKILL.md")
+    agents_path = os.path.join(root, "AGENTS.md")
+    arsenal_path = os.path.join(root, "references", "arsenal.md")
+    for p in (skill_path, agents_path):
+        if not os.path.isfile(p):
+            errors.append(f"нет файла: {os.path.relpath(p, root)}")
+    if errors:
+        return errors, warnings
+
+    skill = read(skill_path)
+    agents = read(agents_path)
+    meta, desc, _ = frontmatter(skill)
+    name = meta.get("name", "")
+    folder = os.path.basename(os.path.abspath(root))
+    if not name:
+        errors.append("SKILL.md: нет поля name")
+    elif not (folder == name or folder.startswith(name)):
+        errors.append(f"имя папки '{folder}' не совпадает с name '{name}'")
+    if name and not re.fullmatch(r"[a-z0-9-]{1,64}", name):
+        errors.append(f"name '{name}': только строчные латинские буквы, цифры и дефис, до 64 символов")
+    if not desc:
+        errors.append("SKILL.md: пустое описание")
+    elif len(desc) > 1024:
+        errors.append(f"описание {len(desc)} символов, лимит 1024")
+    if "<" in desc or ">" in desc:
+        errors.append("описание содержит угловые скобки")
+
+    docs = {"SKILL.md": skill, "AGENTS.md": agents}
+    for fn in ("references", "assets"):
+        d = os.path.join(root, fn)
+        if os.path.isdir(d):
+            for f in sorted(os.listdir(d)):
+                if f.endswith(".md"):
+                    docs[os.path.join(fn, f)] = read(os.path.join(d, f))
+
+    # 1. пути
+    for label, text in docs.items():
+        for m in PATH_RE.finditer(text):
+            rel = m.group(1)
+            if rel.startswith(".agent"):
+                continue
+            if not os.path.exists(os.path.join(root, rel)):
+                errors.append(f"{label}: путь не найден: {rel}")
+
+    # 2. методы и разделы
+    arsenal = read(arsenal_path) if os.path.isfile(arsenal_path) else ""
+    if not arsenal:
+        errors.append("нет references/arsenal.md")
+    catalog_ids = set(re.findall(r"^\| (E\d{3}) \|", arsenal, re.M))
+    headings = set(re.findall(r"^###\s+(10\.\d{1,2})\.", arsenal + "\n" + agents, re.M))
+    for label, text in docs.items():
+        for eid in set(METHOD_RE.findall(text)):
+            if eid not in catalog_ids:
+                errors.append(f"{label}: метод {eid} не найден в каталоге")
+        for sec in set(SECTION_RE.findall(text)):
+            if sec not in headings and not sec.startswith("10.0"):
+                if sec in ("10.0", "10.1", "10.2", "10.3"):
+                    continue
+                warnings.append(f"{label}: раздел {sec} не найден в заголовках")
+
+    # 3. версии
+    vm = re.search(r"\*\*Версия:\*\*\s*([0-9.]+)", agents)
+    cl_path = os.path.join(root, "CHANGELOG.md")
+    if vm and os.path.isfile(cl_path):
+        cm = re.search(r"^##\s+([0-9.]+)", read(cl_path), re.M)
+        if not cm:
+            warnings.append("CHANGELOG.md: нет записи версии")
+        elif cm.group(1) != vm.group(1):
+            errors.append(f"версия Конституции {vm.group(1)} не совпадает с CHANGELOG {cm.group(1)}")
+    elif not vm:
+        errors.append("AGENTS.md: не найдена строка **Версия:**")
+
+    # 4. универсальность и старые имена
+    for label, text in docs.items():
+        for w in VENDOR_WORDS:
+            if re.search(r"\b" + re.escape(w) + r"\b", text):
+                warnings.append(f"{label}: привязка к продукту '{w}' (навык должен работать у любого агента)")
+        for old in OLD_NAMES:
+            if old in text:
+                errors.append(f"{label}: старое название '{old}'")
+    return errors, warnings
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Самопроверка навыка")
+    ap.add_argument("--root", default=".")
+    a = ap.parse_args()
+    errors, warnings = audit(os.path.abspath(a.root))
+    for e in errors:
+        print(f"ОШИБКА: {e}")
+    for w in warnings:
+        print(f"ПРЕДУПРЕЖДЕНИЕ: {w}")
+    print(f"ошибок: {len(errors)}, предупреждений: {len(warnings)}")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

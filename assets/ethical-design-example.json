@@ -1,0 +1,16 @@
+{
+  "signup_steps": 3,
+  "journeys": [
+    {
+      "id": "paid-plan",
+      "action": "Подключение платного тарифа",
+      "primary_cta": "Подключить за 9 900 ₸ в месяц",
+      "alternative": "Остаться на бесплатном тарифе",
+      "financial": true,
+      "price": {"shown_before_commit": true, "total_includes_fees": true},
+      "consent": {"opt_in": true, "prechecked": false, "decline_penalty": false},
+      "urgency": {"claimed": false, "evidence": ""},
+      "cancellation": {"steps": 3}
+    }
+  ]
+}

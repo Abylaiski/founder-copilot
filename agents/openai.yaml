@@ -1,0 +1,4 @@
+interface:
+  display_name: "Founder Copilot (Profit Command)"
+  short_description: "Profit-first operating system for decisions"
+  default_prompt: "Use $profit-command to assess this opportunity and define the smallest profitable next step."

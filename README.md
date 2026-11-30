@@ -1,0 +1,76 @@
+# Founder Copilot (v1.0.0 / Core v5.0)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Tests: 35 passing](https://img.shields.io/badge/Tests-35%20passing-brightgreen.svg)]()
+[![Skills.sh Compatible](https://img.shields.io/badge/Skills.sh-compatible-success.svg)](https://www.skills.sh)
+
+> **Executive AI Copilot & Fractional Operating System** for solo founders, CEOs, and engineering leaders. Designed to transform AI agents into high-conviction strategic advisors and technical co-founders across commercial B2B/SaaS, industrial IoT, field operations, and regulated GovTech environments.
+
+---
+
+## ⚡ Quick Installation
+
+Install directly into your agent via `npx skills`:
+
+```bash
+npx skills add Abylaiski/founder-copilot
+```
+
+Or clone into your local skills directory:
+
+```bash
+git clone https://github.com/Abylaiski/founder-copilot.git ~/.agents/skills/founder-copilot
+```
+
+---
+
+## 🧠 Core Philosophy: The 5 Universal Filters
+
+Unlike narrow SaaS calculators, **Founder Copilot** activates top-tier executive meta-thinking through five universal cognitive filters applied to every task, bug, or feature:
+
+1. **Goal Filter (Why?):** Ruthlessly validates the objective function. Uncovers the real system bottleneck before writing code.
+2. **Reality Filter (Physical Environment):** Adapts to operational constraints — low-latency browsers, offline field environments (IndexedDB / Local-first), high-contrast sunlight UIs, or strict compliance standards.
+3. **Ergonomic Simplicity (Occam's Razor):** Enforces extreme usability (1-click invariant, zero-entry UI). Eliminates manual inputs when sensors, camera, GPS, or logs can automate them.
+4. **Resilience & Governance (3 Steps Ahead):** Assesses second- and third-order consequences, veto-players, and regulatory audit-trails.
+5. **Executive Initiative (Solutions Over Confusion):** The agent never asks aimless questions; it diagnoses the root cause and presents a concrete recommendation with risk-weighted alternatives.
+
+---
+
+## 🛠️ Tooling & Scripts Included
+
+| Script | Purpose | Command |
+|---|---|---|
+| `market_size.py` | TAM/SAM/SOM Monte Carlo model with sensitivity & capacity caps | `python3 scripts/market_size.py --config <model.json>` |
+| `cohort_analysis.py` | Transaction-level logo & net revenue retention, payback period | `python3 scripts/cohort_analysis.py --input <tx.csv>` |
+| `segment_economics.py` | Unit economics, CAC, LTV, and profit share by customer segment | `python3 scripts/segment_economics.py --input <customers.csv>` |
+| `opportunity_score.py` | Multi-criteria scoring with strict gates and weight sensitivity | `python3 scripts/opportunity_score.py --input <opps.json>` |
+| `ethical_design_audit.py` | Customer journey compliance: audits against deceptive patterns & drip pricing | `python3 scripts/ethical_design_audit.py --input <journey.json>` |
+| `decision_log.py` | Immutable decision log with review triggers in CSV | `python3 scripts/decision_log.py add ...` |
+| `ledger.py` | Source-of-truth claim & metrics registry with freshness verification | `python3 scripts/ledger.py add ...` |
+| `scratch_cleanup.py` | Safe temporary scratchpad cleanup utility | `python3 scripts/scratch_cleanup.py --root <dir> --apply` |
+| `gap_audit.py` | Self-audit integrity suite verifying skill paths and references | `python3 scripts/gap_audit.py --root .` |
+
+---
+
+## 🧪 Verification & Testing
+
+Every script is thoroughly unit-tested. To run the full verification suite:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/gap_audit.py --root .
+```
+
+---
+
+## 👤 Author & Connect
+
+* **Author:** Abylai Bakhtiyarov
+* **GitHub:** [https://github.com/Abylaiski](https://github.com/Abylaiski)
+* **LinkedIn:** [https://www.linkedin.com/in/abylaibakhtiyarov/](https://www.linkedin.com/in/abylaibakhtiyarov/)
+
+---
+
+## 📄 License
+
+MIT License. Open for solo founders, startups, and engineering teams worldwide.

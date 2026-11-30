@@ -1,0 +1,9 @@
+customer_id,segment,months_active,revenue,cost_to_serve,acquisition_cost,churned
+c1,A,12,1200,360,300,0
+c2,A,8,800,240,300,1
+c3,B,6,180,90,200,1
+c4,B,14,420,210,200,0
+c5,C,3,45,60,150,1
+c6,C,10,300,200,150,0
+c7,A,5,500,150,300,0
+c8,B,9,270,135,200,0
