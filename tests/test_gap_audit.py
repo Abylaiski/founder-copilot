@@ -31,10 +31,10 @@ class SelfAuditTests(unittest.TestCase):
                 fh.write("\nПривязка: SendUserFile.\n")
             errors, warnings = ga.audit(skill)
             text = "\n".join(errors)
-            self.assertIn("не совпадает с name", text)          # папка wrong-name, name founder-copilot
+            self.assertIn("does not match name", text)          # папка wrong-name, name founder-copilot
             self.assertIn("scripts/missing_tool.py", text)
             self.assertIn("E999", text)
-            self.assertIn("старое название", text)
+            self.assertIn("deprecated name", text)
             self.assertTrue(any("SendUserFile" in w for w in warnings))
 
     def test_author_is_credited_in_docs(self):
@@ -49,7 +49,7 @@ class SelfAuditTests(unittest.TestCase):
             with open(os.path.join(skill, "CHANGELOG.md"), "w", encoding="utf-8") as fh:
                 fh.write("# CHANGELOG\n\n## 1.0\n\n- старт\n")
             errors, _ = ga.audit(skill)
-            self.assertTrue(any("не совпадает с CHANGELOG" in e for e in errors), errors)
+            self.assertTrue(any("does not match CHANGELOG" in e for e in errors), errors)
 
 
 if __name__ == "__main__":

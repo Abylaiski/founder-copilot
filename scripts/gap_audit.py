@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Самопроверка навыка: ищет пробелы и несогласованности в документах и файлах.
+"""Skill integrity self-audit: ищет пробелы и несогласованности в документах и файлах.
 
 Проверяет:
 - пути вида `scripts/x.py`, `references/x.md`, `assets/x` из SKILL.md и AGENTS.md существуют;
-- идентификаторы методов E### существуют в references/arsenal.md;
-- ссылки на разделы 10.NN есть в arsenal.md или в AGENTS.md;
+- идентификаторы methodов E### существуют в references/arsenal.md;
+- ссылки на sectionы 10.NN есть в arsenal.md или в AGENTS.md;
 - имя папки совпадает с полем name, описание не длиннее 1024 символов и без угловых скобок;
-- версия Конституции в AGENTS.md совпадает с первой записью CHANGELOG.md;
+- Constitution version в AGENTS.md совпадает с первой записью CHANGELOG.md;
 - в документах нет привязок к конкретному агенту или продукту (предупреждение);
 - нет старого названия навыка (ошибка).
 
@@ -56,7 +56,7 @@ def audit(root):
     arsenal_path = os.path.join(root, "references", "arsenal.md")
     for p in (skill_path, agents_path):
         if not os.path.isfile(p):
-            errors.append(f"нет файла: {os.path.relpath(p, root)}")
+            errors.append(f"missing file: {os.path.relpath(p, root)}")
     if errors:
         return errors, warnings
 
@@ -68,15 +68,15 @@ def audit(root):
     if not name:
         errors.append("SKILL.md: нет поля name")
     elif not (folder == name or folder.startswith(name) or (name in ('founder-copilot', 'profit-command') and any(x in folder for x in ('founder-copilot', 'profit-command')))):
-        errors.append(f"имя папки '{folder}' не совпадает с name '{name}'")
+        errors.append(f"имя папки '{folder}' does not match name '{name}'")
     if name and not re.fullmatch(r"[a-z0-9-]{1,64}", name):
         errors.append(f"name '{name}': только строчные латинские буквы, цифры и дефис, до 64 символов")
     if not desc:
-        errors.append("SKILL.md: пустое описание")
+        errors.append("SKILL.md: empty description")
     elif len(desc) > 1024:
         errors.append(f"описание {len(desc)} символов, лимит 1024")
     if "<" in desc or ">" in desc:
-        errors.append("описание содержит угловые скобки")
+        errors.append("description contains angle brackets")
 
     docs = {"SKILL.md": skill, "AGENTS.md": agents}
     for fn in ("references", "assets"):
@@ -93,9 +93,9 @@ def audit(root):
             if rel.startswith(".agent"):
                 continue
             if not os.path.exists(os.path.join(root, rel)):
-                errors.append(f"{label}: путь не найден: {rel}")
+                errors.append(f"{label}: path not found: {rel}")
 
-    # 2. методы и разделы
+    # 2. methodы и sectionы
     arsenal = read(arsenal_path) if os.path.isfile(arsenal_path) else ""
     if not arsenal:
         errors.append("нет references/arsenal.md")
@@ -104,12 +104,12 @@ def audit(root):
     for label, text in docs.items():
         for eid in set(METHOD_RE.findall(text)):
             if eid not in catalog_ids:
-                errors.append(f"{label}: метод {eid} не найден в каталоге")
+                errors.append(f"{label}: method {eid} not found in catalog")
         for sec in set(SECTION_RE.findall(text)):
             if sec not in headings and not sec.startswith("10.0"):
                 if sec in ("10.0", "10.1", "10.2", "10.3"):
                     continue
-                warnings.append(f"{label}: раздел {sec} не найден в заголовках")
+                warnings.append(f"{label}: section {sec} not found in headings")
 
     # 3. версии
     vm = re.search(r"\*\*Версия:\*\*\s*([0-9.]+)", agents)
@@ -119,18 +119,18 @@ def audit(root):
         if not cm:
             warnings.append("CHANGELOG.md: нет записи версии")
         elif cm.group(1) != vm.group(1):
-            errors.append(f"версия Конституции {vm.group(1)} не совпадает с CHANGELOG {cm.group(1)}")
+            errors.append(f"Constitution version {vm.group(1)} does not match CHANGELOG {cm.group(1)}")
     elif not vm:
-        errors.append("AGENTS.md: не найдена строка **Версия:**")
+        errors.append("AGENTS.md: missing string **Версия:**")
 
     # 4. универсальность и старые имена
     for label, text in docs.items():
         for w in VENDOR_WORDS:
             if re.search(r"\b" + re.escape(w) + r"\b", text):
-                warnings.append(f"{label}: привязка к продукту '{w}' (навык должен работать у любого агента)")
+                warnings.append(f"{label}: vendor lock-in '{w}' (skill must be vendor-neutral)")
         for old in OLD_NAMES:
             if old in text:
-                errors.append(f"{label}: старое название '{old}'")
+                errors.append(f"{label}: deprecated name '{old}'")
     return errors, warnings
 
 
@@ -140,10 +140,10 @@ def main():
     a = ap.parse_args()
     errors, warnings = audit(os.path.abspath(a.root))
     for e in errors:
-        print(f"ОШИБКА: {e}")
+        print(f"ERROR: {e}")
     for w in warnings:
-        print(f"ПРЕДУПРЕЖДЕНИЕ: {w}")
-    print(f"ошибок: {len(errors)}, предупреждений: {len(warnings)}")
+        print(f"WARNING: {w}")
+    print(f"errors: {len(errors)}, warnings: {len(warnings)}")
     return 1 if errors else 0
 
 

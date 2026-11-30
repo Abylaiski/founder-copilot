@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Журнал решений с датами пересмотра. Хранится в CSV: открывается в любой таблице, экспорт в Markdown.
+"""Журнал решений с датами review dueа. Хранится в CSV: открывается в любой таблице, экспорт в Markdown.
 
 Команды:
   decision_log.py add    --file <журнал.csv> --decision "..." --context "..." --lever price \
                           --expected "P50 +120K/год" --review 2027-02-01 [--options "A; B"]
-  decision_log.py due    --file <журнал.csv> [--on 2026-11-23]     # решения, пора пересмотреть
+  decision_log.py due    --file <журнал.csv> [--on 2026-11-23]     # решения, пора review dueеть
   decision_log.py close  --file <журнал.csv> --id 3 --outcome "..." --verdict worked|failed|mixed
   decision_log.py export --file <журнал.csv> [--format md|json]     # в stdout
 
@@ -58,23 +58,23 @@ def cmd_add(a):
     rows = load(a.file)
     if a.lever not in LEVERS:
         raise SystemExit(f"Ошибка: рычаг должен быть одним из {sorted(LEVERS)}")
-    review = parse_date(a.review, "дата пересмотра")
+    review = parse_date(a.review, "дата review dueа")
     if review <= date.today() and not a.allow_past:
-        raise SystemExit("Ошибка: дата пересмотра уже прошла. Укажите будущую дату или --allow-past.")
+        raise SystemExit("Ошибка: дата review dueа уже прошла. Укажите будущую дату или --allow-past.")
     new_id = max([int(r["id"]) for r in rows] or [0]) + 1
     rows.append({"id": str(new_id), "date": date.today().isoformat(), "decision": a.decision,
                  "context": a.context, "options": a.options or "", "lever": a.lever,
                  "expected_effect": a.expected, "review_date": review.isoformat(),
                  "status": "open", "outcome": "", "verdict": "", "closed_on": ""})
     save(a.file, rows)
-    print(f"Записано решение #{new_id}, пересмотр {review.isoformat()}.")
+    print(f"Decision recorded #{new_id}, review due {review.isoformat()}.")
 
 
 def cmd_due(a):
     on = parse_date(a.on, "дата") if a.on else date.today()
     due = [r for r in load(a.file) if r["status"] == "open" and parse_date(r["review_date"], "review_date") <= on]
     if not due:
-        print("Решений к пересмотру нет.")
+        print("Решений к review dueу нет.")
         return
     for r in sorted(due, key=lambda r: r["review_date"]):
         print(f"#{r['id']} [{r['review_date']}] {r['decision']} → ожидалось: {r['expected_effect']}")
@@ -86,12 +86,12 @@ def cmd_close(a):
     if not hit:
         raise SystemExit(f"Ошибка: решения #{a.id} нет в журнале.")
     if hit[0]["status"] == "closed":
-        raise SystemExit(f"Решение #{a.id} уже закрыто; новые итоги добавляются отдельным решением.")
+        raise SystemExit(f"Decision #{a.id} уже закрыто; новые итоги добавляются отдельным решением.")
     if a.verdict not in VERDICTS:
         raise SystemExit(f"Ошибка: вердикт должен быть одним из {sorted(VERDICTS)}")
     hit[0].update(status="closed", outcome=a.outcome, verdict=a.verdict, closed_on=date.today().isoformat())
     save(a.file, rows)
-    print(f"Решение #{a.id} закрыто: {a.verdict}.")
+    print(f"Decision #{a.id} closed: {a.verdict}.")
 
 
 def cmd_export(a):
@@ -113,7 +113,7 @@ def cmd_export(a):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Журнал решений с датами пересмотра")
+    ap = argparse.ArgumentParser(description="Журнал решений с датами review dueа")
     ap.add_argument("--file", default=os.path.join(".agent", "DECISIONS.csv"))
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("add")

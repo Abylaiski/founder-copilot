@@ -74,7 +74,7 @@ def main():
         with open(args.input, encoding="utf-8") as fh:
             data = json.load(fh)
     except (OSError, json.JSONDecodeError) as exc:
-        print(f"ОШИБКА: не удалось прочитать JSON: {exc}", file=sys.stderr)
+        print(f"ERROR: не удалось прочитать JSON: {exc}", file=sys.stderr)
         return 2
     findings = audit(data)
     if args.format == "json":
