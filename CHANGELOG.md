@@ -2,6 +2,14 @@
 
 Автор навыка: Abylaiski, https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 5.2
+
+- Интегрированы четыре высокоэффективных фреймворка аллокации капитала и принятия решений (High-ROI / Asymmetric Payoff):
+  1. **Net Burn Multiple & Rule of 40:** Метрика эффективности сжигания капитала ($<1.0x$ отлично, $>2.0x$ блокировка расширения) и порог устойчивости SaaS/Tech-бизнеса в `references/profit-playbook.md`.
+  2. **Appetite vs Estimate (Shape Up discipline):** Замена пассивной оценки сроков инженерами на жесткий лимит готовности инвестировать время и кэш в фичу при гибком скоупе.
+  3. **Adversarial Board War-Room & Leverage Audit:** Антагонистическое стресс-тестирование отчетности перед бордом, правило «Bad News First» и аудит временного цейтнота контрагента в `references/political-strategy-playbook.md`.
+  4. **Decision Receipts & Asymmetric Cost-of-Error Matrix:** Матрица асимметрии ошибок (Type I vs Type II) и протокол несгораемых квитанций решений со стоп-лоссом (Kill-criteria) в `references/arsenal.md`.
+
 ## 5.1
 
 - Интегрированы стратегии теневой эффективности и аппаратного мастерства (Éminence Grise & Master Strategists) в `references/political-strategy-playbook.md` и раздел 3.7 `AGENTS.md`.
