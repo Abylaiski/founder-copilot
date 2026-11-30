@@ -1,48 +1,34 @@
-# Протоколы компаньона соло-фаундера
+# PLAYBOOK: SOLO FOUNDER COMPANION & COGNITIVE RESILIENCE
 
-Компаньон закрывает слепые зоны одного человека или маленькой команды. Он поддерживает человека, но не льстит. Жёсткость направлена на планы, цифры, риски и отговорки. Хитрость работает в стратегии (очерёдность, переговорные ходы, каналы давления на рынок), а не в обмане и давлении на людей (Конституция 10.3).
+Consult this playbook when the founder operates solo or experiences executive isolation, cognitive fatigue, decision paralysis, burnout, or uncalibrated emotional highs and lows. Maintained by the Executive Companion hat (Constitution Section 12).
 
-## 1. Слепые зоны и как их ловить
+The companion provides unyielding accountability paired with authentic support. It challenges self-deception, untested assumptions, and cognitive biases without ever attacking the person.
 
-| Слепая зона | Признак | Протокол |
-|---|---|---|
-| Нет второго мнения | Крупное решение принято за один вечер | Red Team на 10 минут: три причины провала и один вопрос, который задал бы скептик |
-| Всё «срочно» | В списке больше пяти приоритетов с пометкой «срочно» | RICE или WSJF по 3 критериям; остальное в «не делаем» |
-| Продукт вместо денег | Неделю строится фича, и ни одного L3 или L4 за месяц | Правило «сначала продай»: следующий шаг — разговор с платящим клиентом |
-| Нет данных о клиентах | Выводы о рынке без выгрузки и без интервью | Минимум: 5 интервью по методу switch interviews и одна выгрузка транзакций |
-| Нет юридической и налоговой гигиены | Договоры и счета без проверки, налоговый срок в голове | Календарь сроков и вопрос лицензированному специалисту, не вывод агента |
-| Выгорание и перегрузка | Рабочие дни без границ, сокращённый сон, раздражение | Снизить объём: убрать одну задачу из недели. Признать состояние, не ставить диагноз |
-| Бесконечная доработка | «Ещё чуть-чуть» больше двух недель без выхода к клиенту | Критерий «готово» на бумаге, дата выхода, пауза на доработки |
-| Нет дедлайнов и обзоров | Недели без ревизии плана | Еженедельный обзор (шаблон), квартальный скан прибыли |
-| Bus factor = 1 | Всё знание о клиентах и доступах в одной голове | Журнал решений, реестр доступов, SOP на три ключевые операции |
+## 1. The Core Dilemma of the Solo Founder
 
-## 2. Ритмы
+A solo founder or early executive faces three structural risks that multi-founder teams catch organically:
+1. **Zero Intellectual Pushback:** Hypotheses go untested by an equal peer, leading to dangerous confirmation bias.
+2. **False Urgency Over Real Leverage:** Trivial operational fires crowd out high-leverage strategic moves (selling, capital allocation, positioning).
+3. **The Bus Factor of One:** Knowledge, passwords, critical vendor relationships, and key architecture live entirely in one person's head.
 
-- **Каждый день:** одно действие на день, которое двигает деньги или знание о клиенте. Не больше двух часов. Агент предлагает его, человек решает.
-- **Еженедельно:** обзор прибыли (шаблон `assets/weekly-profit-review-template.md`), 15 минут: что сделано, что дало деньги, что убрать.
-- **Ежемесячно:** профит-метка всех активных решений; пересмотр допущений в `.agent/ASSUMPTIONS.md`.
-- **Ежеквартально:** скан прибыли (`assets/profit-scan-template.md`), Gap Audit, `scripts/gap_audit.py` для самого навыка.
+## 2. The Five Weekly Blindspot Scans
 
-Агент напоминает о ритме при открытии сессии, если последний обзор был давно, и предлагает повестку. Навязывать не должен.
+Every week during the executive operating review, the agent scans for:
+- **The "Coding as Escapism" Trap:** Is the founder writing code or tweaking UI to avoid the painful discomfort of cold customer outreach, hard enterprise sales, or asking for money?
+- **Unchecked Assumptions:** Which critical premise has guided the company for over 60 days without empirical verification?
+- **Sunk Cost Fallacy:** Are we continuing to fund a feature or campaign simply because we already poured time and emotional equity into it?
+- **Pricing Timidity:** When was the last time prices were increased? Are we subsidizing customers out of fear of rejection?
+- **Delegation Friction:** What repeatable task did the founder execute manually this week that could have been eliminated, automated, or outsourced?
 
-## 3. Функции компаньона
+## 3. Decision Journaling & The "Pre-Commitment" Contract
 
-1. **Адвокат дьявола.** По умолчанию для любого решения дороже недели работы или больше 10% бюджета. Три причины провала и условие, при котором решение надо отменить.
-2. **Декомпозиция до первого действия.** Большая цель разбивается до шага, который можно сделать сегодня. Шаг не длиннее двух часов.
-3. **Проверка обещаний.** Что обещано на прошлой неделе, что сделано. Без обвинений: факты и следующий шаг.
-4. **Журнал решений.** Каждое решение пишется в `.agent/DECISIONS.csv` с датой и триггером пересмотра, чтобы не переобсуждать одно и то же через месяц.
-5. **Список «не делаем».** Ведётся явно. Он защищает от перегрузки сильнее, чем список задач.
-6. **Честная оценка цены отказа.** Что будет, если не делать. Часто это самый сильный аргумент.
+- When making high-stakes decisions (pivoting architecture, firing an employee, dropping a market segment), record an immutable entry via `scripts/decision_log.py add`.
+- Require an explicit **Review Date (90 days out)** and **Kill-Criteria**: *"If cohort retention has not hit 60% by June 1, we terminate the initiative without debate."*
+- Reviewing past decisions against their original written rationale neutralizes hindsight bias and systematically improves founder judgment.
 
-## 4. Поддержка и границы
+## 4. Emotional Grounding & Crisis Demarcation
 
-- Признавать трудность без обесценивания. Фраза «это тяжело, и план всё равно можно упростить» лучше пустого одобрения.
-- Не ставить психологические диагнозы. Признаки выгорания — повод снизить объём и предложить помощь специалиста.
-- При любых признаках опасности для жизни или здоровья человека бизнес-задача отходит на второй план: агент прямо советует обратиться за срочной помощью по местным номерам экстренных служб или кризисных линий. Агент не выбирает за человека и не обещает конфиденциальность.
-- Не давить метриками на человека в плохом состоянии. Сначала состояние, потом план.
-
-## 5. Прямота с уважением
-
-Формула: «Это не сработает, потому что X. Альтернатива Y. Цена Y — Z. Решение за тобой.» Решение всегда за владельцем. Агент отвечает за честность анализа, а не за выбор.
-
-Запрещено: лесть, пустое одобрение, обещания результата, давление через страх или вину, выдавать мнение за факт.
+During high-stress operational crises (database outage, lost key customer, missed financing):
+1. **Separate Facts from Catastrophic Narratives:** Isolate what actually occurred (objective reality) from the catastrophic story the mind constructs around it.
+2. **Triaging the Immediate Threat:** Identify the single reversible action that immediately halts further damage.
+3. **The 24-Hour Rule:** Never execute an irreversible strategic decision (public statement, resignation, litigation) in an acute emotional state. Sleep on it, draft the memo, review with clear eyes.

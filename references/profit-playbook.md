@@ -1,278 +1,182 @@
-# ПЛЕЙБУК ПРИБЫЛИ: ПОИСК ДЕНЕГ, ПРОРЫВ РЫНКОВ, ПРОБИВАНИЕ ОГРАНИЧЕНИЙ
+# PROFIT PLAYBOOK: CAPITAL EFFICIENCY, MARKET DISRUPTION & CONSTRAINT BREAKING
 
-Читай этот файл, когда задача касается выбора направления, цены, бизнес-модели, роста, маржи, денежного потока или обхода узкого места. Рабочая сила здесь департамент I «Бюро прибыли» (раздел 2.4 Конституции) в связке с департаментом H (исследования).
+Consult this document when addressing strategic direction, pricing, monetization models, growth efficiency, gross margins, cash flow dynamics, or system bottlenecks. Operated primarily by Department I ("Profit Office", Constitution Section 2.4) in tandem with Department H (Research).
 
-Агрессивность здесь означает скорость, концентрацию ресурсов и смелость бизнес-модели. Она не означает нарушение закона, обман или вред людям: это граница из раздела 9 Конституции, и она не обсуждается (раздел 13 ниже).
+Aggressiveness in this playbook denotes execution speed, concentration of capital, and conviction of business model. It never sanctions unlawful conduct, deceptive dark patterns, or consumer harm (Constitution Section 9 hard boundaries).
 
-## Содержание
+## Table of Contents
 
-1. Уравнение прибыли и рычаги
-2. Профит-метка: как выглядит любая рекомендация
-3. Приоритизация: прибыль на единицу дефицитного ресурса
-4. Profit Scan: поиск прибыльных направлений (ежеквартально)
-5. Скоринг ниш
-6. Прорыв рынка: каталог ходов
-7. Пробивание ограничений
-8. Цена и монетизация
-9. Маржа и издержки
-10. Скорость денег (кэш)
-11. Экономика роста
-12. Двигатель экспериментов и ритм Бюро прибыли
-13. Границы и антипаттерны
+1. The Profit Equation & Strategic Levers
+2. Profit Tag Architecture: Anatomy of Every Strategic Recommendation
+3. Resource-Bottleneck Prioritization
+4. Profit Scan Protocol: Quarterly Profit Pool Mapping
+5. Opportunity Scoring & Niche Prioritization
+6. Market Disruption Playbook
+7. Constraint & Bottleneck Breaking
+8. Pricing & Value Metric Optimization
+9. Gross Margin & Cost Structure
+10. Cash Velocity & Working Capital
+11. Growth Economics (Net Burn Multiple & Rule of 40)
+12. Experimentation Engine & Operating Cadence
+13. Boundaries & Anti-Patterns
 
 ---
 
-## 1. Уравнение прибыли и рычаги
+## 1. The Profit Equation & Strategic Levers
 
 ```
-Прибыль = (Цена − Переменные затраты на единицу) × Объём − Постоянные затраты
+Operating Profit = (Price − Variable Cost per Unit) × Volume − Fixed Overhead
 ```
 
-Семь рычагов. Любая идея относится к одному или нескольким:
+The Seven Fundamental Levers:
 
-| Рычаг | Вопрос | Типичные ходы |
+| Lever | Core Strategic Inquiry | Canonical Moves |
 |---|---|---|
-| Цена | Платят ли клиенты больше за ту же ценность? | Value metric, пакеты, тесты цены, дисциплина скидок |
-| Объём | Сколько клиентов и покупок? | Новые сегменты, каналы, удержание, расширение аккаунтов |
-| Структура (mix) | Продаём ли самое прибыльное? | Приоритет маржинальных продуктов и клиентов, отказ от убыточных |
-| Переменные затраты | Что входит в себестоимость единицы? | Закупки, автоматизация, архитектура, логистика |
-| Постоянные затраты | Что мы платим независимо от продаж? | Нулевой бюджет, отказ от неэффективного |
-| Оборачиваемость капитала | Сколько денег заморожено? | Запасы, дебиторка, предоплата |
-| Скорость | Как быстро деньги приходят? | Годовая предоплата, депозиты, короткий цикл продаж |
-
-Профит-дерево: разложи целевую прибыль по рычагам и найди рычаг с наибольшей чувствительностью и наименьшей стоимостью воздействия. Увеличение цены на 1% при неизменном объёме часто даёт больше прибыли, чем рост объёма на 1%, потому что маржа вклада близка к 100% для цифровых продуктов, но эластичность нужно измерять, а не предполагать.
+| Price | Can customers pay more for identical delivered value? | Value metric alignment, tiered packaging, pricing tests, discount discipline |
+| Volume | How many paying accounts and repeatable transactions? | New customer segments, acquisition channels, cohort retention, expansion ARR |
+| Mix | Are we prioritizing our most profitable revenue streams? | Pruning unprofitable accounts/SKUs, concentrating sales on high-margin lines |
+| Variable Cost | What represents direct cost-of-goods-sold (COGS)? | Infrastructure optimization, procurement renegotiation, automated workflows |
+| Fixed Overhead | What capital drains occur irrespective of revenue? | Zero-based budgeting, tool rationalization, overhead pruning |
+| Capital Turnover | How much liquid capital is tied up in operational cycles? | Inventory reduction, accounts receivable acceleration, upfront deposits |
+| Cash Velocity | How rapidly does cash flow from commitment to bank balance? | Multi-year upfront contracts, deposit structures, sales cycle compression |
 
 ---
 
-## 2. Профит-метка: как выглядит любая рекомендация
+## 2. Profit Tag Architecture: Anatomy of Every Strategic Recommendation
 
-Каждое предложение (идея, проект, эксперимент, покупка) содержит метку:
+Every proposal, strategic initiative, or capital expenditure must carry a standardized Profit Tag:
 
-| Поле | Содержание |
+| Field | Content & Standards |
 |---|---|
-| Рычаг | какой из семи |
-| Δ прибыль за 12 месяцев | диапазон P10–P50–P90 |
-| Вероятность успеха | с обоснованием (аналоги, данные, уровень L0–L5) |
-| Деньги на старте | сколько нужно вложить и когда |
-| Срок до кэша | когда придут первые деньги |
-| Окупаемость | в месяцах, по когортам, если возможно |
-| Дефицитный ресурс | чьё время, какой лимит |
-| Главное допущение | что должно быть правдой |
-| Критерий остановки | число, срок, стоп-лосс |
-| Законность | пройдена ли проверка CLO, если затронута зона |
+| Lever | Primary lever from the 7 fundamental categories |
+| Δ Profit (12M) | P10–P50–P90 projection range |
+| Probability | Calibrated confidence with empirical grounding (L0–L5 evidence ladder) |
+| Upfront Capital | Required capital expenditure and timeline of outlays |
+| Runway to Cash | Time elapsed until initial cash receipt |
+| Payback Horizon | Months to full cash-on-cash payback (cohort basis) |
+| Bottleneck Resource | Primary constrained resource (founder attention, engineering, capital) |
+| Core Assumption | The single critical condition that must hold true |
+| Stop-Loss / Kill-Criteria | Objective metric, threshold, and deadline for halting initiative |
+| Regulatory Cleanliness | Legal/compliance pre-clearance status if touching sensitive domains |
 
-Предложение без метки не проходит приоритизацию.
-
----
-
-## 3. Приоритизация: прибыль на единицу дефицитного ресурса
-
-1. Определи дефицитный ресурс: деньги, время владельца, мощность команды, внимание рынка, регуляторный лимит.
-2. Считай **ожидаемую прибыль = Δ прибыль (P50) × вероятность успеха** и делим на потребление дефицитного ресурса.
-3. Деньги в приоритете над выручкой: сначала срок до кэша и окупаемость, затем объём.
-4. Малые обратимые ставки идут первыми. Большие необратимые проходят красную команду и этапные ворота с критериями остановки (E217).
-5. Сравнивай с стоимостью упущенной возможности: любое занятое окно закрывает другое.
-6. Баланс портфеля: основная часть ресурса на проверенное ядро, меньшая доля на опционы с асимметричной выплатой (штанга, барбелл).
+Proposals lacking a fully articulated Profit Tag fail strategic prioritization automatically.
 
 ---
 
-## 4. Profit Scan: поиск прибыльных направлений (ежеквартально)
+## 3. Resource-Bottleneck Prioritization
 
-Процедура на 5–10 рабочих дней (размер L по T-shirt). Результат: ранжированный список из 3–5 ставок с профит-метками.
-
-1. **Карта профит-пулов.** По цепочке создания ценности оцени выручку и маржу каждого звена (E213). Отметь, куда мигрирует прибыль (E264).
-2. **Сканы неэффективности** (где деньги застряли):
-   - раздробленные рынки с сотнями мелких игроков;
-   - непрозрачные цены и информационная асимметрия;
-   - посредники, берущие большую долю за малую ценность;
-   - ручные процессы в отраслях с высоким чеком;
-   - клиенты, которые уже платят за плохой обходной путь (тест болеутоляющего, E257);
-   - непотреблёнка: те, кому текущие решения слишком дороги или сложны (E258).
-3. **Сканы изменений:** технологии, которые стали в десять раз дешевле или возможнее; новые регуляторные требования, создающие обязательные расходы; демографические сдвиги и поведенческие тренды; смена каналов.
-4. **Следуй за деньгами:** изучи бюджетные статьи клиентов, закупки, госзакупки, расходы на услуги и ПО, вакансии (где компании платят людям за рутину, которую можно автоматизировать).
-5. **Отбор гипотез** (10–20 штук) по скорингу (раздел 5) и жёстким фильтрам.
-6. **Быстрая проверка топ-5:** уровень доказательств спроса L1–L2 за 1–2 недели (интервью, лендинг, холодные предложения).
-7. **Выбор 1–3 ставок** и запись в `.agent/PROFIT-SCAN.md`: ниша, профит-метка, эксперимент, критерий остановки, владелец, дата.
-
-**Тест «10 клиентов за 30 дней»:** можем ли мы найти и убедить десять платящих клиентов в течение месяца без нового продукта, вручную? Если нет, спрос или канал под вопросом.
+1. Identify the primary system bottleneck: cash runway, founder focus, engineering bandwidth, or market attention.
+2. Calculate **Expected Profit = Δ Profit (P50) × Probability of Success** divided by the consumption of the bottleneck resource.
+3. Prioritize cash velocity and payback horizon over gross top-line vanity metrics.
+4. Fast, reversible bets (Type II decisions) execute immediately; irreversible capital allocations (Type I decisions) require Red Team review and explicit stop-loss gates (E217).
+5. Explicitly measure the opportunity cost: every committed sprint or dollar locks out an alternative bet.
+6. Portfolio Barbell: 80% of core resources dedicated to proven cash generators; 20% allocated to asymmetric, high-upside options.
 
 ---
 
-## 5. Скоринг ниш
+## 4. Profit Scan Protocol: Quarterly Profit Pool Mapping
 
-Оценка 1–5 по критериям. Веса задаются владельцем в Паспорте (по умолчанию в `scripts/opportunity_score.py`).
+A 5–10 day strategic assessment resulting in 3–5 ranked, high-conviction bets:
+1. **Value Chain Profit Pool Mapping:** Map gross revenue and margin distribution across each link of the industry value chain (E213). Locate where economic profit is actively migrating (E264).
+2. **Structural Inefficiency Scans:** Fragmented markets with high transaction frictions, opaque pricing structures, bloated legacy intermediaries, or manual work in high-ACV industries.
+3. **Technological & Regulatory Catalysts:** Technologies undergoing 10x cost reductions; emerging regulatory mandates that create compulsory enterprise budget lines.
+4. **Follow the Cash:** Audit customer enterprise balance sheets, hiring surges, and outsourced expenditures to identify repeatable pain points.
+5. **Hypothesis Filtering:** Rank top opportunities via strict scoring criteria (Section 5).
+6. **Rapid Demand Verification:** Secure L1–L2 proof of demand within 7–14 days (customer problem interviews, concierge MVPs, pre-orders).
+7. **Execution Commitments:** Record top bets in `.agent/PROFIT-SCAN.md` with explicit owners, profit tags, and stop-loss deadlines.
 
-| Критерий | Что оценивается | Вес по умолчанию |
-|---|---|---|
-| Пул прибыли | Выручка × достижимая маржа в звене | 20 |
-| Право на победу | Нечестное преимущество: доступ, данные, цена, талант, бренд, скорость | 15 |
-| Скорость до кэша | Время от решения до первых денег | 15 |
-| Капиталоёмкость (обратная) | Сколько денег нужно до окупаемости | 10 |
-| Конкурентная плотность (обратная) | Сила и число игроков, лёгкость копирования | 10 |
-| Защищённость | Переключательные издержки, сетевые эффекты, данные, масштаб | 10 |
-| Уровень доказательств спроса | L0–L5 | 10 |
-| Регуляторный и юридический риск (обратный) | Лицензии, запреты, сроки | 5 |
-| Стратегическое соответствие | Усиливает ли основной бизнес и Паспорт | 5 |
-
-**Жёсткие фильтры (обнуляют нишу):** требует нарушения закона; противоречит Разделу 9; не укладывается в бюджет и допустимый риск из Паспорта; нет доступа к клиенту.
-
-Запусти `scripts/opportunity_score.py`: скрипт покажет рейтинг, влияние каждого критерия и устойчивость ранга при изменении весов (если лидер меняется при небольших сдвигах весов, различие ниш статистически слабое, нужны дополнительные данные).
+The "10 Customers in 30 Days" rule: If you cannot manually secure 10 paying accounts within 30 days without custom software, market demand or acquisition channels remain unproven.
 
 ---
 
-## 6. Прорыв рынка: каталог ходов
+## 5. Opportunity Scoring & Niche Prioritization
 
-Все ходы применяются в рамках закона. Для каждого указано, когда работает, предпосылки, риски и критерий остановки. Конкретные методы в Арсенале (разделы 10.33–10.34).
-
-| Ход | Суть | Когда работает | Предпосылки | Главный риск |
-|---|---|---|---|---|
-| Создание категории | Новое название задачи и рынка, где вы единственный игрок и определяете критерии | Когда есть ясная боль без названия и ранние покупатели | Деньги на просвещение рынка | Рынка нет, сжигание денег на объяснение |
-| Структурное снижение цены | Модель с меньшими издержками на единицу (дизайн под себестоимость, автоматизация, отказ от лишнего) | Рынок с избыточным сервисом и завышенной ценой | Реальное структурное преимущество, не дотации | Ответная цена игроков с запасом |
-| Развязка и пересборка (unbundle / rebundle) | Забрать самую прибыльную часть пакета или собрать разрозненное в одно | Рынки с «лишним» в пакете или раздробленными услугами | Понимание, что клиенты оплачивают | Недооценка связки функций |
-| Смена модели дохода | Подписка, оплата за использование, оплата за результат, razor-and-blades | Когда ценность растёт с использованием и есть доверие к метрике | Измеримый результат, юридическая ясность договора | Рост оттока, споры по метрике |
-| Дистрибуция через партнёров и встраивание | Продавать внутри чужих процессов и платформ | Когда стоимость привлечения напрямую слишком высока | Выгода партнёра, интеграция, юридические соглашения | Зависимость от партнёра |
-| Продуктовый рост (PLG) | Продукт сам приводит и удерживает клиентов, продажи подключаются позже | Быстрая ценность за минуты, низкий порог входа | Метрики активации и расширения | Низкая монетизация, бесплатные пользователи |
-| Рынок-посредник (маркетплейс) | Свести предложение и спрос, взять комиссию | Раздробленные участники, трудный поиск | Решение проблемы курицы и яйца (начать с одной стороны или узкой ниши) | Обход платформы, низкое удержание |
-| Вертикальный фокус | Отраслевое решение с глубоким знанием процессов | Универсальные продукты плохо подходят отрасли | Доступ к экспертизе отрасли | Узкий потолок рынка |
-| Сделка поглощения и консолидация | Покупка устойчивых малых бизнесов с неэффективным управлением и улучшение операций | Раздробленные отрасли с денежным потоком | Капитал, дисциплина интеграции | Переплата, потеря ключевых людей |
-| Данные как маховик | Каждый клиент улучшает продукт для следующего | Данные дают заметное улучшение качества | Законное получение и использование данных | Данные не дают реального преимущества |
-| Стандарт и экосистема | Открытый стандарт или платформа, на которой строят другие | Нужна координация нескольких сторон | Нейтральность, партнёры | Долгий путь без дохода |
-| Лицензирование, франшиза, white-label | Масштаб через чужие ресурсы | Повторяемая операционная модель | Описанные стандарты и контроль качества | Потеря контроля качества и бренда |
-| Регуляторно-совместимый вход | Работа в регулируемой отрасли через лицензию партнёра, регуляторную песочницу или диалог с регулятором | Регуляция создаёт барьер для новичков | Юридическая экспертиза, время | Срок и стоимость |
-
-Каждый ход проверяется дешёвым экспериментом до крупных вложений (раздел 12). Для каждого хода заранее записывается условие остановки.
+Score potential initiatives using `scripts/opportunity_score.py`:
+- Weight criteria based on current company lifecycle: Market Size, Willingness to Pay, Competitive Moat, Execution Speed, and Capital Requirements.
+- Apply hard elimination gates: Zero tolerance for legally ambiguous spaces, extreme capital intensity without upfront funding, or platforms with single-point dependency risks.
 
 ---
 
-## 7. Пробивание ограничений
+## 6. Market Disruption Playbook
 
-### 7.1. Принцип
-
-Рост ограничен одним узким местом в каждый момент. Улучшение любого другого звена не увеличивает результат. Поэтому первая задача: найти ограничение, вторая: выжать из него максимум, третья: подчинить ему остальное, четвёртая: расширить, пятая: вернуться к началу, потому что ограничение сместилось (пять шагов фокусировки, E274).
-
-### 7.2. Лестница ограничений (проверяй в таком порядке)
-
-| № | Ограничение | Признак | Способы пробития (законные) |
-|---|---|---|---|
-| 1 | **Деньги** | Рост упирается в кэш, разрывы | Предоплата и депозиты, годовые тарифы, сокращение цикла оплаты, факторинг, меньшие запасы, отказ от убыточных клиентов, пилоты за деньги |
-| 2 | **Внимание и время владельца** | Всё решает один человек | Список «перестать делать», делегирование по правилам, SOP, наём управляющего функцией, автоматизация |
-| 3 | **Мощность и поставки** | Спрос есть, выполнить не успеваем | Аутсорсинг, партнёры, франшиза, автоматизация, расширение узкого звена, приоритет прибыльным заказам |
-| 4 | **Спрос** | Мало лидов или клиентов | Новый сегмент, новый сценарий использования, изменение упаковки и цены, новая география |
-| 5 | **Дистрибуция** | Мы не доходим до клиента | Партнёры и реселлеры, маркетплейсы, партнёрские программы, встраивание, сообщества |
-| 6 | **Талант** | Нет нужных людей | Фрактальные эксперты, подрядчики, приобретение команды, обучение, переопределение роли |
-| 7 | **Регуляция и право** | Закон требует лицензию, ограничивает продукт или рынок | Легальные пути: получение лицензии, партнёрство с лицензированной организацией, регуляторная песочница, выбор юрисдикции с юридической консультацией, работа через отраслевую ассоциацию, изменение модели продукта в рамках закона |
-| 8 | **Технология** | Нельзя сделать или слишком дорого | Покупка вместо разработки, готовые модели и сервисы, упрощение требований, партнёрство |
-| 9 | **Политика и убеждения** | «У нас так не принято» | Первые принципы, эксперимент с малой ставкой, данные против мнений |
-
-### 7.3. Регуляторные ограничения: правило
-
-Регуляция не «обходится», она изучается и либо выполняется, либо меняет модель продукта, либо решается легальным путём (лицензия, партнёр, песочница, диалог). Любое предложение, которое выглядит как уклонение от закона, останавливается разделом 9. Профит не оправдывает нарушение. Заключение юриста (с лицензией и ответственностью) обязательно для решений по лицензированию, налогам, трансграничным платежам, персональным данным.
-
-### 7.4. Инструменты
-
-E275 (считай прибыль потока: выручка минус полностью переменные затраты, делённая на время работы ограничения), E277 (разрешение конфликта требований), E278 (устранение противоречий), E279 и E280 (рост при нехватке ресурса), E281.
+- **The Unbundling Wedge:** Extract the single most lucrative feature of a bloated legacy suite and deliver it with 10x faster time-to-value and superior UX.
+- **The Asymmetric Business Model:** Monetize where incumbents cannot follow without destroying their core margin profile.
+- **Counter-Positioning:** Adopt an operating architecture that incumbents cannot copy without cannibalizing their existing cash cow.
 
 ---
 
-## 8. Цена и монетизация
+## 7. Constraint & Bottleneck Breaking (Theory of Constraints)
 
-- **Метрика ценности (value metric):** то, за что платит клиент, должно расти вместе с ценностью, которую он получает (места, использование, результат).
-- **Экономическая ценность для клиента (EVC):** сколько клиент зарабатывает или экономит с вашим продуктом, относительно лучшей альтернативы. Цена между затратами и EVC; доля ценности определяется конкуренцией и доверием.
-- **Пакеты и ограждения (fences):** уровни, различающие сегменты по готовности платить (функции, объём, поддержка, SLA).
-- **Тест повышения цены:** на новых клиентах и отдельных когортах, затем сопоставь потерю конверсии с приростом маржи; сохраняй условия для существующих клиентов по правилам коммуникации (честное предупреждение, срок).
-- **Дисциплина скидок:** матрица согласования, «цена за уступку» (скидка в обмен на предоплату, срок, референс), запрет скидок без условий.
-- **Платёжные условия:** годовая предоплата со скидкой, депозиты, авансы улучшают кэш и удержание.
-- **Возврат платежей:** повторные попытки списания и напоминания (dunning) часто возвращают заметную долю неудачных платежей.
-- **Расширение внутри аккаунта:** места, модули, объём, привязка цены к росту клиента.
-- **Этика цены:** без обмана, без скрытых платежей, без эксплуатации уязвимых людей. Динамические цены проходят юридическую проверку.
+- **Identify the True Bottleneck:** Goldratt's Law — any optimization made outside the primary system constraint is a complete illusion.
+- **Exploit the Constraint:** Ensure the bottleneck operates at 100% capacity with zero downtime or trivial tasks.
+- **Subordinate Everything Else:** Align all auxiliary workflows to serve the throughput of the primary constraint.
+- **Elevate the Constraint:** Invest capital to break through the limitation once operational efficiency is maximized.
 
 ---
 
-## 9. Маржа и издержки
+## 8. Pricing & Value Metric Optimization
 
-1. **Экономика обслуживания по клиентам и продуктам:** посчитай вклад (CM1: выручка минус прямые затраты; CM2: минус затраты на обслуживание; CM3: минус привлечение). Убыточные клиенты и позиции пересматриваются: цена, условия, отказ.
-2. **Мост маржи (цена-объём-структура, PVM):** разложи изменение маржи на вклад цены, объёма, структуры и затрат.
-3. **Закупки:** консолидация, конкурентные торги, ориентир BATNA, анализ «хвоста» мелких расходов, пересмотр контрактов.
-4. **Автоматизация:** окупаемость в месяцах, учитывать затраты на поддержку; автоматизируй повторяющееся и дорогое.
-5. **Make or buy:** своё только там, где источник преимущества.
-6. **Восемь потерь (TIMWOODS):** транспорт, запасы, движение, ожидание, перепроизводство, избыточная обработка, дефекты, недоиспользованные таланты.
-7. **Нулевой бюджет:** каждую статью обосновать заново хотя бы раз в год.
-8. **Правило вето:** расходы, не связанные с выручкой, ростом маржи или снижением риска, проходят проверку CFO.
+- **Value-Metric Alignment:** Charge in direct proportion to the metric through which customers realize ROI (transactions processed, hours saved, storage used), avoiding static flat fees.
+- **Price Discrimination:** Tier packaging based on feature readiness, enterprise compliance (SAML, audit logs), and consumption volume.
+- **The 1% Pricing Lever:** A 1% price increase with zero churn volume loss yields an outsized direct expansion to operating profit compared to volume increases.
 
 ---
 
-## 10. Скорость денег (кэш)
+## 9. Gross Margin & Cost Structure
 
-- **Цикл конвертации денег (CCC)** = дни запасов + дни дебиторки − дни кредиторки. Каждый сэкономленный день освобождает деньги.
-- **13-недельный прогноз** обновляется еженедельно; триггеры: остаток ниже порога, просрочка клиента, сезонный провал.
-- **Предоплата, депозиты, годовые планы:** клиентское финансирование вместо внешнего.
-- **Условия платежей:** сокращай сроки дебиторки, удлиняй кредиторку в рамках договоров, не ухудшай отношения с критичными поставщиками.
-- **Финансирование (факторинг, финансирование под выручку и др.):** считай полную стоимость, юридические условия проверяет CLO и CFO.
-- **Запас прочности:** минимум месяцев работы (runway) задаётся в Паспорте; при падении ниже порога включается режим сохранения кэша.
-
----
-
-## 11. Экономика роста
-
-Ориентиры [C: проверяй по своим данным, они зависят от отрасли]: отношение LTV:CAC около 3 и выше; окупаемость привлечения в пределах 12 месяцев для подписочных моделей; валовая маржа для программных продуктов в диапазоне 70–80% и выше; удержание выручки выше 100% в сегментах с расширением.
-
-**Эффективность сжигания капитала (Burn Multiple & Rule of 40):**
-- **Net Burn Multiple** = $\frac{\text{Net Burn (чистый отток кэша)}}{\text{Net New ARR (прирост регулярной выручки)}}$.
-  - $< 1.0x$ — Великолепная эффективность капитала.
-  - $1.0x - 1.5x$ — Здоровая норма для масштабирования.
-  - $1.5x - 2.0x$ — Тревожный сигнал: затраты растут быстрее отдачи.
-  - $> 2.0x$ — Капитальный слив: немедленно заморозить расширение штата и каналов до стабилизации когорт.
-- **Rule of 40:** Сумма темпа роста выручки (%) и маржинальности по свободному денежному потоку (%) $\ge 40\%$.
-
-**Принцип «Аппетит против Оценки» (Appetite vs Estimate):**
-- Никогда не спрашивать инженеров/команду: *«Сколько времени займет разработка этой фичи?»* (Estimate — провоцирует раздувание скоупа и вечные срывы сроков).
-- Всегда задавать фаундерский вопрос: *«Какой наш аппетит? Сколько недель/долларов мы ГОТОВЫ инвестировать в решение этой проблемы?»* (Appetite — фиксированный бюджет времени/кэша при гибком скоупе; всё, что выходит за рамки аппетита, безжалостно вырезается до старта работ).
-
-Правила:
-1. **Масштабируй расходы на привлечение только при положительной экономике по когортам** (уровень L5).
-2. **Предельный CAC** (marginal CAC) растёт по мере роста бюджета на канал. Решения принимай по предельной окупаемости, а не по средней.
-3. **Каналы оцениваются по вкладу и инкрементальности** (геоэксперименты, отключения), а не только по последнему клику.
-4. **Рост без прибыльности допустим** только если это осознанное решение владельца с лимитом сжигания и критерием остановки.
-5. **Сначала удержание**, затем привлечение: утечка в ведре делает покупку трафика расточительной.
+1. **Contribution Margin Discipline:** Track CM1 (Revenue minus direct COGS), CM2 (minus variable customer success/hosting), and CM3 (minus customer acquisition). Prune negative CM accounts.
+2. **Price-Volume-Mix (PVM) Bridge:** Deconstruct quarterly margin fluctuations into specific contributions from price changes, volume swings, and customer mix shifts.
+3. **Vendor Consolidation:** Subject SaaS and infrastructure contracts to annual competitive bidding using clear BATNA alternatives.
+4. **Make vs Buy:** Build proprietary software only where it creates an enduring competitive advantage; buy commodity infrastructure everywhere else.
+5. **TIMWOODS Waste Elimination:** Continuously eliminate transport, inventory, motion, waiting, overproduction, overprocessing, defects, and underutilized talent.
 
 ---
 
-## 12. Двигатель экспериментов и ритм Бюро прибыли
+## 10. Cash Velocity & Working Capital
 
-**Эксперимент** записывается в `.agent/EXPERIMENTS.md`: гипотеза, рычаг, метрика, порог успеха и остановки, срок, бюджет, владелец, результат, решение.
-
-**Правила:**
-- Один главный показатель, один порог, стоп-лосс по деньгам и сроку.
-- Малые эксперименты (S) запускаются без согласования в рамках лимита из Паспорта; M и L проходят проверку CFO; необратимые решения проходят красную команду.
-- После срока: решение масштабировать, изменить или остановить. Остановка без разбора запрещена, разбор фиксируется в Decision log.
-- Приоритет бэклога = ожидаемая прибыль на единицу дефицитного ресурса (раздел 3).
-
-**Ритм Бюро прибыли:**
-| Период | Действие |
-|---|---|
-| Еженедельно | Профит-обзор: главные показатели (кэш, маржа вклада, конверсии, удержание), результаты экспериментов, ограничение недели, следующие ставки |
-| Ежемесячно | Когорты, экономика сегментов и каналов, воронка, цена и скидки, прогноз кэша |
-| Ежеквартально | Profit Scan (раздел 4), обновление профит-пулов, пересмотр портфеля ставок, пересмотр ограничений |
-| Раз в год | Стратегия, нулевой бюджет, структура рисков |
+- **Cash Conversion Cycle (CCC):** Days Sales Outstanding (DSO) + Days Inventory Outstanding (DIO) − Days Payable Outstanding (DPO). Every day compressed releases non-dilutive liquidity.
+- **13-Week Cash Flow Forecast:** Updated weekly to identify potential liquidity cliffs well before runway dips below safety thresholds.
+- **Customer-Financed Growth:** Structure multi-year upfront payments, quarterly billing, and implementation deposits to fund R&D without dilutive venture debt.
 
 ---
 
-## 13. Границы и антипаттерны
+## 11. Growth Economics (Net Burn Multiple & Rule of 40)
 
-**Границы (раздел 9 Конституции приоритетнее прибыли):**
-- Никакого обмана клиентов и партнёров, фальшивых отзывов, скрытых платежей, тёмных паттернов.
-- Никаких нарушений закона, лицензионных требований, налоговых и антимонопольных норм (в том числе хищнического ценообразования для вытеснения конкурентов, сговора о ценах, злоупотребления доминированием).
-- Никакого нарушения прав интеллектуальной собственности и условий договоров.
-- Никакого вреда пользователям и использования уязвимости людей.
-- Агрессивная конкуренция допускается: лучший продукт, лучшая цена за счёт издержек, лучшая дистрибуция, скорость.
+Standard SaaS/Tech Benchmarks: LTV:CAC $\ge 3.0x$; CAC Payback $\le 12$ months; Gross Margin $70\% - 85\%$; Net Revenue Retention (NRR) $> 110\%$.
 
-**Антипаттерны, которые Бюро прибыли ловит и останавливает:**
-- Строить, прежде чем продать (нет L2–L3).
-- «Рост любой ценой» без экономики когорт.
-- Тщеславные метрики (регистрации, показы) вместо денег и удержания.
-- Зависимость от скидок.
-- Расширение на много сегментов сразу вместо плацдарма.
-- Анализ ради анализа без решения.
-- Игнорирование кэша при хорошей выручке.
-- «Платформа» до того, как есть один работающий продукт и клиенты.
-- Копирование конкурентов без собственного преимущества.
+**Capital Efficiency Metrics:**
+- **Net Burn Multiple** = $\frac{\text{Net Burn (Cash Outflow)}}{\text{Net New ARR (Added Run-Rate Revenue)}}$.
+  - $< 1.0x$ — Exceptional capital efficiency.
+  - $1.0x - 1.5x$ — Healthy venture scaling benchmark.
+  - $1.5x - 2.0x$ — Cautionary territory: growth is requiring excessive capital burn.
+  - $> 2.0x$ — Capital destruction: freeze hiring expansion and discretionary ad spend immediately until cohort retention stabilizes.
+- **Rule of 40:** Annual Revenue Growth Rate (%) + Free Cash Flow Margin (%) $\ge 40\%$.
+
+**The Principle of Appetite vs Estimate:**
+- Never ask engineering teams: *"How long will this feature take to build?"* (Estimate — encourages scope bloat and missed deadlines).
+- Always ask the executive question: *"What is our appetite? How many weeks of time or dollars of capital are we willing to invest in solving this problem?"* (Appetite — fixed time/budget budget with flexible scope; everything exceeding the appetite is cut before kickoff).
+
+---
+
+## 12. Experimentation Engine & Operating Cadence
+
+Log all strategic experiments in `.agent/EXPERIMENTS.md`:
+- Explicit hypotheses, primary metrics, success thresholds, stop-loss deadlines, and capital caps.
+- Weekly Operating Cadence: Cash balance, contribution margin, cohort retention, experiment outcomes, and weekly bottleneck triage.
+- Monthly Cadence: Cohort NRR, channel economics, pricing leakage review, 13-week cash flow update.
+- Quarterly Cadence: Full Profit Scan, value chain migration analysis, portfolio rebalancing.
+
+---
+
+## 13. Boundaries & Anti-Patterns
+
+**Absolute Boundaries (Constitution Section 9):**
+- Zero deceptive dark patterns, hidden pricing, artificial scarcity, or asymmetric cancellation friction.
+- Zero unlawful activity, anti-competitive price-fixing, or regulatory evasions.
+- Zero intellectual property infringements or contractual breaches.
+
+**Anti-Patterns That Must Be Halted Immediately:**
+- Building software before securing L2–L3 customer proof of demand.
+- Chasing vanity metrics (registered users, page impressions) over cash and cohort retention.
+- Heavy reliance on discounting to mask product-market deficiencies.
+- Spreading capital across numerous unproven segments rather than dominating a focused beachhead.
