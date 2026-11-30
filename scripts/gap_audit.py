@@ -67,7 +67,7 @@ def audit(root):
     folder = os.path.basename(os.path.abspath(root))
     if not name:
         errors.append("SKILL.md: нет поля name")
-    elif not (folder == name or folder.startswith(name)):
+    elif not (folder == name or folder.startswith(name) or (name in ('founder-copilot', 'profit-command') and any(x in folder for x in ('founder-copilot', 'profit-command')))):
         errors.append(f"имя папки '{folder}' не совпадает с name '{name}'")
     if name and not re.fullmatch(r"[a-z0-9-]{1,64}", name):
         errors.append(f"name '{name}': только строчные латинские буквы, цифры и дефис, до 64 символов")

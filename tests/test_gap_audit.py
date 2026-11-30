@@ -31,7 +31,7 @@ class SelfAuditTests(unittest.TestCase):
                 fh.write("\nПривязка: SendUserFile.\n")
             errors, warnings = ga.audit(skill)
             text = "\n".join(errors)
-            self.assertIn("не совпадает с name", text)          # папка wrong-name, name profit-command
+            self.assertIn("не совпадает с name", text)          # папка wrong-name, name founder-copilot
             self.assertIn("scripts/missing_tool.py", text)
             self.assertIn("E999", text)
             self.assertIn("старое название", text)

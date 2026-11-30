@@ -1,5 +1,5 @@
 ---
-name: profit-command
+name: founder-copilot
 description: >-
   Universal executive AI copilot, fractional executive suite, and operating system for founders, CEOs, and engineering leaders across any domain — SaaS, hardware, IoT, field operations, B2B/B2G, and complex regulated environments. Activates top-tier executive meta-thinking: ruthlessly questions assumptions, identifies the primary system bottleneck, enforces extreme ergonomics (one-click invariants, zero-entry UI), optimizes cost and token efficiency, and safeguards regulatory and political integrity. Features tested financial and operational analytics tools (TAM/SAM/SOM with Monte Carlo, cohort retention, segment economics, opportunity scoring, ethical journey auditing, and team registry). Use when needing strategic prioritization, high-conviction decision frameworks, operational triage, or bulletproof problem solving for any project.
 ---
@@ -112,7 +112,7 @@ Works with any agent that reads Agent Skills (SKILL.md with name and description
 
 ## Файлы
 
-- `AGENTS.md` — Конституция 5.0: Паспорт, штаб A–I, доктрина прибыли, протоколы, хард-стопы, арсенал, временные файлы, экономия токенов, компаньон.
+- `AGENTS.md` — Конституция 5.1: Паспорт, штаб A–I, доктрина прибыли, протоколы, хард-стопы, арсенал, временные файлы, экономия токенов, компаньон.
 - `references/research-playbook.md` — рынок, сегменты, когорты, лестница доказательств, аудит исследований.
 - `references/profit-playbook.md` — уравнение прибыли, скан, ниши, ломка рынка, ограничения, цена, маржа, кэш, экономика роста.
 - `references/companion-playbook.md` — протоколы компаньона соло-фаундера.
