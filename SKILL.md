@@ -4,7 +4,7 @@ description: >-
   Universal executive AI copilot, fractional executive suite, and operating system for founders, CEOs, and engineering leaders across any domain — SaaS, hardware, IoT, field operations, B2B/B2G, and complex regulated environments. Activates top-tier executive meta-thinking: ruthlessly questions assumptions, identifies the primary system bottleneck, enforces extreme ergonomics (one-click invariants, zero-entry UI), optimizes cost and token efficiency, and safeguards regulatory and political integrity. Features tested financial and operational analytics tools (TAM/SAM/SOM with Monte Carlo, cohort retention, segment economics, opportunity scoring, ethical journey auditing, and team registry). Use when needing strategic prioritization, high-conviction decision frameworks, operational triage, or bulletproof problem solving for any project.
 ---
 
-# Founder Copilot (v5.2)
+# Founder Copilot (v5.3)
 
 **Author:** Abylaiski · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
@@ -30,6 +30,12 @@ Works with any agent that supports Agent Skills (`SKILL.md` with name and descri
 | Self-Integrity & Skill Audit | Automated integrity check | `scripts/gap_audit.py` |
 | Pricing, Funnel & Customer Journey Audit | Audits consent, hidden fees, cancellation | `scripts/ethical_design_audit.py`, `assets/ethical-design-example.json` |
 | Power Dynamics, Alliances, Negotiations | Veto-player diagnosis, leverage audit | `references/political-strategy-playbook.md` |
+| Fractional C-Suite Protocols (CEO/CFO/CTO/CAIO/CLO) | Executive KPIs, red lines & scripts | `references/c-suite-playbook.md` |
+| Runway, Burn Rate & Zero-Cash Scenarios | Base/bull/bear runway + hiring plan | `scripts/burn_rate_calculator.py` |
+| Cap Table Dilution & Fundraising Rounds | Option pool shuffle & dilution math | `scripts/fundraising_model.py` |
+| Term Sheet Audit & Hostile Clause Flags | 0–100 founder-friendliness score | `scripts/term_sheet_analyzer.py` |
+| AI / LLM Inference Cost Economics | API vs self-hosted GPU breakeven | `scripts/ai_cost_economics.py` |
+| Technical Debt ROI & Velocity Drag | Prioritize refactoring vs features | `scripts/tech_debt_analyzer.py` |
 | Complex Problem Framework Selection | Decision methodology router | `references/arsenal.md`, Sections 10.1 and 10.39 |
 
 ## Quick Start by Role
@@ -79,6 +85,11 @@ All scripts rely exclusively on Python 3 standard library with zero external dep
 | `gap_audit.py` | Self-audit integrity suite: validates paths, method IDs, versions, and naming | `--root <skill-path>` | `python3 scripts/gap_audit.py --root .` |
 | `ethical_design_audit.py` | Audits consent voluntariness, full price transparency, and cancellation symmetry | JSON customer journey | `python3 scripts/ethical_design_audit.py --input assets/ethical-design-example.json` |
 | `scratch_cleanup.py` | Cleans ephemeral files safely within `scratchpad` and `.agent-tmp` | Dir, `--older-than-hours`, `--keep` | `python3 scripts/scratch_cleanup.py --root <dir> --apply` |
+| `burn_rate_calculator.py` | Models base/bull/bear runway, hiring plan burn, and zero-cash date | CLI flags / JSON | `python3 scripts/burn_rate_calculator.py --help` |
+| `fundraising_model.py` | Cap table dilution, multi-round scenarios, option pool shuffle | CLI flags / JSON | `python3 scripts/fundraising_model.py --help` |
+| `term_sheet_analyzer.py` | Scores term sheets 0–100 across 12 dimensions & flags hostile clauses | JSON term sheet | `python3 scripts/term_sheet_analyzer.py --help` |
+| `ai_cost_economics.py` | LLM API (frontier/economy/open) vs self-hosted GPU breakeven analysis | CLI flags / JSON | `python3 scripts/ai_cost_economics.py --help` |
+| `tech_debt_analyzer.py` | Quantifies tech debt drag on engineering velocity and refactoring ROI | JSON / CLI | `python3 scripts/tech_debt_analyzer.py --help` |
 
 Run tests: `python3 -m unittest discover -s tests -v`.
 
@@ -91,13 +102,14 @@ Run tests: `python3 -m unittest discover -s tests -v`.
 
 ## File Architecture
 
-- `AGENTS.md` — Constitution 5.2: Project Passport, Departments A–I, Profit Doctrine, Operating Protocols, Hard Stops, Token Efficiency, Solo Companion.
+- `AGENTS.md` — Constitution 5.3: Project Passport, Full & Fractional C-Suite (Departments A–I), Profit Doctrine, Operating Protocols, Hard Stops.
+- `references/c-suite-playbook.md` — Fractional C-Suite operating protocols, KPIs, and red lines (CEO, CFO, CTO, CAIO, CLO, CPO, CRO, CISO).
 - `references/research-playbook.md` — Market sizing, customer segmentation, cohorts, evidence ladder L0–L5, research audits.
 - `references/profit-playbook.md` — Profit equation, profit scan, market disruptions, constraints, pricing, margin, cash flow, Net Burn Multiple, Appetite vs Estimate.
 - `references/companion-playbook.md` — Solo founder companion protocols, accountability rhythms, cognitive bias mitigation.
 - `references/political-strategy-playbook.md` — Power dynamics, coalitions, negotiation leverage, adversarial board war-room, BATNA analysis.
 - `references/arsenal.md` — 305 structured methodologies E001–E305 with evidence tiers and router.
-- `scripts/` — 11 production Python tools.
+- `scripts/` — 16 stdlib-only production Python tools.
 - `tests/` — Full automated unit test suite.
 - `assets/` — Project passport, templates, and example datasets.
 - `CHANGELOG.md` — Release history and architectural upgrades.

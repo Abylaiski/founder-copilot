@@ -2,6 +2,18 @@
 
 **Author:** Abylaiski · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 5.3
+
+- **Full & Fractional C-Suite Expansion (68 Executive & Specialist Roles):** Expanded `AGENTS.md` and `scripts/build_team_registry.py` with Fractional CEO Advisor, CTO / Fractional CTO, CAIO (Chief AI Officer), CSO (Chief Strategy Officer), CCO (Chief Customer Officer), CGO (Chief Growth Officer), CIO, and CBO / GR.
+- **New Fractional C-Suite Playbook:** Added `references/c-suite-playbook.md` with explicit KPIs, red lines, and script triggers for every C-level hat.
+- **5 New Stdlib-Only Executive Analytics Scripts (16 total):**
+  1. `scripts/burn_rate_calculator.py` (Fractional CFO): Base/bull/bear runway, hiring-plan burn, zero-cash date.
+  2. `scripts/fundraising_model.py` (Fractional CFO/CEO): Cap table dilution, option pool shuffle, multi-round modeling.
+  3. `scripts/term_sheet_analyzer.py` (Fractional CLO): 0–100 founder-friendliness score across 12 dimensions & hostile clause flags.
+  4. `scripts/ai_cost_economics.py` (Fractional CAIO): Frontier vs economy LLM API vs self-hosted GPU breakeven analysis.
+  5. `scripts/tech_debt_analyzer.py` (Fractional CTO): Tech debt velocity drag & refactoring ROI prioritization.
+- Restored explicit 3-tier skill discovery chain (`~/.agents/skills` → `find-skills` → `skills.sh`).
+
 ## 5.2
 
 - Integrated four high-ROI, asymmetric payoff capital allocation and decision frameworks:

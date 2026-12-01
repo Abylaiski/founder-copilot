@@ -1,9 +1,9 @@
-# Founder Copilot (v5.2)
+# Founder Copilot (v5.3)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Tests: 35 passing](https://img.shields.io/badge/Tests-35%20passing-brightgreen.svg)]()
+[![Tests: 40 passing](https://img.shields.io/badge/Tests-40%20passing-brightgreen.svg)]()
 [![Skills.sh Compatible](https://img.shields.io/badge/Skills.sh-compatible-success.svg)](https://www.skills.sh)
-[![Release: v5.2.0](https://img.shields.io/badge/Release-v5.2.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases)
+[![Release: v5.3.0](https://img.shields.io/badge/Release-v5.3.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases)
 
 > **Universal Executive AI Copilot & Fractional Operating System** for founders, CEOs, and engineering leaders. Designed to transform AI agents into high-conviction strategic advisors, fractional executives (CEO, CPO, CFO, CTO, CLO), and technical co-founders across commercial B2B/SaaS, industrial IoT, field operations, and regulated GovTech environments.
 
@@ -50,6 +50,11 @@ Unlike narrow SaaS calculators, **Founder Copilot** activates top-tier executive
 | `ledger.py` | Source-of-truth claim & metrics registry with freshness verification | `python3 scripts/ledger.py add ...` |
 | `scratch_cleanup.py` | Safe temporary scratchpad cleanup utility | `python3 scripts/scratch_cleanup.py --root <dir> --apply` |
 | `gap_audit.py` | Self-audit integrity suite verifying skill paths and references | `python3 scripts/gap_audit.py --root .` |
+| `burn_rate_calculator.py` | Base/bull/bear runway, hiring-plan burn, and zero-cash date (CFO) | `python3 scripts/burn_rate_calculator.py --help` |
+| `fundraising_model.py` | Cap table dilution, multi-round scenarios, option pool shuffle (CFO) | `python3 scripts/fundraising_model.py --help` |
+| `term_sheet_analyzer.py` | 0–100 founder-friendliness score & hostile clause flags (CLO) | `python3 scripts/term_sheet_analyzer.py --help` |
+| `ai_cost_economics.py` | LLM API vs self-hosted GPU breakeven economics (CAIO) | `python3 scripts/ai_cost_economics.py --help` |
+| `tech_debt_analyzer.py` | Tech debt velocity drag & refactoring ROI prioritization (CTO) | `python3 scripts/tech_debt_analyzer.py --help` |
 
 ---
 
