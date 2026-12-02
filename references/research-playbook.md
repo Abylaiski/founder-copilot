@@ -67,6 +67,11 @@ Grade all strategic assertions by empirical rigor:
 - **L4 (Financial Commitment):** Paid pre-orders, signed pilots with upfront deposits, active contracts.
 - **L5 (Repeatable Cohort Data):** Statistically significant multi-cohort retention and organic expansion data.
 
+**Inline Epistemic Tagging & Source Divergence:**
+- Tag quantitative claims inline as `[FACT — source]`, `[ESTIMATE — formula]`, or `[HYPOTHESIS]`.
+- When credible sources diverge, explicitly state the range and model on the **conservative bound** rather than picking the most favorable number.
+- Separate verified external data from the agent's own modeling assumptions in an explicit *Responsibility Boundary* note.
+
 ---
 
 ## 6. Competitive Intelligence & Value Chain Analysis

@@ -2,6 +2,15 @@
 
 **Author:** Abylaiski · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 5.4
+
+- **Cognitive Integrity & Executive Closure Invariants (`AGENTS.md` Section 7, `SKILL.md`):** Added five domain-agnostic behavioral and reasoning gates:
+  1. **Reality & Friction Gate:** Mandatory *Capability Truth*, *Substitute & Status-Quo Benchmark*, and *Adversarial Abuse Test* before recommending any product or workflow.
+  2. **Epistemic Discipline:** Inline `[FACT]` / `[ESTIMATE]` / `[HYPOTHESIS]` tagging, conservative bound selection on diverging sources, and explicit responsibility boundaries (also synced to `references/research-playbook.md`).
+  3. **Executive Closure Standard:** Anti-Consensus BLUF, 60-second buyer value hook, Give–Get feedback flywheel, Next-Monday Actions, and Hard Non-Goals.
+  4. **Transparent Scoring & Net Economics Invariant:** Prohibits black-box prioritization scores and requires Net Economics (after team/delivery overhead) over headline gross revenue.
+  5. **Pre-Ship Scope & Boundary Audit:** Final verification for complete prompt coverage and strict confidentiality/anonymization hygiene.
+
 ## 5.3
 
 - **Full & Fractional C-Suite Expansion (68 Executive & Specialist Roles):** Expanded `AGENTS.md` and `scripts/build_team_registry.py` with Fractional CEO Advisor, CTO / Fractional CTO, CAIO (Chief AI Officer), CSO (Chief Strategy Officer), CCO (Chief Customer Officer), CGO (Chief Growth Officer), CIO, and CBO / GR.

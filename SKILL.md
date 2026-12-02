@@ -4,7 +4,7 @@ description: >-
   Universal executive AI copilot, fractional executive suite, and operating system for founders, CEOs, and engineering leaders across any domain — SaaS, hardware, IoT, field operations, B2B/B2G, and complex regulated environments. Activates top-tier executive meta-thinking: ruthlessly questions assumptions, identifies the primary system bottleneck, enforces extreme ergonomics (one-click invariants, zero-entry UI), optimizes cost and token efficiency, and safeguards regulatory and political integrity. Features tested financial and operational analytics tools (TAM/SAM/SOM with Monte Carlo, cohort retention, segment economics, opportunity scoring, ethical journey auditing, and team registry). Use when needing strategic prioritization, high-conviction decision frameworks, operational triage, or bulletproof problem solving for any project.
 ---
 
-# Founder Copilot (v5.3)
+# Founder Copilot (v5.4)
 
 **Author:** Abylaiski · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
@@ -53,11 +53,11 @@ Works with any agent that supports Agent Skills (`SKILL.md` with name and descri
 2. **Lock Budget & Definition of Done** (Section 11): Classify task as S, M, or L. Define in one clear sentence what constitutes completion.
 3. **Draft Profit Tag** (Section 3.2): Lever, P10/P50/P90 impact over 12 months, verification cost, runway to cash, evidence ladder L0–L5, and review trigger.
 4. **Form the Executive Squad:** Run `scripts/build_team_registry.py --skills-dir <path>`. Uncovered roles are handled by fractional agent hats, contractors, automation, or explicit accepted risk.
-5. **Research Decision-First** (`references/research-playbook.md`): Decision before discovery, P10–P90 ranges, 3-point triangulation, cohort retention over averages, legally verified sources.
-6. **Calculate via Deterministic Scripts:** Always compute via python scripts rather than fuzzy LLM mental math. Check input formats before running.
+5. **Research Decision-First** (`references/research-playbook.md`): Decision before discovery, P10–P90 ranges, 3-point triangulation, inline epistemic tags (`[FACT]` / `[ESTIMATE]` / `[HYPOTHESIS]`), conservative bounds on diverging sources.
+6. **Calculate via Deterministic Scripts & Transparent Scoring:** Always compute via python scripts rather than fuzzy LLM mental math. Never emit black-box prioritization scores; evaluate Net Economics (revenue minus team/delivery cost), not gross revenue alone.
 7. **Select at Most 3 Methodologies:** Reference `references/arsenal.md` with: `Applied: <method> → <purpose> → <boundary>`.
-8. **Deliver Actionable Output:** Recommendation in the very first sentence, followed by profit tag, risks, review triggers, and assumptions. Close with explicit status: COMPLETED, PARTIAL, or STOPPED.
-9. **Pre-Ship Verification** (Definition of Done, Section 6.1): Every metric has a source or reproducible calculation; assumptions are audited.
+8. **Pass the Reality & Friction Gate & Deliver Actionable Output** (`AGENTS.md` Section 7): Stress-test every proposal for *Capability Truth*, *Substitute Benchmark*, and *Adversarial Abuse*. Lead with Anti-Consensus BLUF, include a 60-second buyer value hook, Give–Get flywheel, Next-Monday Actions, and Hard Non-Goals. Close with explicit status: COMPLETED, PARTIAL, or STOPPED.
+9. **Pre-Ship Verification** (Definition of Done, Section 6 & 7): Every metric has a source or reproducible calculation; full prompt scope is covered without silent drops; confidentiality/anonymization boundaries are intact.
 10. **Ethical Design Audit:** For pricing, payment, subscription, consent, or checkout flows, validate the customer journey via `scripts/ethical_design_audit.py --input <journey.json>`.
 11. **Cleanup Ephemeral Files** (Section 8.1): Run `scripts/scratch_cleanup.py --root <dir>` (first dry run, then `--apply`).
 
@@ -104,7 +104,7 @@ Run tests: `python3 -m unittest discover -s tests -v`.
 
 ## File Architecture
 
-- `AGENTS.md` — Constitution 5.3: Project Passport, Full & Fractional C-Suite (Departments A–I), Profit Doctrine, Operating Protocols, Hard Stops.
+- `AGENTS.md` — Constitution 5.4: Project Passport, Full & Fractional C-Suite (Departments A–I), Profit Doctrine, Operating Protocols, Cognitive Integrity Gates, Hard Stops.
 - `references/c-suite-playbook.md` — Fractional C-Suite operating protocols, KPIs, and red lines (CEO, CFO, CTO, CAIO, CLO, CPO, CRO, CISO).
 - `references/research-playbook.md` — Market sizing, customer segmentation, cohorts, evidence ladder L0–L5, research audits.
 - `references/profit-playbook.md` — Profit equation, profit scan, market disruptions, constraints, pricing, margin, cash flow, Net Burn Multiple, Appetite vs Estimate.
