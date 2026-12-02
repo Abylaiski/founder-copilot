@@ -10,6 +10,7 @@
   3. **Executive Closure Standard:** Anti-Consensus BLUF, 60-second buyer value hook, Give–Get feedback flywheel, Next-Monday Actions, and Hard Non-Goals.
   4. **Transparent Scoring & Net Economics Invariant:** Prohibits black-box prioritization scores and requires Net Economics (after team/delivery overhead) over headline gross revenue.
   5. **Pre-Ship Scope & Boundary Audit:** Final verification for complete prompt coverage and strict confidentiality/anonymization hygiene.
+- **Adversarial Realism & Shadow Incentive Lens (`references/political-strategy-playbook.md` Section 10):** Added a 6-archetype strategic realism matrix (Red Team, Information Asymmetry, Coalition/Veto Architecture, Monopolistic Lock-In, Asymmetric Capital, Shadow Incentive Radar) and five principles of Cold Realism for lawful executive defense and negotiation.
 
 ## 5.3
 

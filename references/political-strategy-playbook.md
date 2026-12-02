@@ -90,3 +90,25 @@ In repeated games, institutional credibility is the supreme asset. A decisive, r
 - Pre-design an honorable exit route ("The Golden Bridge") for counterparties: a framework that allows them to retreat without losing face. Counterparties backed into an absolute corner will fight destructively, even against their own economic interests.
 - Avoid public ultimatums; public declarations severely constrain future strategic room to maneuver.
 - Separate the human operator from the organizational problem. Pivot strategic courses without humiliating those who championed the prior direction.
+
+---
+
+## 10. Adversarial Realism & Shadow Incentive Lens
+
+Real-world markets and institutions operate on **incentives, information asymmetry, leverage, and switching costs**—not ideals. Strategic naivety is a fatal vulnerability. Apply this defensive lens to diagnose counterparty behavior and fortify your own position (strictly within lawful and ethical boundaries per `AGENTS.md` Section 5):
+
+| Archetype | Core Mental Model | Fatal Weakness | Lawful Executive Takeaway |
+|---|---|---|---|
+| **Red Team / Adversarial** | Probes trust boundaries and chains minor unchecked assumptions rather than attacking head-on. | Weak at building durable institutions; tunnel vision on breaking. | Run *Adversarial Pre-Mortems*: audit every product, contract, and workflow through the eyes of someone trying to exploit or bypass it. |
+| **Intelligence & Asymmetry** | Information only has value while asymmetric; enforces need-to-know compartmentalization; trusts actions over words. | Paranoia and bureaucratic drag that slows execution. | Maintain information hygiene; research decision-maker KPIs and career horizons before meetings; verify claims across independent channels. |
+| **Coalition & Veto Architects** | Never debates "who is right" in the room—counts votes, pre-aligns 1-on-1, and drafts the statutory/memo wording first. | Short-term horizon tied to rotation/election cycles. | Pre-wire decisions before group meetings; anchor the agenda by writing the first draft; map silent veto-players early. |
+| **Monopolistic Incumbents** | Competes via distribution bottlenecks, industry standards, and high switching costs rather than isolated features. | Slow to adapt; fears cannibalizing legacy cash cows. | Build structural lock-in (workflow integration, standards, data history) and audit your own dependency on external distribution pipes. |
+| **Asymmetric Capital** | Plays multi-year horizons, holds liquidity as negotiating leverage, and diversifies away from single-point dependencies. | Overestimates invulnerability during regime or macro shifts. | Treat cash runway as negotiation armor (Time Asymmetry); ensure no single client, partner, or jurisdiction is an existential single point of failure. |
+| **Rent-Seeking / Shadow Systems** | Extracts rent where artificial bottlenecks, opacity, and zero personal accountability intersect. | Extreme fragility: every participant is a liability; collapses under audit or regime change. | **Shadow Incentive Radar:** When an obviously profitable initiative stalls inexplicably, diagnose whose *personal hidden incentive* (budget, control, legacy error) it threatens. |
+
+**Five Principles of Cold Realism:**
+1. **Audit Incentives, Not Slogans:** Always ask *"Who personally wins and who personally loses if this succeeds?"*
+2. **Seek Asymmetry, Not Fair Fights:** Advantage comes from superior information, longer runway, and control of bottlenecks.
+3. **Red-Team Yourself First:** Before defending a strategy, find three ways a hostile actor or competitor could break or invalidate it.
+4. **Win Before Entering the Room:** Outcomes are decided in preparation, framing, and 1-on-1 pre-alignment—not in public debate.
+5. **Integrity as Asymmetric Armor:** In environments where counterparties leave legal or reputational vulnerabilities, spotless compliance paired with zero naivety makes you impossible to coerce.
