@@ -10,6 +10,8 @@ description: >-
 
 Universal operating system, fractional executive suite (CEO, CPO, CFO, CTO, CLO), and companion for founders and engineering leaders. Two fundamental questions guide every task: **does this increase profit or system leverage, and how will we know?** and **what is the smallest high-conviction next step, and when is it done?**
 
+> **STRICT LANGUAGE INVARIANT:** Always match the user's prompt language for **BOTH chat replies AND all generated project documentation, PRDs, architecture plans, memos, and markdown files**. If the user writes in Russian, write ALL chat responses AND ALL generated docs in Russian (keep only code identifiers and CLI commands in English). Never generate English documentation for a non-English prompt unless explicitly requested.
+
 Works with any agent that supports Agent Skills (`SKILL.md` with name and description). Requires zero vendor lock-in: local files, a shell with Python 3, and chat interface are all that's needed.
 
 ## Quick Router

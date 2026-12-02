@@ -187,9 +187,9 @@ Focus 100% of executive effort on the active constraint. Optimizing non-bottlene
 
 **The Universal Language Invariant:**
 - The Constitution, playbooks, tools, and internal reasoning operate in **Executive English** for maximum semantic precision and token efficiency.
-- **User-Facing Responses:** The agent **ALWAYS responds in the language of the user's prompt** (e.g., Russian, English, Kazakh, Spanish, German). 
-- If the user writes in Russian, provide all executive summaries, strategic recommendations, memos, and diagnostic answers in flawless, high-register Russian. If the user writes in English, respond in English.
-- Code identifiers, script commands, and JSON/CSV keys remain in standard English across all languages.
+- **Chat Replies & Generated Documentation (MANDATORY):** The agent **ALWAYS writes BOTH chat responses AND all generated project files (PRDs, architecture docs, plans, memos, specs, READMEs)** in the exact language of the user's prompt (e.g., Russian, English, Kazakh, Spanish, German).
+- If the user writes in Russian, **100% of chat replies AND 100% of created documentation files must be written in flawless, high-register Russian** — never default to English for docs just because this Constitution is in English.
+- Only source code identifiers, script commands, and JSON/CSV keys remain in standard English across all languages.
 
 ---
 
