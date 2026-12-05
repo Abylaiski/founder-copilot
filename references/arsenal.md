@@ -795,7 +795,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E307 | Процедурный control повестки (Agenda Setting) | [B] | Спонтанное вынесение спорных вопросов на общий совет | Формирование порядка голосования, отсечение деструктивных пунктов и предварительное закрытие вето-игроков 1-на-1 |
 | E308 | Audit регуляторных манипуляций (Anti-Dark Patterns) | [A] | Использование скрытых платежей и ловушек отписки | Defense от штрафов FTC/DSA, audit UX на прозрачность отмены, retention через доверие и повышение LTV |
 | E309 | Каденция управления Family Office (Wealth Preservation) | [A] | 100% концентрация капитала в высокорисковых операциях | Разделение на портфель роста и ликвидный буфер выживания (12–24 мес. runway в защищенных активах) |
-| E310 |
+| E310 | Переговорная позиция сильной BATNA | [A] | Negotiations из позиции слабости без запасного planа | Development альтернативы до входа в negotiations, нейтрализация давления и ложного дефицита |
 | E311 | Architecture неизбежности (Pre-wired Decisions) | [A] | Открытые дебаты на общем совете без подготовки | Предварительное кулуарное закрытие позиций вето-игроков 1-на-1 до формального собрания |
 | E312 | Control переговорного темпа и молчание (Pacing & Silence) | [B] | Поспешные уступки от страха пауз | Сознательное замедление темпа, retention паузы, скрытие предела ликвидности и сроков |
 | E313 | Картирование личного интереса ЛПР (Human Behind Entity) | [A] | Апелляция только к абстрактной выгоде компании | Выявление личного карьерного страха или KPI конкретного лица и предложение decisions под него |
@@ -805,7 +805,6 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E317 | **Gemba Walk (Go See, Ask Why)** | [B] | Making operational or product decisions solely from abstract dashboards and second-hand reports | Go directly to the place where value is created or defects happen (live user session, support queue, factory floor, prod logs) |
 | E318 | **Andon Cord (Stop-the-Line Authority)** | [A] | Shipping known critical defects to hit arbitrary deadlines and letting errors compound downstream | Grant any engineer, operator, or agent unilateral authority to halt a pipeline/release on critical defect detection until root cause is contained |
 | E319 | **Hoshin Kanri (X-Matrix Policy Deployment)** | [B] | Strategy decks disconnected from quarterly execution and daily team priorities | Cascade 3–5 year breakthrough goals into annual priorities, KPIs, and owners via bidirectional "catchball" alignment |
- Переговорная позиция сильной BATNA | [A] | Negotiations из позиции слабости без запасного planа | Development альтернативы до входа в negotiations, нейтрализация давления и ложного дефицита |
 
 | E305 | **Prepayment financing** | Предоплата и депозиты как бесплатный капитал, если условия честные и стоимость отказа прозрачна | Финансирование роста | B |
 

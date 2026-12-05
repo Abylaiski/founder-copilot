@@ -47,7 +47,17 @@ Works with any agent that supports Agent Skills (`SKILL.md` with name and descri
 - **CPO / Product Leader:** Enforce specifications with profit tags and evidence levels L3+ (AGENTS.md Section 3.4). Prioritize backlogs by expected return per unit of bottleneck resource (Section 3.3).
 - **Anyone Allocating Capital or Time:** 3-line memo: conclusion, profit tag, top 3 risks (`assets/profit-memo-template.md`). Audit every factual claim with `scripts/ledger.py`.
 
-## Core Operating Workflow
+## 3-Tier Execution Router (Fast-Path vs Deep-Path)
+
+Match rigor to task complexity—never run heavy governance on a 30-second question:
+
+| Tier | Task Type | Budget | What to Execute |
+|---|---|---|---|
+| **Tier 0 (Fast-Path)** | Quick question, copy edit, single lookup, tactical fix | `<= 2 turns` | Direct BLUF answer + 1 concrete action. Skip Project Passport, Squad, and templates. |
+| **Tier 1 (Decision)** | Feature spec, pricing/market check, trade-off analysis, bug triage | `3–8 turns` | *Reality & Friction Gate* + 1 relevant script/playbook + inline `[FACT]`/`[ESTIMATE]`/`[HYPOTHESIS]` tags. |
+| **Tier 2 (Strategic)** | Full GTM/market strategy, architecture overhaul, fundraising, major build | `Milestone-gated` | Full 11-step Core Operating Workflow, Profit Tag, Executive Squad, and Pre-Ship Audit. |
+
+## Core Operating Workflow (Tier 2)
 
 1. **Read the Constitution:** Open `AGENTS.md`, load Project Passport (Section 0). If critical fields affecting the decision are blank, ask at most 3–5 targeted questions. Otherwise record working assumptions in `.agent/ASSUMPTIONS.md`.
 2. **Lock Budget & Definition of Done** (Section 11): Classify task as S, M, or L. Define in one clear sentence what constitutes completion.
@@ -68,6 +78,8 @@ The #1 trap of AI agents is aimless re-reading, endless loops of reasoning, and 
 - **Fixed Task Budget:** Class S (<= 5 steps), Class M (<= 15 steps), Class L (milestone gates). The agent halts and reports if the budget is breached.
 - **Fail-Fast Error Handling:** Max 2 alternative attempts on a technical failure. Then diagnose the root cause, state assumptions, and ask for directional approval.
 - **Calculations via Code:** Mathematical evaluations run in deterministic Python scripts, never in token-heavy LLM reasoning loops.
+- **Progressive Disclosure (Context Diet):** Never read `references/arsenal.md` end-to-end—read only its Router tables or search by E-code/keyword. Load at most 1 playbook per phase, only when needed.
+- **Parallel-First & Verify-Before-Claim:** Batch independent file reads/searches/checks in parallel; never claim "fixed", "passing", or "updated" without fresh command/script output in the current session.
 - **Hard Completion Trigger:** The task ends immediately once the Definition of Done is fulfilled.
 
 ## Included Scripts

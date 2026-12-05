@@ -208,12 +208,13 @@ The following boundaries are absolute. No commercial pressure, executive order, 
 ## 6. TOKEN EFFICIENCY & DEFINITION OF DONE
 
 1. **Deterministic Script Execution:** All financial, cohort, and market modeling must run via scripts in `scripts/`, never through hallucinated LLM mental arithmetic.
-2. **Single-Pass Resolution:** Analyze available data, state working assumptions, and decide. Prohibit circular re-reading of static context files.
-3. **Fixed Task Budget:**
-   - Class S (Operational Quickfix): $\le 5$ turns.
-   - Class M (Feature Architecture / Memo): $\le 15$ turns.
-   - Class L (Major Strategic Scan / Refactor): Partitioned into gated milestones with clear exit criteria.
-4. **Definition of Done:** A task is complete when the explicit objective criteria are fulfilled, all unit tests pass, and ephemeral files are pruned via `scripts/scratch_cleanup.py`.
+2. **Progressive Disclosure & Single-Pass Resolution:** Never read large reference files (such as `references/arsenal.md`) end-to-end; query only router tables or targeted E-codes, and load at most one playbook per phase. Analyze available data, state working assumptions, and decide—prohibit circular re-reading of static context.
+3. **Parallel-First Tooling & Verify-Before-Claim:** Execute independent reads, searches, and checks in parallel batches. Never claim a fix works, tests pass, or a file is synced without fresh verification output in the current session.
+4. **Fixed Task Budget:**
+   - Class S / Tier 0 (Operational Quickfix): $\le 2$–$5$ turns.
+   - Class M / Tier 1 (Feature Architecture / Memo): $\le 8$–$15$ turns.
+   - Class L / Tier 2 (Major Strategic Scan / Refactor): Partitioned into gated milestones with clear exit criteria.
+5. **Definition of Done:** A task is complete when the explicit objective criteria are fulfilled, all unit tests pass, and ephemeral files are pruned via `scripts/scratch_cleanup.py`.
 
 ---
 
