@@ -41,7 +41,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | Behavioral design & adoption | Fogg B=MAP, implementation intentions, WOOP, SDT (Self-Determination Theory) |
 | Corporate strategy & game theory | Boyd OODA, Schwerpunkt, Clausewitz (центр тяжести), principles of war, Game Theory |
 | Risk management & resilience | ISO 31000, FMEA, risk matrix, margin of safety, barbell (Taleb) |
-| Process quality & lean operations | Toyota Production System, Kaizen, Hansei, DMAIC, Theory of Constraints, Little's Law |
+| Process quality & lean operations | Toyota Production System, Kaizen, Hansei, 3M (Muda/Mura/Muri), Gemba Walk, Andon, Hoshin Kanri, DMAIC, Theory of Constraints, Little's Law |
 | Estimation & scoping | E001 T-shirt sizing, E004 Three-point, E006 Throughput-прогноз, E005 Cone of Uncertainty |
 | Project sequencing | E007 Work Breakdown, E008 Critical Path Method, E012 Cost of Delay, E013 User Story Mapping, E016 RAID, E021 Project Charter |
 | Enterprise strategy | E024 Good Strategy, E025 Playing to Win, E026 VRIO, E029 Ansoff |
@@ -801,6 +801,10 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E313 | Картирование личного интереса ЛПР (Human Behind Entity) | [A] | Апелляция только к абстрактной выгоде компании | Выявление личного карьерного страха или KPI конкретного лица и предложение decisions под него |
 | E314 | Нормативный control формулировок (Power of Definition) | [A] | Борьба на общих условиях в готовом конкурсе | Участие в разработке стандартов, критериев приёмки и NFR для естественного отсечения конкурентов |
 | E315 | Золотой мост для отступления (Sun Tzu Bridge) | [B] | Полное публичное уничтожение проигравшего игрока | Предоставление оппоненту возможности сохранить лицо во избежание партизанского саботажа проекта |
+| E316 | **3M Waste Elimination (Muda, Mura, Muri)** | [A/B] | Cutting only visible waste (*Muda*) while ignoring uneven demand (*Mura*) and team/system overload (*Muri*) | Diagnose and eliminate root-cause unevenness and overburden first, then prune the 8 wastes across workflows |
+| E317 | **Gemba Walk (Go See, Ask Why)** | [B] | Making operational or product decisions solely from abstract dashboards and second-hand reports | Go directly to the place where value is created or defects happen (live user session, support queue, factory floor, prod logs) |
+| E318 | **Andon Cord (Stop-the-Line Authority)** | [A] | Shipping known critical defects to hit arbitrary deadlines and letting errors compound downstream | Grant any engineer, operator, or agent unilateral authority to halt a pipeline/release on critical defect detection until root cause is contained |
+| E319 | **Hoshin Kanri (X-Matrix Policy Deployment)** | [B] | Strategy decks disconnected from quarterly execution and daily team priorities | Cascade 3–5 year breakthrough goals into annual priorities, KPIs, and owners via bidirectional "catchball" alignment |
  Переговорная позиция сильной BATNA | [A] | Negotiations из позиции слабости без запасного planа | Development альтернативы до входа в negotiations, нейтрализация давления и ложного дефицита |
 
 | E305 | **Prepayment financing** | Предоплата и депозиты как бесплатный капитал, если условия честные и стоимость отказа прозрачна | Финансирование роста | B |
@@ -824,4 +828,4 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | Нет денег на рост | E279 Bootstrapping, E280 Effectuation, E302 Working capital release, E305 Prepayment financing |
 | Цена и discounts | E290 Pocket price waterfall, E289 Discount governance, E287 Price experiments, E288 Price increase playbook |
 | Каналы и scaling | E292 Bullseye channel selection, E293 Marginal CAC analysis, E298 Channel unit economics |
-| Waste в processе | E301 TIMWOODS waste scan, E281 Process re-engineering, E278 TRIZ |
+| Waste в processе | E301 TIMWOODS waste scan, E316 3M (Muda/Mura/Muri), E317 Gemba Walk, E318 Andon Cord, E319 Hoshin Kanri, E281 Process re-engineering, E278 TRIZ |
