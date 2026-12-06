@@ -13,6 +13,7 @@
 - **Adversarial Realism & Shadow Incentive Lens (`references/political-strategy-playbook.md` Section 10):** Added a 6-archetype strategic realism matrix (Red Team, Information Asymmetry, Coalition/Veto Architecture, Monopolistic Lock-In, Asymmetric Capital, Shadow Incentive Radar) and five principles of Cold Realism for lawful executive defense and negotiation.
 - **Japanese Lean & Operational Excellence Expansion (`references/arsenal.md` E316–E319):** Added **3M Waste Elimination (Muda/Mura/Muri)**, **Gemba Walk**, **Andon Cord (Stop-the-Line Authority)**, and **Hoshin Kanri (X-Matrix Policy Deployment)** and wired them into the process/waste routers.
 - **Agent Execution Efficiency (`SKILL.md`, `AGENTS.md` Section 6):** Added a **3-Tier Execution Router** (Tier 0 Fast-Path / Tier 1 Decision / Tier 2 Strategic), **Progressive Disclosure (Context Diet)** for large reference files, **Parallel-First Tooling**, and **Verify-Before-Claim** invariants; fixed broken markdown row `E310` in `references/arsenal.md`.
+- **Burden-of-Proof Invariant (`AGENTS.md` Section 7, `references/arsenal.md` E320):** Codified Zero-Trust Claims — unproven verbal promises, vendor assurances, and authority claims carry zero decision weight until backed by verifiable artifacts.
 
 ## 5.3
 

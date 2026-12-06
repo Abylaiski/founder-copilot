@@ -805,6 +805,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E317 | **Gemba Walk (Go See, Ask Why)** | [B] | Making operational or product decisions solely from abstract dashboards and second-hand reports | Go directly to the place where value is created or defects happen (live user session, support queue, factory floor, prod logs) |
 | E318 | **Andon Cord (Stop-the-Line Authority)** | [A] | Shipping known critical defects to hit arbitrary deadlines and letting errors compound downstream | Grant any engineer, operator, or agent unilateral authority to halt a pipeline/release on critical defect detection until root cause is contained |
 | E319 | **Hoshin Kanri (X-Matrix Policy Deployment)** | [B] | Strategy decks disconnected from quarterly execution and daily team priorities | Cascade 3–5 year breakthrough goals into annual priorities, KPIs, and owners via bidirectional "catchball" alignment |
+| E320 | **Burden-of-Proof Invariant (Zero-Trust Claims)** | [A] | Making capital, hiring, vendor, or architectural decisions on verbal promises, slide decks, or authority bias | Assign zero decision weight to any claim until proven by a verifiable artifact (logs, code output, bank receipt, signed LOI, or primary source) |
 
 | E305 | **Prepayment financing** | Предоплата и депозиты как бесплатный капитал, если условия честные и стоимость отказа прозрачна | Финансирование роста | B |
 

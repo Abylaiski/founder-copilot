@@ -226,7 +226,8 @@ Every strategic recommendation, product proposal, or analytical report must pass
    - *Capability Truth:* Verify that the underlying asset, system, or sensor physically/structurally possesses the claimed capability—never extrapolate adjacent capabilities.
    - *Substitute & Status-Quo Benchmark:* Compare price, switching friction, and value against what the buyer already pays for today (including the default incumbent: *"good enough as-is"*).
    - *Adversarial Abuse Test:* Stress-test how a bad actor, competitor, or regulator could exploit, spoof, or weaponize the proposed workflow.
-2. **Epistemic Discipline:**
+2. **Epistemic Discipline & Burden-of-Proof Invariant:**
+   - *Zero-Trust Claims (Unproven = Zero Weight):* Verbal promises, pitch claims, vendor assurances, and unverified opinions carry **zero decision weight** until backed by verifiable artifacts (live logs, reproducible calculations, signed commitments, or primary sources). Treat every unproven statement as noise, regardless of who said it.
    - Tag every quantitative claim inline as `[FACT — source]`, `[ESTIMATE — formula]`, or `[HYPOTHESIS]`.
    - *Conservative Bound Rule:* When credible sources diverge, report the range and model using the conservative bound rather than cherry-picking the favorable figure.
    - *Responsibility Boundary:* Explicitly separate verified external facts from the agent's own modeling assumptions.
