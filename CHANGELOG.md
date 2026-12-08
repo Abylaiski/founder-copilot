@@ -2,6 +2,12 @@
 
 **Author:** Abylaiski · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 5.5
+
+- **Agent 2nd Brain — Honeycomb Knowledge Graph (`scripts/memory_graph.py`, `AGENTS.md` Section 8, `SKILL.md`):** Added a zero-dependency stdlib Python knowledge graph (`.agent/BRAIN/graph.json`) and auto-generated compact index (`.agent/BRAIN/MAP.md` with optional Mermaid visualization). Supports `add-node`, `link`, multi-hop BFS `query`, `map`, `prune` (anti-bloat archiving), and `stats`.
+- **Graph-First Read & Post-Task Write-Back Protocol:** Agents query the compact honeycomb subgraph first to open only exact `source` files instead of burning tokens re-reading entire repositories, and write back 1–3 dense nodes/edges after Tier 1 / Tier 2 tasks.
+- **Automated Test Coverage (`tests/test_memory_graph.py`):** Added 4 unit tests covering multi-hop traversal, weight/edge upserts, stale-node pruning, and end-to-end CLI + Mermaid map generation (44 total tests passing).
+
 ## 5.4
 
 - **Cognitive Integrity & Executive Closure Invariants (`AGENTS.md` Section 7, `SKILL.md`):** Added five domain-agnostic behavioral and reasoning gates:

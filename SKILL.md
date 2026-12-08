@@ -4,7 +4,7 @@ description: >-
   Universal executive AI copilot, fractional executive suite, and operating system for founders, CEOs, and engineering leaders across any domain — SaaS, hardware, IoT, field operations, B2B/B2G, and complex regulated environments. Activates top-tier executive meta-thinking: ruthlessly questions assumptions, identifies the primary system bottleneck, enforces extreme ergonomics (one-click invariants, zero-entry UI), optimizes cost and token efficiency, and safeguards regulatory and political integrity. Features tested financial and operational analytics tools (TAM/SAM/SOM with Monte Carlo, cohort retention, segment economics, opportunity scoring, ethical journey auditing, and team registry). Use when needing strategic prioritization, high-conviction decision frameworks, operational triage, or bulletproof problem solving for any project.
 ---
 
-# Founder Copilot (v5.4)
+# Founder Copilot (v5.5)
 
 **Author:** Abylaiski · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
@@ -38,6 +38,7 @@ Works with any agent that supports Agent Skills (`SKILL.md` with name and descri
 | Term Sheet Audit & Hostile Clause Flags | 0–100 founder-friendliness score | `scripts/term_sheet_analyzer.py` |
 | AI / LLM Inference Cost Economics | API vs self-hosted GPU breakeven | `scripts/ai_cost_economics.py` |
 | Technical Debt ROI & Velocity Drag | Prioritize refactoring vs features | `scripts/tech_debt_analyzer.py` |
+| Agent 2nd Brain & Memory Graph (Token Saver) | Query/update honeycomb graph before reading docs | `scripts/memory_graph.py`, `.agent/BRAIN/MAP.md` |
 | Complex Problem Framework Selection | Decision methodology router | `references/arsenal.md`, Sections 10.1 and 10.39 |
 
 ## Quick Start by Role
@@ -59,7 +60,7 @@ Match rigor to task complexity—never run heavy governance on a 30-second quest
 
 ## Core Operating Workflow (Tier 2)
 
-1. **Read the Constitution:** Open `AGENTS.md`, load Project Passport (Section 0). If critical fields affecting the decision are blank, ask at most 3–5 targeted questions. Otherwise record working assumptions in `.agent/ASSUMPTIONS.md`.
+1. **Read the Constitution & Query 2nd Brain:** Open `AGENTS.md`, load Project Passport (Section 0), and if `.agent/BRAIN/graph.json` exists, run `scripts/memory_graph.py query` (or read `.agent/BRAIN/MAP.md`) *before* scanning project files. If critical fields affecting the decision are blank, ask at most 3–5 targeted questions. Otherwise record working assumptions in `.agent/ASSUMPTIONS.md`.
 2. **Lock Budget & Definition of Done** (Section 11): Classify task as S, M, or L. Define in one clear sentence what constitutes completion.
 3. **Draft Profit Tag** (Section 3.2): Lever, P10/P50/P90 impact over 12 months, verification cost, runway to cash, evidence ladder L0–L5, and review trigger.
 4. **Form the Executive Squad:** Run `scripts/build_team_registry.py --skills-dir <path>`. Uncovered roles are handled by fractional agent hats, contractors, automation, or explicit accepted risk.
@@ -69,7 +70,7 @@ Match rigor to task complexity—never run heavy governance on a 30-second quest
 8. **Pass the Reality & Friction Gate & Deliver Actionable Output** (`AGENTS.md` Section 7): Stress-test every proposal for *Capability Truth*, *Substitute Benchmark*, and *Adversarial Abuse*. Lead with Anti-Consensus BLUF, include a 60-second buyer value hook, Give–Get flywheel, Next-Monday Actions, and Hard Non-Goals. Close with explicit status: COMPLETED, PARTIAL, or STOPPED.
 9. **Pre-Ship Verification** (Definition of Done, Section 6 & 7): Every metric has a source or reproducible calculation; full prompt scope is covered without silent drops; confidentiality/anonymization boundaries are intact.
 10. **Ethical Design Audit:** For pricing, payment, subscription, consent, or checkout flows, validate the customer journey via `scripts/ethical_design_audit.py --input <journey.json>`.
-11. **Cleanup Ephemeral Files** (Section 8.1): Run `scripts/scratch_cleanup.py --root <dir>` (first dry run, then `--apply`).
+11. **Write-Back to 2nd Brain & Cleanup** (Sections 8 & 6): Update `.agent/BRAIN/graph.json` with 1–3 high-signal nodes/links + refresh `MAP.md` via `scripts/memory_graph.py`, then prune ephemeral files via `scripts/scratch_cleanup.py --root <dir>` (dry run, then `--apply`).
 
 ## Token Efficiency & Strict Termination
 
@@ -104,6 +105,7 @@ All scripts rely exclusively on Python 3 standard library with zero external dep
 | `term_sheet_analyzer.py` | Scores term sheets 0–100 across 12 dimensions & flags hostile clauses | JSON term sheet | `python3 scripts/term_sheet_analyzer.py --help` |
 | `ai_cost_economics.py` | LLM API (frontier/economy/open) vs self-hosted GPU breakeven analysis | CLI flags / JSON | `python3 scripts/ai_cost_economics.py --help` |
 | `tech_debt_analyzer.py` | Quantifies tech debt drag on engineering velocity and refactoring ROI | JSON / CLI | `python3 scripts/tech_debt_analyzer.py --help` |
+| `memory_graph.py` | Agent 2nd Brain: honeycomb knowledge graph (`add-node`, `link`, `query`, `map`, `prune`) | `.agent/BRAIN/graph.json` | `python3 scripts/memory_graph.py query --q "pricing" --hops 2` |
 
 Run tests: `python3 -m unittest discover -s tests -v`.
 
@@ -116,14 +118,14 @@ Run tests: `python3 -m unittest discover -s tests -v`.
 
 ## File Architecture
 
-- `AGENTS.md` — Constitution 5.4: Project Passport, Full & Fractional C-Suite (Departments A–I), Profit Doctrine, Operating Protocols, Cognitive Integrity Gates, Hard Stops.
+- `AGENTS.md` — Constitution 5.5: Project Passport, Full & Fractional C-Suite (Departments A–I), Profit Doctrine, Operating Protocols, Cognitive Integrity Gates, Agent 2nd Brain, Hard Stops.
 - `references/c-suite-playbook.md` — Fractional C-Suite operating protocols, KPIs, and red lines (CEO, CFO, CTO, CAIO, CLO, CPO, CRO, CISO).
 - `references/research-playbook.md` — Market sizing, customer segmentation, cohorts, evidence ladder L0–L5, research audits.
 - `references/profit-playbook.md` — Profit equation, profit scan, market disruptions, constraints, pricing, margin, cash flow, Net Burn Multiple, Appetite vs Estimate.
 - `references/companion-playbook.md` — Solo founder companion protocols, accountability rhythms, cognitive bias mitigation.
 - `references/political-strategy-playbook.md` — Power dynamics, coalitions, negotiation leverage, adversarial board war-room, BATNA analysis.
 - `references/arsenal.md` — 305 structured methodologies E001–E305 with evidence tiers and router.
-- `scripts/` — 16 stdlib-only production Python tools.
+- `scripts/` — 17 stdlib-only production Python tools.
 - `tests/` — Full automated unit test suite.
 - `assets/` — Project passport, templates, and example datasets.
 - `CHANGELOG.md` — Release history and architectural upgrades.
