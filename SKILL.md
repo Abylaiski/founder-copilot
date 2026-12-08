@@ -6,7 +6,7 @@ description: >-
 
 # Founder Copilot (v5.6)
 
-**Author:** Abylaiski · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
+**Author:** Abylai B. · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
 Universal operating system, fractional executive suite (CEO, CPO, CFO, CTO, CLO), and companion for founders and engineering leaders. Two fundamental questions guide every task: **does this increase profit or system leverage, and how will we know?** and **what is the smallest high-conviction next step, and when is it done?**
 
