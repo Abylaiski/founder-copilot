@@ -1,0 +1,90 @@
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import anti_slop_audit as asa
+
+
+class AntiSlopAuditTests(unittest.TestCase):
+    def test_clean_high_burstiness_prose_passes(self):
+        clean = (
+            "We cut churn by 4.2 points in Q3. "
+            "Why? Because onboarding took 19 minutes instead of 3, and half of new buyers dropped off before uploading their first CSV file. "
+            "Fixing that single step paid back the engineering sprint in eleven days. "
+            "Stop adding features. Fix the leak first. "
+            "Next Monday, support and engineering will audit the remaining 120 stalled accounts."
+        )
+        res = asa.audit_text(clean)
+        self.assertEqual(res["slop_score"], 0)
+        self.assertEqual(res["grade"], "CLEAN")
+        self.assertGreaterEqual(res["burstiness_cv"], 0.30)
+
+    def test_ru_en_slop_and_bold_bullets_caught(self):
+        sloppy = """
+        В современном мире важно отметить, что наш продукт — это не просто инструмент, а ключевой поворотный момент.
+        Эксперты считают, что бесшовная интеграция позволит раскрыть весь потенциал.
+        - **Скорость:** Быстрая работа системы.
+        - **Надёжность:** Высокая стабильность работы.
+        - **Качество:** Отличный уровень сервиса.
+        - **Масштаб:** Готовность к росту нагрузки.
+        - **Удобство:** Простой интерфейс для всех.
+        - **Безопасность:** Защита всех данных клиента.
+        В заключение стоит отметить, что это paradigm shift and a testament to our evolving landscape.
+        """
+        res = asa.audit_text(sloppy)
+        self.assertGreater(res["slop_score"], 35)
+        self.assertEqual(res["grade"], "SLOP")
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("cliche", rules)
+        self.assertIn("bold_bullet_symmetry", rules)
+
+    def test_ui_slop_detection_and_clean_ui(self):
+        slop_ui = """
+        <style>body { font-family: 'Inter', sans-serif; } @keyframes pulse { 0% { opacity: 1; } }</style>
+        <div class="bg-gradient-to-r from-purple-600 to-indigo-600">
+          <div class="rounded-lg shadow p-4">Card 1</div>
+          <div class="rounded-lg shadow p-4">Card 2</div>
+          <div class="rounded-lg shadow p-4">Card 3</div>
+          <div class="rounded-lg shadow p-4">Card 4</div>
+        </div>
+        """
+        res_bad = asa.audit_ui(slop_ui)
+        self.assertGreater(res_bad["slop_score"], 35)
+        rules = {f["rule"] for f in res_bad["findings"]}
+        self.assertIn("font_monoculture", rules)
+        self.assertIn("purple_gradient_slop", rules)
+        self.assertIn("uniform_card_syndrome", rules)
+        self.assertIn("missing_reduced_motion", rules)
+
+        clean_ui = """
+        <style>
+          h1 { font-family: 'Fraunces', serif; }
+          body { font-family: 'IBM Plex Sans', sans-serif; }
+          @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+        </style>
+        <main>
+          <section class="hero"><h1>Revenue Ledger</h1></section>
+          <div data-state="empty">No records yet.</div>
+        </main>
+        """
+        res_ok = asa.audit_ui(clean_ui)
+        self.assertEqual(res_ok["slop_score"], 0)
+        self.assertEqual(res_ok["grade"], "CLEAN")
+
+    def test_cli_exit_code_on_slop_file(self):
+        script = os.path.join(ROOT, "scripts", "anti_slop_audit.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "slop.md")
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write("It is important to note that we must delve into this paradigm shift and seamlessly unlock the full potential in conclusion.\n")
+            proc = subprocess.run([sys.executable, script, "--file", p, "--max-slop", "20"], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("SLOP", proc.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

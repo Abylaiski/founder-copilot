@@ -1,9 +1,9 @@
-# Founder Copilot (v5.6)
+# Founder Copilot (v5.7)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Tests: 49 passing](https://img.shields.io/badge/Tests-49%20passing-brightgreen.svg)]()
+[![Tests: 53 passing](https://img.shields.io/badge/Tests-53%20passing-brightgreen.svg)]()
 [![Skills.sh Compatible](https://img.shields.io/badge/Skills.sh-compatible-success.svg)](https://www.skills.sh/abylaiski/founder-copilot/founder-copilot)
-[![Release: v5.6.0](https://img.shields.io/badge/Release-v5.6.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases)
+[![Release: v5.7.0](https://img.shields.io/badge/Release-v5.7.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases)
 
 > **Universal Executive AI Copilot & Fractional Operating System** for founders, executives, and builders. Designed to transform any AI agent into a high-conviction strategic advisor, full-spectrum fractional C-suite, and technical co-founder — built to operate across **any industry, business model, or regulatory environment**.
 
@@ -57,6 +57,7 @@ Unlike narrow SaaS calculators, **Founder Copilot** activates top-tier executive
 | `tech_debt_analyzer.py` | Tech debt velocity drag & refactoring ROI prioritization (CTO) | `python3 scripts/tech_debt_analyzer.py --help` |
 | `memory_graph.py` | Agent 2nd Brain (v2): BM25 + PageRank honeycomb graph & SHA-256 staleness guard | `python3 scripts/memory_graph.py query --q "<topic>"` |
 | `skill_eval.py` | Closed-loop Cognitive Integrity evaluator (0–100 score for strategic docs) | `python3 scripts/skill_eval.py --doc <memo.md>` |
+| `anti_slop_audit.py` | Deterministic Anti-Slop auditor for RU/EN text (burstiness, cliches) & UI code | `python3 scripts/anti_slop_audit.py --file <path>` |
 
 ---
 

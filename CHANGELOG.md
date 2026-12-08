@@ -2,6 +2,12 @@
 
 **Author:** Abylai B. · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 5.7
+
+- **Anti-Slop & Register Calibration Protocol (`AGENTS.md` Section 9):** Added a 5-register adaptive writing matrix (Board/C-Level, B2G/Regulatory, Engineering/RFC, Sales/Pitch, Editorial), text burstiness & anti-symmetry invariants, and a contract-driven UI anti-slop standard (`DESIGN.md` tokens, font pairing, layout asymmetry, real empty/loading/error states).
+- **Deterministic Anti-Slop Auditor (`scripts/anti_slop_audit.py`):** Added a stdlib-only 0–100 Slop Score linter for both prose (RU+EN AI cliches, sentence-length burstiness $CV$, bold-bullet symmetry) and frontend UI files (font monoculture, purple/indigo gradient crutch, uniform card syndrome, happy-path trap, reduced-motion checks).
+- **Automated Test Coverage (`tests/test_anti_slop_audit.py`):** Added 4 unit tests covering clean high-burstiness prose, RU/EN slop detection, UI slop vs clean UI, and CLI exit codes (53 total tests passing).
+
 ## 5.6
 
 - **2nd Brain Engine v2 (`scripts/memory_graph.py`):** Upgraded retrieval from naive substring matching to **Okapi BM25 + Personalized PageRank (PPR)** with Latin/Cyrillic prefix stemming; added **SHA-256 source-file staleness detection** (`[STALE]` / `[MISSING_SOURCE]`), **Jaccard duplicate-node warnings**, and a `verify --strict` audit subcommand.
