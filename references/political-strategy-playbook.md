@@ -112,3 +112,34 @@ Real-world markets and institutions operate on **incentives, information asymmet
 3. **Red-Team Yourself First:** Before defending a strategy, find three ways a hostile actor or competitor could break or invalidate it.
 4. **Win Before Entering the Room:** Outcomes are decided in preparation, framing, and 1-on-1 pre-alignment—not in public debate.
 5. **Integrity as Asymmetric Armor:** In environments where counterparties leave legal or reputational vulnerabilities, spotless compliance paired with zero naivety makes you impossible to coerce.
+
+---
+
+## 11. Dark Patterns & Psychological Manipulation Defense
+
+Dark patterns exist in two arenas: **Product/UX** (audited deterministically via `scripts/ethical_design_audit.py`: *Roach Motel*, *Drip Pricing*, *Confirmshaming*, *Pre-checked Consent*, *Forced Continuity*, *Artificial Urgency*) and **Executive/Negotiation Warfare** used *against* founders by enterprise buyers, investors, vendors, and bureaucrats. Recognize and neutralize them instantly:
+
+| Negotiation Dark Pattern | Psychological Mechanism | Counter-Move (Lawful Defense) |
+|---|---|---|
+| **Exploding Offers & Manufactured Urgency** | Triggers scarcity panic so you skip BATNA checks and due diligence. | Slow the clock; test whether the deadline is structural or theatrical. Real value survives 48 hours of verification. |
+| **Sunk-Cost / Endless Pilot Trap** | Drags free pilots or due diligence for months until you concede on price out of exhaustion. | Lock paid discovery milestones and hard kill-criteria *before* day 1. Never invest asymmetric time without symmetric commitment. |
+| **Phantom Authority ("Good Cop / Bad Cop")** | *"I love this, but Procurement/Board/Legal demands a 30% cut."* Extracts concessions without giving reciprocation. | Refuse to negotiate against an absent decision-maker. Require direct access or mirror the constraint (*"My CFO requires X for any discount"*). |
+| **Post-Handshake Nibbling** | Adds "one tiny free extra" after agreement in principle, exploiting commitment bias. | Every post-agreement addition triggers an explicit trade-off: *"Yes—if we adjust price or timeline by X."* |
+| **Information Fishing (Fake RFP / Partnership)** | Uses a "strategic partnership" or RFP to extract your pricing, architecture, or customer list for an internal team or pre-selected vendor. | Stage-gate disclosure: share verified outcomes and benchmarks first; release architecture/IP only after paid commitment or mutual skin-in-the-game. |
+| **FUD & Extreme Anchoring** | Weaponizes regulatory fear or absurd lowball anchors to shift your reference frame. | Ignore the anchor completely; re-anchor to verified market comparables and objective cost-of-inaction math. |
+
+---
+
+## 12. Deep Political Psychology & Hidden-Interest Architecture
+
+Surface-level persuasion fails because humans in organizations rarely act on the institution's stated mission. Diagnose every key actor through the **4-Layer Stakeholder X-Ray (`E321`)**:
+
+1. **Layer 1 — Stated Position:** What they say in the room or official memo (usually sanitized PR).
+2. **Layer 2 — Institutional KPI:** What their formal bonus, budget allocation, or promotion depends on this quarter.
+3. **Layer 3 — Personal Career Fear (Loss Aversion):** What single failure could get them fired, audited, or publicly blamed. *Empirically, fear of personal downside is 2–3x stronger than desire for institutional upside.*
+4. **Layer 4 — Status & Tribal Identity:** Whose respect they protect (boss, peer group, regulator, coalition) and whose humiliation they cannot afford.
+
+**Three Laws of Institutional Psychology:**
+- **Principal–Agent Divergence:** Never assume an employee's interest equals their organization's interest. An initiative that saves a company \$1M will be quietly killed by a director if it shrinks their headcount, budget, or territory. Redesign the proposal so the key actor *gains* scope, visibility, or risk-shielding.
+- **Bureaucratic CYA ("Cover Your Ass") Asymmetry:** In enterprises and B2G, saying *"No"* or *"Let's form a committee"* carries zero personal career risk, whereas saying *"Yes"* carries 100% blame if anything breaks. To get a *"Yes"*, **engineer personal safety for the decision-maker**: start below approval thresholds, provide verified third-party precedents, supply an audit-ready paper trail, and make inaction visibly riskier than action.
+- **Public Credit, Private Friction:** Never win an intellectual argument by humiliating a stakeholder in front of peers—a humiliated actor becomes a permanent silent saboteur. Deliver hard truths 1-on-1; let coalition partners own the public win.

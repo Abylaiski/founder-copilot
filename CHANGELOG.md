@@ -7,6 +7,7 @@
 - **Anti-Slop & Register Calibration Protocol (`AGENTS.md` Section 9):** Added a 5-register adaptive writing matrix (Board/C-Level, B2G/Regulatory, Engineering/RFC, Sales/Pitch, Editorial), text burstiness & anti-symmetry invariants, and a contract-driven UI anti-slop standard (`DESIGN.md` tokens, font pairing, layout asymmetry, real empty/loading/error states).
 - **Deterministic Anti-Slop Auditor (`scripts/anti_slop_audit.py`):** Added a stdlib-only 0–100 Slop Score linter for both prose (RU+EN AI cliches, sentence-length burstiness $CV$, bold-bullet symmetry) and frontend UI files (font monoculture, purple/indigo gradient crutch, uniform card syndrome, happy-path trap, reduced-motion checks).
 - **Automated Test Coverage (`tests/test_anti_slop_audit.py`):** Added 4 unit tests covering clean high-burstiness prose, RU/EN slop detection, UI slop vs clean UI, and CLI exit codes (53 total tests passing).
+- **Deep Political Psychology & Dark-Pattern Defense (`references/political-strategy-playbook.md` Sections 11–12, `references/arsenal.md` E321–E322):** Added a 6-pattern Negotiation Dark-Pattern Defense matrix (exploding offers, sunk-cost pilots, phantom authority, nibbling, info-fishing, FUD anchoring) and the 4-Layer Stakeholder X-Ray (Principal–Agent divergence, CYA asymmetry, loss aversion, and status-game mechanics).
 
 ## 5.6
 
