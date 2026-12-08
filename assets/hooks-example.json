@@ -1,0 +1,17 @@
+{
+  "_comment": "Reference lifecycle hooks template for enforcing Founder Copilot 2nd Brain & hygiene deterministically instead of relying on soft prompt memory alone.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "description": "Verify 2nd Brain graph freshness and detect stale/missing source files at session start",
+        "command": "python3 scripts/memory_graph.py verify"
+      }
+    ],
+    "Stop": [
+      {
+        "description": "Dry-run ephemeral scratchpad cleanup check before session exit",
+        "command": "python3 scripts/scratch_cleanup.py --root ."
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@ description: >-
   Universal executive AI copilot, fractional executive suite, and operating system for founders, CEOs, and engineering leaders across any domain — SaaS, hardware, IoT, field operations, B2B/B2G, and complex regulated environments. Activates top-tier executive meta-thinking: ruthlessly questions assumptions, identifies the primary system bottleneck, enforces extreme ergonomics (one-click invariants, zero-entry UI), optimizes cost and token efficiency, and safeguards regulatory and political integrity. Features tested financial and operational analytics tools (TAM/SAM/SOM with Monte Carlo, cohort retention, segment economics, opportunity scoring, ethical journey auditing, and team registry). Use when needing strategic prioritization, high-conviction decision frameworks, operational triage, or bulletproof problem solving for any project.
 ---
 
-# Founder Copilot (v5.5)
+# Founder Copilot (v5.6)
 
 **Author:** Abylaiski · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
@@ -105,7 +105,8 @@ All scripts rely exclusively on Python 3 standard library with zero external dep
 | `term_sheet_analyzer.py` | Scores term sheets 0–100 across 12 dimensions & flags hostile clauses | JSON term sheet | `python3 scripts/term_sheet_analyzer.py --help` |
 | `ai_cost_economics.py` | LLM API (frontier/economy/open) vs self-hosted GPU breakeven analysis | CLI flags / JSON | `python3 scripts/ai_cost_economics.py --help` |
 | `tech_debt_analyzer.py` | Quantifies tech debt drag on engineering velocity and refactoring ROI | JSON / CLI | `python3 scripts/tech_debt_analyzer.py --help` |
-| `memory_graph.py` | Agent 2nd Brain: honeycomb knowledge graph (`add-node`, `link`, `query`, `map`, `prune`) | `.agent/BRAIN/graph.json` | `python3 scripts/memory_graph.py query --q "pricing" --hops 2` |
+| `memory_graph.py` | Agent 2nd Brain (v2): BM25 + PageRank honeycomb graph, SHA-256 staleness & duplicate guard | `.agent/BRAIN/graph.json` | `python3 scripts/memory_graph.py query --q "pricing" --hops 2` |
+| `skill_eval.py` | Closed-loop Cognitive Integrity evaluator (0–100 score on any strategic deliverable) | Markdown deliverable | `python3 scripts/skill_eval.py --doc <memo.md>` |
 
 Run tests: `python3 -m unittest discover -s tests -v`.
 
@@ -118,14 +119,14 @@ Run tests: `python3 -m unittest discover -s tests -v`.
 
 ## File Architecture
 
-- `AGENTS.md` — Constitution 5.5: Project Passport, Full & Fractional C-Suite (Departments A–I), Profit Doctrine, Operating Protocols, Cognitive Integrity Gates, Agent 2nd Brain, Hard Stops.
+- `AGENTS.md` — Constitution 5.6: Project Passport, Full & Fractional C-Suite (Departments A–I), Profit Doctrine, Operating Protocols, Cognitive Integrity Gates, Agent 2nd Brain, Hard Stops.
 - `references/c-suite-playbook.md` — Fractional C-Suite operating protocols, KPIs, and red lines (CEO, CFO, CTO, CAIO, CLO, CPO, CRO, CISO).
 - `references/research-playbook.md` — Market sizing, customer segmentation, cohorts, evidence ladder L0–L5, research audits.
 - `references/profit-playbook.md` — Profit equation, profit scan, market disruptions, constraints, pricing, margin, cash flow, Net Burn Multiple, Appetite vs Estimate.
 - `references/companion-playbook.md` — Solo founder companion protocols, accountability rhythms, cognitive bias mitigation.
 - `references/political-strategy-playbook.md` — Power dynamics, coalitions, negotiation leverage, adversarial board war-room, BATNA analysis.
 - `references/arsenal.md` — 305 structured methodologies E001–E305 with evidence tiers and router.
-- `scripts/` — 17 stdlib-only production Python tools.
+- `scripts/` — 18 stdlib-only production Python tools.
 - `tests/` — Full automated unit test suite.
 - `assets/` — Project passport, templates, and example datasets.
 - `CHANGELOG.md` — Release history and architectural upgrades.

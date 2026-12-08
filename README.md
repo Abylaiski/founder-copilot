@@ -1,9 +1,9 @@
-# Founder Copilot (v5.5)
+# Founder Copilot (v5.6)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Tests: 44 passing](https://img.shields.io/badge/Tests-44%20passing-brightgreen.svg)]()
+[![Tests: 49 passing](https://img.shields.io/badge/Tests-49%20passing-brightgreen.svg)]()
 [![Skills.sh Compatible](https://img.shields.io/badge/Skills.sh-compatible-success.svg)](https://www.skills.sh/abylaiski/founder-copilot/founder-copilot)
-[![Release: v5.5.0](https://img.shields.io/badge/Release-v5.5.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases)
+[![Release: v5.6.0](https://img.shields.io/badge/Release-v5.6.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases)
 
 > **Universal Executive AI Copilot & Fractional Operating System** for founders, executives, and builders. Designed to transform any AI agent into a high-conviction strategic advisor, full-spectrum fractional C-suite, and technical co-founder — built to operate across **any industry, business model, or regulatory environment**.
 
@@ -55,7 +55,8 @@ Unlike narrow SaaS calculators, **Founder Copilot** activates top-tier executive
 | `term_sheet_analyzer.py` | 0–100 founder-friendliness score & hostile clause flags (CLO) | `python3 scripts/term_sheet_analyzer.py --help` |
 | `ai_cost_economics.py` | LLM API vs self-hosted GPU breakeven economics (CAIO) | `python3 scripts/ai_cost_economics.py --help` |
 | `tech_debt_analyzer.py` | Tech debt velocity drag & refactoring ROI prioritization (CTO) | `python3 scripts/tech_debt_analyzer.py --help` |
-| `memory_graph.py` | Agent 2nd Brain: honeycomb knowledge graph & compact `MAP.md` index | `python3 scripts/memory_graph.py query --q "<topic>"` |
+| `memory_graph.py` | Agent 2nd Brain (v2): BM25 + PageRank honeycomb graph & SHA-256 staleness guard | `python3 scripts/memory_graph.py query --q "<topic>"` |
+| `skill_eval.py` | Closed-loop Cognitive Integrity evaluator (0–100 score for strategic docs) | `python3 scripts/skill_eval.py --doc <memo.md>` |
 
 ---
 

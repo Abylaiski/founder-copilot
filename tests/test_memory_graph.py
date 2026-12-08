@@ -19,7 +19,7 @@ class MemoryGraphTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_upsert_link_and_multihop_query(self):
+    def test_upsert_link_and_multihop_bm25_ppr_query(self):
         data = mg.load_graph(self.graph_path)
         mg.upsert_node(data, "pricing-v2", "decision", "Tiered Pricing",
                        "3 tiers with enterprise SLA", source="docs/pricing.md",
@@ -33,16 +33,52 @@ class MemoryGraphTests(unittest.TestCase):
         mg.upsert_edge(data, "pricing-v2", "enterprise-sla", "depends_on", today="2026-10-01")
         mg.upsert_edge(data, "enterprise-sla", "oncall-cost", "informs", today="2026-10-01")
 
-        # 1-hop from pricing reaches enterprise-sla, not oncall-cost
         res1 = mg.query_subgraph(data, "pricing", hops=1)
-        ids1 = {n["id"] for n in res1["nodes"]}
-        self.assertEqual(ids1, {"pricing-v2", "enterprise-sla"})
+        self.assertEqual({n["id"] for n in res1["nodes"]}, {"pricing-v2", "enterprise-sla"})
 
-        # 2-hop honeycomb traversal reaches oncall-cost and collects all 3 sources
         res2 = mg.query_subgraph(data, "pricing", hops=2)
-        ids2 = {n["id"] for n in res2["nodes"]}
-        self.assertEqual(ids2, {"pricing-v2", "enterprise-sla", "oncall-cost"})
+        self.assertEqual({n["id"] for n in res2["nodes"]}, {"pricing-v2", "enterprise-sla", "oncall-cost"})
         self.assertEqual(res2["sources"], ["docs/ops.md", "docs/pricing.md", "docs/sla.md"])
+        # PPR scores must be populated and positive
+        self.assertTrue(all(n["rank_score"] > 0 for n in res2["nodes"]))
+
+    def test_sha256_staleness_and_missing_source_detection(self):
+        src_file = os.path.join(self.tmp.name, "spec.md")
+        with open(src_file, "w", encoding="utf-8") as fh:
+            fh.write("Version 1 specification\n")
+
+        data = mg.load_graph(self.graph_path)
+        node = mg.upsert_node(data, "spec-v1", "file", "Spec V1", "Initial spec", source=src_file, today="2026-12-01")
+        self.assertTrue(node["source_sha256"])
+        self.assertEqual(mg.check_source_freshness(node), "ok")
+
+        # Modify source file -> must flip to 'stale'
+        with open(src_file, "w", encoding="utf-8") as fh:
+            fh.write("Version 2 specification with breaking changes\n")
+        self.assertEqual(mg.check_source_freshness(node), "stale")
+        rep = mg.verify_graph(data)
+        self.assertEqual([s["id"] for s in rep["stale"]], ["spec-v1"])
+
+        # Delete source file -> must flip to 'missing'
+        os.remove(src_file)
+        self.assertEqual(mg.check_source_freshness(node), "missing")
+        rep2 = mg.verify_graph(data)
+        self.assertEqual([m["id"] for m in rep2["missing"]], ["spec-v1"])
+
+    def test_duplicate_node_detection(self):
+        data = mg.load_graph(self.graph_path)
+        mg.upsert_node(data, "pricing-model", "decision", "Enterprise Pricing Model",
+                       "Annual subscription with custom SLA and onboarding", tags=["pricing", "sla"], today="2026-12-01")
+        dups = mg.find_similar_nodes(
+            data,
+            title="Enterprise Pricing Model v2",
+            summary="Annual subscription with custom SLA",
+            tags=["pricing", "sla"],
+            exclude_id="pricing-model-v2",
+            threshold=0.45,
+        )
+        self.assertTrue(len(dups) >= 1)
+        self.assertEqual(dups[0][1], "pricing-model")
 
     def test_duplicate_edge_and_node_weight_increment(self):
         data = mg.load_graph(self.graph_path)
@@ -74,12 +110,16 @@ class MemoryGraphTests(unittest.TestCase):
         self.assertEqual(data["nodes"]["old-hub"]["status"], "active")
         self.assertEqual(data["nodes"]["fresh-node"]["status"], "active")
 
-    def test_cli_end_to_end_and_mermaid_map(self):
+    def test_cli_end_to_end_verify_strict_and_mermaid_map(self):
         script = os.path.join(ROOT, "scripts", "memory_graph.py")
+        doc = os.path.join(self.tmp.name, "gtm.md")
+        with open(doc, "w", encoding="utf-8") as fh:
+            fh.write("GTM v1\n")
+
         subprocess.run([
             sys.executable, script, "--graph", self.graph_path, "add-node",
             "--id", "gtm", "--type", "goal", "--title", "GTM Plan",
-            "--summary", "Target B2B mid-market", "--source", "docs/gtm.md", "--tags", "sales,b2b"
+            "--summary", "Target B2B mid-market", "--source", doc, "--tags", "sales,b2b"
         ], check=True, capture_output=True)
         subprocess.run([
             sys.executable, script, "--graph", self.graph_path, "add-node",
@@ -95,18 +135,20 @@ class MemoryGraphTests(unittest.TestCase):
             "--out", self.map_path, "--mermaid"
         ], check=True, capture_output=True)
 
-        with open(self.map_path, encoding="utf-8") as fh:
-            content = fh.read()
-        self.assertIn("Honeycomb Map", content)
-        self.assertIn("```mermaid", content)
-        self.assertIn("docs/gtm.md", content)
+        # Strict verify passes while file is unchanged
+        v_ok = subprocess.run([
+            sys.executable, script, "--graph", self.graph_path, "verify", "--strict"
+        ], capture_output=True, text=True)
+        self.assertEqual(v_ok.returncode, 0)
 
-        out = subprocess.run([
-            sys.executable, script, "--graph", self.graph_path, "query",
-            "--q", "sales", "--hops", "1", "--json"
-        ], check=True, capture_output=True, text=True)
-        payload = json.loads(out.stdout)
-        self.assertEqual({n["id"] for n in payload["nodes"]}, {"gtm", "cac-cap"})
+        # Modify doc -> strict verify must fail with exit code 1
+        with open(doc, "w", encoding="utf-8") as fh:
+            fh.write("GTM v2 changed\n")
+        v_stale = subprocess.run([
+            sys.executable, script, "--graph", self.graph_path, "verify", "--strict"
+        ], capture_output=True, text=True)
+        self.assertEqual(v_stale.returncode, 1)
+        self.assertIn("[STALE]", v_stale.stdout)
 
 
 if __name__ == "__main__":

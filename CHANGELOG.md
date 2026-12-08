@@ -2,6 +2,13 @@
 
 **Author:** Abylaiski · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 5.6
+
+- **2nd Brain Engine v2 (`scripts/memory_graph.py`):** Upgraded retrieval from naive substring matching to **Okapi BM25 + Personalized PageRank (PPR)** with Latin/Cyrillic prefix stemming; added **SHA-256 source-file staleness detection** (`[STALE]` / `[MISSING_SOURCE]`), **Jaccard duplicate-node warnings**, and a `verify --strict` audit subcommand.
+- **Closed-Loop Cognitive Integrity Evaluator (`scripts/skill_eval.py`):** Added a stdlib-only 0–100 deliverable auditor checking epistemic tags, Net Economics, adversarial/substitute risk analysis, actionable closure, and transparent RICE scoring.
+- **Deterministic Lifecycle Hooks Template (`assets/hooks-example.json`):** Added a vendor-neutral `SessionStart`/`Stop` hooks template to enforce 2nd Brain verification and scratchpad cleanup deterministically instead of relying on soft prompt memory alone.
+- **Expanded Automated Test Suite (`tests/test_memory_graph.py`, `tests/test_skill_eval.py`):** 49 unit tests passing with 0 audit errors/warnings.
+
 ## 5.5
 
 - **Agent 2nd Brain — Honeycomb Knowledge Graph (`scripts/memory_graph.py`, `AGENTS.md` Section 8, `SKILL.md`):** Added a zero-dependency stdlib Python knowledge graph (`.agent/BRAIN/graph.json`) and auto-generated compact index (`.agent/BRAIN/MAP.md` with optional Mermaid visualization). Supports `add-node`, `link`, multi-hop BFS `query`, `map`, `prune` (anti-bloat archiving), and `stats`.

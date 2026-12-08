@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-"""Agent 2nd Brain: Honeycomb Knowledge Graph for token-efficient persistent memory.
+"""Agent 2nd Brain (v2): Honeycomb Knowledge Graph with BM25 + Personalized PageRank
+and SHA-256 source-file staleness detection.
 
-Maintains a lightweight, stdlib-only knowledge graph of project entities, decisions,
-files, risks, constraints, and insights so an agent can query a compact subgraph
-instead of re-reading entire repositories on every prompt.
-
-Default storage:
-  Graph: .agent/BRAIN/graph.json
-  Map:   .agent/BRAIN/MAP.md
+Zero external dependencies (Python 3 stdlib only). Maintains a lightweight knowledge
+graph in `.agent/BRAIN/graph.json` and a compact index in `.agent/BRAIN/MAP.md`.
 
 Commands:
   memory_graph.py add-node --id pricing-v2 --type decision --title "Tiered Pricing" \
@@ -16,15 +12,18 @@ Commands:
   memory_graph.py link     --src pricing-v2 --dst enterprise-sla --rel depends_on
   memory_graph.py query    --q "pricing sla" [--hops 2] [--limit 10] [--json]
   memory_graph.py map      [--out .agent/BRAIN/MAP.md] [--mermaid]
+  memory_graph.py verify   [--strict] [--json]
   memory_graph.py prune    [--older-than-days 90] [--today YYYY-MM-DD] [--apply]
   memory_graph.py stats
 """
 import argparse
+import hashlib
 import json
+import math
 import os
 import re
 import sys
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from datetime import date, timedelta
 
 DEFAULT_GRAPH = os.path.join(".agent", "BRAIN", "graph.json")
@@ -45,6 +44,46 @@ def slugify(text):
     return slug[:64] or "node"
 
 
+def tokenize(text):
+    """Extract lowercase alphanumeric tokens (Latin + Cyrillic) with light prefix stemming."""
+    raw = re.findall(r"[a-z0-9а-яё]+", (text or "").lower())
+    out = []
+    for t in raw:
+        if len(t) < 2:
+            continue
+        out.append(t)
+        # Light suffix-trim stem for cross-inflection matching (e.g. pricing/price, тарифы/тариф)
+        if len(t) >= 6:
+            out.append(t[:5])
+    return out
+
+
+def file_sha256(path):
+    if not path or path.startswith(("http://", "https://")):
+        return None
+    if not os.path.isfile(path):
+        return None
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()[:16]
+
+
+def check_source_freshness(node):
+    """Return 'ok', 'stale', 'missing', or 'untracked' for a node's source file."""
+    src = node.get("source", "")
+    stored_hash = node.get("source_sha256", "")
+    if not src or src.startswith(("http://", "https://")):
+        return "untracked"
+    if not os.path.isfile(src):
+        return "missing" if stored_hash else "untracked"
+    if not stored_hash:
+        return "untracked"
+    current = file_sha256(src)
+    return "ok" if current == stored_hash else "stale"
+
+
 def today_iso(override=None):
     if override:
         try:
@@ -57,10 +96,10 @@ def today_iso(override=None):
 
 def load_graph(path):
     if not os.path.exists(path):
-        return {"version": 1, "nodes": {}, "edges": []}
+        return {"version": 2, "nodes": {}, "edges": []}
     with open(path, encoding="utf-8") as fh:
         data = json.load(fh)
-    data.setdefault("version", 1)
+    data.setdefault("version", 2)
     data.setdefault("nodes", {})
     data.setdefault("edges", [])
     return data
@@ -86,6 +125,36 @@ def parse_tags(raw):
     return out
 
 
+def node_token_set(node):
+    text = " ".join([
+        node.get("title", ""),
+        node.get("summary", ""),
+        " ".join(node.get("tags", [])),
+    ])
+    return set(tokenize(text))
+
+
+def find_similar_nodes(data, title, summary, tags=None, exclude_id="", threshold=0.45):
+    """Detect potential duplicate nodes via Jaccard similarity over title+summary+tags."""
+    target = set(tokenize(" ".join([title or "", summary or "", " ".join(tags or [])])))
+    if not target:
+        return []
+    matches = []
+    for nid, n in data["nodes"].items():
+        if nid == exclude_id or n.get("status", "active") != "active":
+            continue
+        other = node_token_set(n)
+        if not other:
+            continue
+        inter = len(target & other)
+        union = len(target | other)
+        sim = inter / union if union else 0.0
+        if sim >= threshold:
+            matches.append((round(sim, 3), nid, n.get("title", "")))
+    matches.sort(key=lambda x: (-x[0], x[1]))
+    return matches
+
+
 def upsert_node(data, node_id, ntype, title, summary, source="", tags=None, weight=1, today=None):
     if ntype not in NODE_TYPES:
         raise SystemExit(f"Error: --type must be one of {sorted(NODE_TYPES)}, got: {ntype!r}")
@@ -94,6 +163,9 @@ def upsert_node(data, node_id, ntype, title, summary, source="", tags=None, weig
     nodes = data["nodes"]
     existing = nodes.get(nid)
     merged_tags = list(tags or [])
+    src_val = source if source else (existing.get("source", "") if existing else "")
+    src_hash = file_sha256(src_val) or (existing.get("source_sha256", "") if existing else "")
+
     if existing:
         for t in existing.get("tags", []):
             if t not in merged_tags:
@@ -103,7 +175,8 @@ def upsert_node(data, node_id, ntype, title, summary, source="", tags=None, weig
             "type": ntype,
             "title": title or existing["title"],
             "summary": summary or existing["summary"],
-            "source": source if source else existing.get("source", ""),
+            "source": src_val,
+            "source_sha256": src_hash,
             "tags": sorted(set(merged_tags)),
             "weight": max(1, int(existing.get("weight", 1)) + max(1, int(weight))),
             "status": "active",
@@ -116,7 +189,8 @@ def upsert_node(data, node_id, ntype, title, summary, source="", tags=None, weig
             "type": ntype,
             "title": title,
             "summary": summary,
-            "source": source or "",
+            "source": src_val,
+            "source_sha256": src_hash,
             "tags": sorted(set(merged_tags)),
             "weight": max(1, int(weight)),
             "status": "active",
@@ -162,30 +236,90 @@ def build_adjacency(data, include_archived=False):
     return adj, active_ids
 
 
-def query_subgraph(data, query_text, hops=1, limit=10):
-    tokens = [t for t in re.findall(r"[a-z0-9а-яё_-]+", query_text.lower()) if len(t) >= 2]
-    adj, active_ids = build_adjacency(data)
-    scored = []
+def bm25_scores(data, active_ids, query_tokens, k1=1.5, b=0.75):
+    """Compute Okapi BM25 scores over active nodes."""
+    if not active_ids or not query_tokens:
+        return {nid: 1.0 for nid in active_ids}
+    docs = {}
+    df = Counter()
+    total_len = 0
     for nid in active_ids:
         n = data["nodes"][nid]
-        haystack = " ".join([
-            nid,
-            n.get("title", ""),
+        # Repeat id/title/tags for higher field weight
+        text = " ".join([
+            nid, nid,
+            n.get("title", ""), n.get("title", ""),
             n.get("summary", ""),
             n.get("source", ""),
-            " ".join(n.get("tags", [])),
+            " ".join(n.get("tags", [])), " ".join(n.get("tags", [])),
             n.get("type", ""),
-        ]).lower()
-        hits = sum(1 for t in tokens if t in haystack)
-        if not tokens:
-            hits = 1
-        if hits > 0:
-            degree = len(adj.get(nid, []))
-            score = hits * 10 + min(n.get("weight", 1), 20) + degree
-            scored.append((score, nid))
+        ])
+        toks = tokenize(text)
+        docs[nid] = Counter(toks)
+        total_len += len(toks)
+        for t in set(toks):
+            df[t] += 1
 
-    scored.sort(key=lambda x: (-x[0], x[1]))
-    seed_ids = [nid for _, nid in scored[:limit]]
+    N = len(active_ids)
+    avgdl = (total_len / N) if N else 1.0
+    scores = {}
+    q_set = set(query_tokens)
+    for nid, tf_map in docs.items():
+        dl = sum(tf_map.values()) or 1
+        s = 0.0
+        for qt in q_set:
+            tf = tf_map.get(qt, 0)
+            if tf == 0:
+                continue
+            idf = math.log(1.0 + (N - df[qt] + 0.5) / (df[qt] + 0.5))
+            denom = tf + k1 * (1.0 - b + b * dl / avgdl)
+            s += idf * (tf * (k1 + 1.0)) / denom
+        if s > 0:
+            scores[nid] = s
+    return scores
+
+
+def personalized_pagerank(adj, active_ids, seed_weights, alpha=0.85, iterations=15):
+    """Personalized PageRank seeded by BM25 hit scores (HippoRAG-style structural boost)."""
+    if not active_ids:
+        return {}
+    total_seed = sum(seed_weights.values())
+    if total_seed <= 0:
+        return {nid: 0.0 for nid in active_ids}
+    p = {nid: seed_weights.get(nid, 0.0) / total_seed for nid in active_ids}
+    r = dict(p)
+    for _ in range(iterations):
+        nxt = {nid: (1.0 - alpha) * p[nid] for nid in active_ids}
+        for nid in active_ids:
+            neighbors = [nb for nb, _, _, _ in adj.get(nid, [])]
+            if not neighbors:
+                # Dangling node redistributes back to personalization vector
+                for sid, sw in p.items():
+                    if sw > 0:
+                        nxt[sid] += alpha * r[nid] * sw
+            else:
+                share = alpha * r[nid] / len(neighbors)
+                for nb in neighbors:
+                    nxt[nb] += share
+        r = nxt
+    return r
+
+
+def query_subgraph(data, query_text, hops=1, limit=10):
+    q_tokens = tokenize(query_text)
+    adj, active_ids = build_adjacency(data)
+    bm25 = bm25_scores(data, active_ids, q_tokens)
+    if not bm25:
+        return {"query": query_text, "nodes": [], "edges": [], "sources": [], "stale_nodes": []}
+
+    ppr = personalized_pagerank(adj, active_ids, bm25)
+    combined = []
+    for nid, b_score in bm25.items():
+        n = data["nodes"][nid]
+        score = b_score * (1.0 + 3.0 * ppr.get(nid, 0.0)) + 0.05 * min(n.get("weight", 1), 20)
+        combined.append((score, nid))
+    combined.sort(key=lambda x: (-x[0], x[1]))
+    seed_ids = [nid for _, nid in combined[:limit]]
 
     visited = {nid: 0 for nid in seed_ids}
     q = deque((nid, 0) for nid in seed_ids)
@@ -199,9 +333,15 @@ def query_subgraph(data, query_text, hops=1, limit=10):
                 q.append((nxt, d + 1))
 
     result_nodes = []
-    for nid, dist in sorted(visited.items(), key=lambda x: (x[1], -data["nodes"][x[0]].get("weight", 1), x[0])):
+    stale_nodes = []
+    for nid, dist in sorted(visited.items(), key=lambda x: (x[1], -ppr.get(x[0], 0.0), x[0])):
         n = dict(data["nodes"][nid])
         n["hop"] = dist
+        n["rank_score"] = round(ppr.get(nid, 0.0), 4)
+        fresh = check_source_freshness(n)
+        n["freshness"] = fresh
+        if fresh in ("stale", "missing"):
+            stale_nodes.append(nid)
         result_nodes.append(n)
 
     sub_set = set(visited.keys())
@@ -210,7 +350,53 @@ def query_subgraph(data, query_text, hops=1, limit=10):
         if e["src"] in sub_set and e["dst"] in sub_set
     ]
     sources = sorted({n["source"] for n in result_nodes if n.get("source")})
-    return {"query": query_text, "nodes": result_nodes, "edges": result_edges, "sources": sources}
+    return {
+        "query": query_text,
+        "nodes": result_nodes,
+        "edges": result_edges,
+        "sources": sources,
+        "stale_nodes": sorted(stale_nodes),
+    }
+
+
+def verify_graph(data, dup_threshold=0.55):
+    """Audit graph for stale/missing source files, duplicates, and orphan nodes."""
+    adj, active_ids = build_adjacency(data)
+    stale, missing, orphans = [], [], []
+    for nid in sorted(active_ids):
+        n = data["nodes"][nid]
+        fresh = check_source_freshness(n)
+        if fresh == "stale":
+            stale.append({"id": nid, "source": n.get("source", "")})
+        elif fresh == "missing":
+            missing.append({"id": nid, "source": n.get("source", "")})
+        if len(adj.get(nid, [])) == 0:
+            orphans.append(nid)
+
+    dup_pairs = []
+    id_list = sorted(active_ids)
+    tok_cache = {nid: node_token_set(data["nodes"][nid]) for nid in id_list}
+    for i in range(len(id_list)):
+        a = id_list[i]
+        ta = tok_cache[a]
+        if not ta:
+            continue
+        for j in range(i + 1, len(id_list)):
+            b = id_list[j]
+            tb = tok_cache[b]
+            if not tb:
+                continue
+            sim = len(ta & tb) / len(ta | tb)
+            if sim >= dup_threshold:
+                dup_pairs.append({"a": a, "b": b, "similarity": round(sim, 3)})
+
+    return {
+        "active_nodes": len(active_ids),
+        "stale": stale,
+        "missing": missing,
+        "duplicates": dup_pairs,
+        "orphans": orphans,
+    }
 
 
 def render_query_md(res):
@@ -218,11 +404,19 @@ def render_query_md(res):
     if not res["nodes"]:
         lines.append("_No matching nodes found in graph._")
         return "\n".join(lines)
-    lines.append("## Matching & Connected Nodes")
+    if res.get("stale_nodes"):
+        lines.append(f"> [!WARNING] Stale/missing source detected for: `{', '.join(res['stale_nodes'])}`. Re-read source and update node!")
+        lines.append("")
+    lines.append("## Matching & Connected Nodes (BM25 + PageRank)")
     for n in res["nodes"]:
         src = f" · `{n['source']}`" if n.get("source") else ""
         hop = "seed" if n["hop"] == 0 else f"hop-{n['hop']}"
-        lines.append(f"- **[{n['type']}] `{n['id']}`** ({hop}, w={n.get('weight', 1)}): {n['title']} — {n['summary']}{src}")
+        flag = ""
+        if n.get("freshness") == "stale":
+            flag = " **[STALE]**"
+        elif n.get("freshness") == "missing":
+            flag = " **[MISSING_SOURCE]**"
+        lines.append(f"- **[{n['type']}] `{n['id']}`** ({hop}, ppr={n.get('rank_score', 0):.3f}){flag}: {n['title']} — {n['summary']}{src}")
     if res["edges"]:
         lines.append("")
         lines.append("## Relations")
@@ -241,16 +435,19 @@ def render_map_md(data, include_mermaid=False, max_per_type=12):
     adj, active_ids = build_adjacency(data)
     active_nodes = [data["nodes"][nid] for nid in active_ids]
     active_edges = [e for e in data["edges"] if e["src"] in active_ids and e["dst"] in active_ids]
+    uniform = {nid: 1.0 for nid in active_ids}
+    ppr = personalized_pagerank(adj, active_ids, uniform)
 
     def centrality(n):
-        return len(adj.get(n["id"], [])) * 3 + n.get("weight", 1)
+        return ppr.get(n["id"], 0.0) * 100.0 + len(adj.get(n["id"], [])) * 2 + n.get("weight", 1)
 
     hubs = sorted(active_nodes, key=lambda n: (-centrality(n), n["id"]))[:10]
+    stale_count = sum(1 for n in active_nodes if check_source_freshness(n) in ("stale", "missing"))
     lines = [
         "# Agent 2nd Brain — Honeycomb Map",
         "",
         f"> Active nodes: **{len(active_nodes)}** · Active edges: **{len(active_edges)}** · "
-        f"Archived: **{len(data['nodes']) - len(active_nodes)}**",
+        f"Archived: **{len(data['nodes']) - len(active_nodes)}** · Stale/Missing: **{stale_count}**",
         "",
         "## Top Hubs (Read First)",
     ]
@@ -260,7 +457,9 @@ def render_map_md(data, include_mermaid=False, max_per_type=12):
         for h in hubs:
             deg = len(adj.get(h["id"], []))
             src = f" · `{h['source']}`" if h.get("source") else ""
-            lines.append(f"- **`{h['id']}`** [{h['type']}] (deg={deg}, w={h.get('weight', 1)}): {h['summary']}{src}")
+            fresh = check_source_freshness(h)
+            flag = " **[STALE]**" if fresh == "stale" else (" **[MISSING]**" if fresh == "missing" else "")
+            lines.append(f"- **`{h['id']}`** [{h['type']}] (deg={deg}, w={h.get('weight', 1)}){flag}: {h['summary']}{src}")
 
     by_type = defaultdict(list)
     for n in active_nodes:
@@ -320,6 +519,10 @@ def prune_graph(data, older_than_days=90, min_degree=2, min_weight=3, today=None
 
 def cmd_add_node(a):
     data = load_graph(a.graph)
+    tags = parse_tags(a.tags)
+    nid = slugify(a.id or a.title)
+    is_new = nid not in data["nodes"]
+    similar = find_similar_nodes(data, a.title, a.summary, tags=tags, exclude_id=nid) if is_new else []
     node = upsert_node(
         data,
         node_id=a.id,
@@ -327,12 +530,15 @@ def cmd_add_node(a):
         title=a.title,
         summary=a.summary,
         source=a.source or "",
-        tags=parse_tags(a.tags),
+        tags=tags,
         weight=a.weight,
         today=a.today,
     )
     save_graph(a.graph, data)
-    print(f"Node saved: {node['id']} [{node['type']}] (w={node['weight']})")
+    hash_info = f", sha256={node['source_sha256']}" if node.get("source_sha256") else ""
+    print(f"Node saved: {node['id']} [{node['type']}] (w={node['weight']}{hash_info})")
+    for sim, oid, otitle in similar[:3]:
+        print(f"WARN: possible duplicate of '{oid}' ({otitle!r}, similarity={sim}) — consider merging/linking.")
 
 
 def cmd_link(a):
@@ -363,6 +569,27 @@ def cmd_map(a):
         print(md)
 
 
+def cmd_verify(a):
+    data = load_graph(a.graph)
+    report = verify_graph(data, dup_threshold=a.dup_threshold)
+    if a.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        print(
+            f"2nd Brain Verify: active={report['active_nodes']}, "
+            f"stale={len(report['stale'])}, missing={len(report['missing'])}, "
+            f"duplicates={len(report['duplicates'])}, orphans={len(report['orphans'])}"
+        )
+        for s in report["stale"]:
+            print(f"  [STALE] {s['id']} -> {s['source']}")
+        for m in report["missing"]:
+            print(f"  [MISSING] {m['id']} -> {m['source']}")
+        for d in report["duplicates"]:
+            print(f"  [DUP {d['similarity']}] {d['a']} <-> {d['b']}")
+    if a.strict and (report["stale"] or report["missing"] or report["duplicates"]):
+        sys.exit(1)
+
+
 def cmd_prune(a):
     data = load_graph(a.graph)
     cands = prune_graph(
@@ -387,20 +614,22 @@ def cmd_stats(a):
     archived = len(data["nodes"]) - active
     orphans = sum(1 for nid in active_ids if len(adj.get(nid, [])) == 0)
     active_edges = sum(1 for e in data["edges"] if e["src"] in active_ids and e["dst"] in active_ids)
+    stale = sum(1 for nid in active_ids if check_source_freshness(data["nodes"][nid]) == "stale")
     print(json.dumps({
         "active_nodes": active,
         "archived_nodes": archived,
         "active_edges": active_edges,
         "orphan_nodes": orphans,
+        "stale_nodes": stale,
     }, indent=2))
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="Agent 2nd Brain — Honeycomb Knowledge Graph")
+    p = argparse.ArgumentParser(description="Agent 2nd Brain (v2) — Honeycomb Knowledge Graph")
     p.add_argument("--graph", default=DEFAULT_GRAPH, help="Path to graph.json")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    p_add = sub.add_parser("add-node", help="Create or update a knowledge node")
+    p_add = sub.add_parser("add-node", help="Create or update a knowledge node (auto-hashes local source file)")
     p_add.add_argument("--id", default="", help="Optional node slug (defaults to slugified title)")
     p_add.add_argument("--type", required=True, choices=sorted(NODE_TYPES))
     p_add.add_argument("--title", required=True)
@@ -419,7 +648,7 @@ def main(argv=None):
     p_link.add_argument("--today", default=None)
     p_link.set_defaults(fn=cmd_link)
 
-    p_q = sub.add_parser("query", help="Retrieve compact N-hop subgraph for a topic")
+    p_q = sub.add_parser("query", help="Retrieve compact N-hop subgraph via BM25 + Personalized PageRank")
     p_q.add_argument("--q", required=True, help="Search keywords")
     p_q.add_argument("--hops", type=int, default=1)
     p_q.add_argument("--limit", type=int, default=10)
@@ -430,6 +659,12 @@ def main(argv=None):
     p_map.add_argument("--out", default=DEFAULT_MAP, help="Output path (pass '' for stdout)")
     p_map.add_argument("--mermaid", action="store_true")
     p_map.set_defaults(fn=cmd_map)
+
+    p_ver = sub.add_parser("verify", help="Audit graph for stale/missing source files, duplicates, and orphans")
+    p_ver.add_argument("--dup-threshold", type=float, default=0.55)
+    p_ver.add_argument("--strict", action="store_true", help="Exit non-zero if stale, missing, or duplicate nodes exist")
+    p_ver.add_argument("--json", action="store_true")
+    p_ver.set_defaults(fn=cmd_verify)
 
     p_prune = sub.add_parser("prune", help="Archive stale low-centrality nodes (dry-run by default)")
     p_prune.add_argument("--older-than-days", type=int, default=90)
