@@ -7,6 +7,7 @@
 - **Context-Budgeted Skill & Tool Orchestration (`AGENTS.md` Section 10, `SKILL.md`):** Added the 5-pillar anti-bloat orchestration protocol: Thin Coordinator / Disposable Workers ($\le 300$-word return contracts), 2-stage skill routing (hard cap 1–2 skills per task), lazy tool/output diet, 2nd Brain phase checkpointing, and tiered context budgets.
 - **2-Stage Skill & Tool Router (`scripts/skill_router.py`):** Added a zero-dependency stdlib BM25 orchestrator (`index`, `route`, `audit`) that estimates token costs, enforces `--max-tokens`, automatically suppresses colliding/overlapping skills from the same domain, and audits per-turn catalog overhead.
 - **Automated Test Coverage (`tests/test_skill_router.py`):** Added 3 unit tests covering collision suppression, token-budget enforcement, and end-to-end CLI `index`/`route`/`audit` (56 total tests passing).
+- **Internal Power Struggles & Anti-Sabotage Architecture (`references/political-strategy-playbook.md` Section 13, `references/arsenal.md` E323–E326):** Added domain-agnostic institutional Realpolitik protocols: Outsider/Lightning-Rod Trap, Hostile Clique Typology (Pragmatists/Gatekeepers/Contenders), Shadow Asset Hoarding counter, Upward Risk Framing, Silent-Consent Timers, Backchannel Sterilization, and Peak-Leverage Mandate Reset.
 
 ## 5.7
 
