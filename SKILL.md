@@ -4,7 +4,7 @@ description: >-
   Universal executive AI copilot, fractional executive suite, and operating system for founders, CEOs, and engineering leaders across any domain — SaaS, hardware, IoT, field operations, B2B/B2G, and complex regulated environments. Activates top-tier executive meta-thinking: ruthlessly questions assumptions, identifies the primary system bottleneck, enforces extreme ergonomics (one-click invariants, zero-entry UI), optimizes cost and token efficiency, and safeguards regulatory and political integrity. Features tested financial and operational analytics tools (TAM/SAM/SOM with Monte Carlo, cohort retention, segment economics, opportunity scoring, ethical journey auditing, and team registry). Use when needing strategic prioritization, high-conviction decision frameworks, operational triage, or bulletproof problem solving for any project.
 ---
 
-# Founder Copilot (v5.7)
+# Founder Copilot (v5.8)
 
 **Author:** Abylai B. · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
@@ -39,6 +39,7 @@ Works with any agent that supports Agent Skills (`SKILL.md` with name and descri
 | AI / LLM Inference Cost Economics | API vs self-hosted GPU breakeven | `scripts/ai_cost_economics.py` |
 | Technical Debt ROI & Velocity Drag | Prioritize refactoring vs features | `scripts/tech_debt_analyzer.py` |
 | Agent 2nd Brain & Memory Graph (Token Saver) | Query/update honeycomb graph before reading docs | `scripts/memory_graph.py`, `.agent/BRAIN/MAP.md` |
+| Skill & Tool Orchestration (Zero Context Bloat) | Route to Top-2 non-overlapping skills within token budget | `scripts/skill_router.py`, `AGENTS.md` Section 10 |
 | Complex Problem Framework Selection | Decision methodology router | `references/arsenal.md`, Sections 10.1 and 10.39 |
 
 ## Quick Start by Role
@@ -108,6 +109,7 @@ All scripts rely exclusively on Python 3 standard library with zero external dep
 | `memory_graph.py` | Agent 2nd Brain (v2): BM25 + PageRank honeycomb graph, SHA-256 staleness & duplicate guard | `.agent/BRAIN/graph.json` | `python3 scripts/memory_graph.py query --q "pricing" --hops 2` |
 | `skill_eval.py` | Closed-loop Cognitive Integrity evaluator (0–100 score on any strategic deliverable) | Markdown deliverable | `python3 scripts/skill_eval.py --doc <memo.md>` |
 | `anti_slop_audit.py` | Deterministic Anti-Slop auditor for Text (RU/EN cliches, burstiness CV) & UI (HTML/CSS/JSX) | Any `.md`/`.txt`/`.html`/`.tsx` | `python3 scripts/anti_slop_audit.py --file <artifact>` |
+| `skill_router.py` | 2-stage BM25 skill & tool orchestrator with collision guard and token budget enforcement | `.agent/BRAIN/skills_index.json` | `python3 scripts/skill_router.py route --q "<task>" --top 2` |
 
 Run tests: `python3 -m unittest discover -s tests -v`.
 
@@ -120,14 +122,14 @@ Run tests: `python3 -m unittest discover -s tests -v`.
 
 ## File Architecture
 
-- `AGENTS.md` — Constitution 5.7: Project Passport, Full & Fractional C-Suite (Departments A–I), Profit Doctrine, Operating Protocols, Cognitive Integrity Gates, Agent 2nd Brain, Anti-Slop & Register Calibration, Hard Stops.
+- `AGENTS.md` — Constitution 5.8: Project Passport, Full & Fractional C-Suite (Departments A–I), Profit Doctrine, Operating Protocols, Cognitive Integrity, 2nd Brain, Anti-Slop, Context-Budgeted Orchestration, Hard Stops.
 - `references/c-suite-playbook.md` — Fractional C-Suite operating protocols, KPIs, and red lines (CEO, CFO, CTO, CAIO, CLO, CPO, CRO, CISO).
 - `references/research-playbook.md` — Market sizing, customer segmentation, cohorts, evidence ladder L0–L5, research audits.
 - `references/profit-playbook.md` — Profit equation, profit scan, market disruptions, constraints, pricing, margin, cash flow, Net Burn Multiple, Appetite vs Estimate.
 - `references/companion-playbook.md` — Solo founder companion protocols, accountability rhythms, cognitive bias mitigation.
 - `references/political-strategy-playbook.md` — Power dynamics, coalitions, negotiation leverage, adversarial board war-room, BATNA analysis.
 - `references/arsenal.md` — 305 structured methodologies E001–E305 with evidence tiers and router.
-- `scripts/` — 19 stdlib-only production Python tools.
+- `scripts/` — 20 stdlib-only production Python tools.
 - `tests/` — Full automated unit test suite.
 - `assets/` — Project passport, templates, and example datasets.
 - `CHANGELOG.md` — Release history and architectural upgrades.

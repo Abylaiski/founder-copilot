@@ -2,6 +2,12 @@
 
 **Author:** Abylai B. · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 5.8
+
+- **Context-Budgeted Skill & Tool Orchestration (`AGENTS.md` Section 10, `SKILL.md`):** Added the 5-pillar anti-bloat orchestration protocol: Thin Coordinator / Disposable Workers ($\le 300$-word return contracts), 2-stage skill routing (hard cap 1–2 skills per task), lazy tool/output diet, 2nd Brain phase checkpointing, and tiered context budgets.
+- **2-Stage Skill & Tool Router (`scripts/skill_router.py`):** Added a zero-dependency stdlib BM25 orchestrator (`index`, `route`, `audit`) that estimates token costs, enforces `--max-tokens`, automatically suppresses colliding/overlapping skills from the same domain, and audits per-turn catalog overhead.
+- **Automated Test Coverage (`tests/test_skill_router.py`):** Added 3 unit tests covering collision suppression, token-budget enforcement, and end-to-end CLI `index`/`route`/`audit` (56 total tests passing).
+
 ## 5.7
 
 - **Anti-Slop & Register Calibration Protocol (`AGENTS.md` Section 9):** Added a 5-register adaptive writing matrix (Board/C-Level, B2G/Regulatory, Engineering/RFC, Sales/Pitch, Editorial), text burstiness & anti-symmetry invariants, and a contract-driven UI anti-slop standard (`DESIGN.md` tokens, font pairing, layout asymmetry, real empty/loading/error states).
