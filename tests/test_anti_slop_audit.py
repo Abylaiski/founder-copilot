@@ -85,6 +85,20 @@ class AntiSlopAuditTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 1)
             self.assertIn("SLOP", proc.stdout)
 
+    def test_catches_empty_closers_ai_traces_and_emoji_lists(self):
+        doc = """
+        🚀 Пункт один на стыке технологий.
+        🔥 Пункт два с отличным результатом.
+        💡 Пункт три для роста бизнеса.
+        ✅ Пункт четыре сгенерировано ИИ.
+        Надеюсь, это поможет! Дайте знать, если нужно что-то ещё.
+        """
+        res = asa.audit_text(doc)
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("emoji_bullet_slop", rules)
+        self.assertIn("cliche", rules)
+        self.assertGreater(res["slop_score"], 20)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -180,3 +180,13 @@ Log all strategic experiments in `.agent/EXPERIMENTS.md`:
 - Chasing vanity metrics (registered users, page impressions) over cash and cohort retention.
 - Heavy reliance on discounting to mask product-market deficiencies.
 - Spreading capital across numerous unproven segments rather than dominating a focused beachhead.
+
+---
+
+## 14. Financial Architecture, Asset-Light Growth & Outreach Discipline
+
+1. **Financial Architecture Over Raw Capital:** Cash trapped in inventory or premature CAPEX creates fragility. Ring-fence a dedicated liquidity reserve (e.g., a fixed % of monthly revenue swept into a non-operating account). Gate any single CAPEX exceeding 30% of gross profit behind independent validation, and track every operating expense line as a **% of revenue** to spot structural bloat early.
+2. **Asset-Light Before Validation:** Never build proprietary manufacturing, warehousing, or heavy infrastructure before demand is proven—start via contract partners and volume memorandums.
+3. **Distribution-First & Early Owned Audience (CDP):** Products are easily cloned; distribution and attention are not. Engineer every marketing touchpoint or promotion to leave a direct digital trail (owned contact/CRM ledger from day one) to lower future launch CAC.
+4. **Leading Churn Signal:** Measure retention by **drop in core usage** rather than billing cancellation—by the time a customer cancels, the account was already lost weeks earlier.
+5. **High-Signal Executive & Investor Outreach:** Contact decision-makers through formal channels (email or LinkedIn, not casual DMs), introduce yourself concretely, state the core ask and proof in 3–5 lines (zero life-story essays), and run disciplined, polite follow-ups.

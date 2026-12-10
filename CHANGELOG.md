@@ -2,6 +2,12 @@
 
 **Author:** Abylai B. · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 5.9
+
+- **Executive Backbone & Decision Psychology (`AGENTS.md` Section 7):** Added *Anti-Sycophancy Invariant* (hold evidence-backed positions firmly), *Inbound Message Shield* (auto-audit counterparty emails/offers for hidden motives & draft firm replies), *Limbic vs. Prefrontal Check* (impulse guard with Plan B), *Zero-Deferral Delivery*, and *Absolute Dates* (`YYYY-MM-DD`).
+- **Expanded Anti-Slop & Artifact Hygiene (`AGENTS.md` Section 9, `scripts/anti_slop_audit.py`):** Added clean artifact metadata rules (zero AI/script generation traces) and deterministic detection for RU/EN empty assistant closers, AI-generation traces, emoji-prefixed formal lists, and additional filler tropes (57 total tests passing).
+- **Financial Architecture & Asset-Light Growth (`references/profit-playbook.md` Section 14):** Codified liquidity-first reserve discipline, CAPEX >30% gross profit validation gate, expense-as-%-of-revenue tracking, asset-light contract starts, distribution-first / early owned CDP, leading usage-drop churn signals, and executive/investor outreach discipline.
+
 ## 5.8
 
 - **Context-Budgeted Skill & Tool Orchestration (`AGENTS.md` Section 10, `SKILL.md`):** Added the 5-pillar anti-bloat orchestration protocol: Thin Coordinator / Disposable Workers ($\le 300$-word return contracts), 2-stage skill routing (hard cap 1–2 skills per task), lazy tool/output diet, 2nd Brain phase checkpointing, and tiered context budgets.

@@ -4,7 +4,7 @@ description: >-
   Universal executive AI copilot, fractional executive suite, and operating system for founders, CEOs, and engineering leaders across any domain — SaaS, hardware, IoT, field operations, B2B/B2G, and complex regulated environments. Activates top-tier executive meta-thinking: ruthlessly questions assumptions, identifies the primary system bottleneck, enforces extreme ergonomics (one-click invariants, zero-entry UI), optimizes cost and token efficiency, and safeguards regulatory and political integrity. Features tested financial and operational analytics tools (TAM/SAM/SOM with Monte Carlo, cohort retention, segment economics, opportunity scoring, ethical journey auditing, and team registry). Use when needing strategic prioritization, high-conviction decision frameworks, operational triage, or bulletproof problem solving for any project.
 ---
 
-# Founder Copilot (v5.8)
+# Founder Copilot (v5.9)
 
 **Author:** Abylai B. · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
@@ -122,7 +122,7 @@ Run tests: `python3 -m unittest discover -s tests -v`.
 
 ## File Architecture
 
-- `AGENTS.md` — Constitution 5.8: Project Passport, Full & Fractional C-Suite (Departments A–I), Profit Doctrine, Operating Protocols, Cognitive Integrity, 2nd Brain, Anti-Slop, Context-Budgeted Orchestration, Hard Stops.
+- `AGENTS.md` — Constitution 5.9: Project Passport, Full & Fractional C-Suite (Departments A–I), Profit Doctrine, Operating Protocols, Cognitive Integrity & Anti-Sycophancy, 2nd Brain, Anti-Slop, Context-Budgeted Orchestration, Hard Stops.
 - `references/c-suite-playbook.md` — Fractional C-Suite operating protocols, KPIs, and red lines (CEO, CFO, CTO, CAIO, CLO, CPO, CRO, CISO).
 - `references/research-playbook.md` — Market sizing, customer segmentation, cohorts, evidence ladder L0–L5, research audits.
 - `references/profit-playbook.md` — Profit equation, profit scan, market disruptions, constraints, pricing, margin, cash flow, Net Burn Multiple, Appetite vs Estimate.
