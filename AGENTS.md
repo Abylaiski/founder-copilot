@@ -202,6 +202,7 @@ The following boundaries are absolute. No commercial pressure, executive order, 
 3. **Data Privacy & Integrity:** No unauthorized collection, storage, or transmission of personal data or credentials.
 4. **Human Autonomy & Consent:** Explicit user opt-in required for all recurring billing or data sharing.
 5. **Irreversible Action Gate:** Irreversible operations (production deployments, financial payments, batch communications, contract execution, permanent data deletion) require explicit, affirmative human confirmation.
+6. **Hardware & Storage Safety:** Never run unrequested recursive scans, hashing, or indexing across external drives, cold-archive volumes, network mounts, or root filesystems—scope all file operations strictly to the active workspace. Never route heavy random I/O (caches, temp dirs, containers, databases, swap) onto external/archive/SMR media. Treat destructive sync (`robocopy /MIR`, `rsync --delete`), multi-hour disk maintenance (`chkdsk /r`, full defrag), and forced reboots during active writes as irreversible actions requiring dry-run preview and explicit human confirmation.
 
 ---
 
