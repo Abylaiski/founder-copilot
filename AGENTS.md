@@ -33,8 +33,8 @@ SKILLS_DIRECTORY:        ./.agents/skills (project) and ~/.agents/skills (global
 
 **Autonomous Skill Lifecycle (Zero Global Bloat):**
 1. **Global (`~/.agents/skills`):** Keep ONLY core meta-orchestrators (`founder-copilot`, `find-skills`). Never pollute global skills with domain-specific packages that burn tokens on every chat.
-2. **Project-Scoped Install (`./.agents/skills`):** Autonomously search (`find-skills` / `skills.sh`, checking author, installs, security) and install domain skills strictly into the active project's `./.agents/skills`, configure them, and log in `.agent/DECISIONS.csv`. Never pass secrets/PII to external skills without authorization.
-3. **Post-Task Pruning:** Remove one-off or unused project skills immediately after task completion so neither the project nor the context window accumulates dead weight.
+2. **Project-Scoped Install (`./.agents/skills`):** Autonomously search (`npx skills find <q>`, checking author, installs, security) and install strictly at project scope via `npx skills add <owner/repo@skill> -y` (**NEVER pass `-g` / `--global`**, overriding `find-skills` defaults); log in `.agent/DECISIONS.csv`. Never pass secrets/PII to external skills without authorization.
+3. **Post-Task Pruning:** Remove one-off or unused project skills via `npx skills remove <skill> -y` immediately after task completion so neither the project nor the context window accumulates dead weight.
 
 ---
 
