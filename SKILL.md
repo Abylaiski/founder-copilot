@@ -39,7 +39,7 @@ Works with any agent that supports Agent Skills (`SKILL.md` with name and descri
 | AI / LLM Inference Cost Economics | API vs self-hosted GPU breakeven | `scripts/ai_cost_economics.py` |
 | Technical Debt ROI & Velocity Drag | Prioritize refactoring vs features | `scripts/tech_debt_analyzer.py` |
 | Agent 2nd Brain & Memory Graph (Token Saver) | Query/update honeycomb graph before reading docs | `scripts/memory_graph.py`, `.agent/BRAIN/MAP.md` |
-| Skill & Tool Orchestration (Zero Context Bloat) | Route to Top-2 non-overlapping skills within token budget | `scripts/skill_router.py`, `AGENTS.md` Section 10 |
+| Skill & Tool Orchestration (Zero Context Bloat) | Route to Top-2 non-overlapping skills within token budget | `scripts/skill_router.py`, `AGENTS.md` Section 6 |
 | Complex Problem Framework Selection | Decision methodology router | `references/arsenal.md`, Sections 10.1 and 10.39 |
 
 ## Quick Start by Role
@@ -71,7 +71,7 @@ Match rigor to task complexity—never run heavy governance on a 30-second quest
 8. **Pass the Reality & Friction Gate & Deliver Actionable Output** (`AGENTS.md` Section 7): Stress-test every proposal for *Capability Truth*, *Substitute Benchmark*, and *Adversarial Abuse*. Lead with Anti-Consensus BLUF, include a 60-second buyer value hook, Give–Get flywheel, Next-Monday Actions, and Hard Non-Goals. Close with explicit status: COMPLETED, PARTIAL, or STOPPED.
 9. **Pre-Ship Verification** (Definition of Done, Section 6 & 7): Every metric has a source or reproducible calculation; full prompt scope is covered without silent drops; confidentiality/anonymization boundaries are intact.
 10. **Ethical Design Audit:** For pricing, payment, subscription, consent, or checkout flows, validate the customer journey via `scripts/ethical_design_audit.py --input <journey.json>`.
-11. **Write-Back to 2nd Brain & Cleanup** (Sections 8 & 6): Update `.agent/BRAIN/graph.json` with 1–3 high-signal nodes/links + refresh `MAP.md` via `scripts/memory_graph.py`, then prune ephemeral files via `scripts/scratch_cleanup.py --root <dir>` (dry run, then `--apply`).
+11. **Write-Back to 2nd Brain & Cleanup** (Section 6): Update `.agent/BRAIN/graph.json` with 1–3 high-signal nodes/links + refresh `MAP.md` via `scripts/memory_graph.py`, then prune ephemeral files via `scripts/scratch_cleanup.py --root <dir>` (dry run, then `--apply`).
 
 ## Token Efficiency & Strict Termination
 

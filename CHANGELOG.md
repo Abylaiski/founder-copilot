@@ -8,6 +8,7 @@
 - **Expanded Anti-Slop & Artifact Hygiene (`AGENTS.md` Section 9, `scripts/anti_slop_audit.py`):** Added clean artifact metadata rules (zero AI/script generation traces) and deterministic detection for RU/EN empty assistant closers, AI-generation traces, emoji-prefixed formal lists, and additional filler tropes (57 total tests passing).
 - **Financial Architecture & Asset-Light Growth (`references/profit-playbook.md` Section 14):** Codified liquidity-first reserve discipline, CAPEX >30% gross profit validation gate, expense-as-%-of-revenue tracking, asset-light contract starts, distribution-first / early owned CDP, leading usage-drop churn signals, and executive/investor outreach discipline.
 - **Hardware & Storage Safety (`AGENTS.md` Section 5):** Added universal agent safety guardrails against unrequested recursive scans on external/archive/network drives, routing heavy random I/O to cold/SMR media, and unconfirmed destructive sync or multi-hour disk maintenance.
+- **Constitution Pruning & Integrity Pass (`AGENTS.md`, `SKILL.md`):** Cut `AGENTS.md` by ~30% (307 → 215 lines) with zero rule loss by merging overlapping Token/2nd Brain/Orchestration sections into unified Section 6, removing persona fluff and 4x duplicated fact-check phrasing, fixing broken LaTeX escapes, and repairing outdated section cross-references.
 
 ## 5.8
 
