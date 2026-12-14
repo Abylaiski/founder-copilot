@@ -63,6 +63,43 @@ TEXT_CLICHES = [
 BOLD_BULLET_RE = re.compile(r"^\s*[-*]\s+\*\*[^*]{2,80}(?:[:—-]\*\*|\*\*\s*[:—-])")
 ANY_BULLET_RE = re.compile(r"^\s*[-*]\s+\S")
 
+INVISIBLE_UNICODE_RE = re.compile(r"[\u200b\u200c\u200d\ufeff]")
+NON_KEYBOARD_MAP = {
+    "\u2014": "-",   # em-dash —
+    "\u2013": "-",   # en-dash –
+    "\u00ab": '"',   # «
+    "\u00bb": '"',   # »
+    "\u201c": '"',   # “
+    "\u201d": '"',   # ”
+    "\u201e": '"',   # „
+    "\u2018": "'",   # ‘
+    "\u2019": "'",   # ’
+    "\u2026": "...", # …
+    "\u2192": "->",  # →
+    "\u2190": "<-",  # ←
+    "\u21d2": "=>",  # ⇒
+    "\u2194": "<->", # ↔
+    "\u00b7": "-",   # ·
+    "\u2022": "-",   # •
+    "\u2264": "<=",  # ≤
+    "\u2265": ">=",  # ≥
+    "\u2260": "!=",  # ≠
+    "\u2248": "~",   # ≈
+    "\u00d7": "x",   # ×
+    "\u00a0": " ",   # nbsp
+}
+NON_KEYBOARD_RE = re.compile("[" + "".join(re.escape(k) for k in NON_KEYBOARD_MAP) + "]")
+
+
+def fix_keyboard_typography(text):
+    """Replace non-keyboard Unicode with keyboard-native equivalents outside fenced code blocks."""
+    parts = re.split(r"(```.*?```)", text, flags=re.S)
+    for i in range(0, len(parts), 2):
+        seg = INVISIBLE_UNICODE_RE.sub("", parts[i])
+        seg = NON_KEYBOARD_RE.sub(lambda m: NON_KEYBOARD_MAP[m.group(0)], seg)
+        parts[i] = seg
+    return "".join(parts)
+
 
 def strip_non_prose(md):
     text = re.sub(r"```.*?```", "", md, flags=re.S)
@@ -88,7 +125,7 @@ def sentence_burstiness(md):
     return round(cv, 3), len(lengths)
 
 
-def audit_text(text):
+def audit_text(text, profile="human"):
     score = 0
     findings = []
 
@@ -142,10 +179,34 @@ def audit_text(text):
             "detail": f"{emoji_lines} lines/bullets start with decorative emojis in formal text.",
         })
 
+    # 5. Invisible Unicode artifacts (flagged in ALL profiles) & Non-Keyboard Unicode (human profile only)
+    prose_only = re.sub(r"```.*?```", "", text, flags=re.S)
+    inv_hits = INVISIBLE_UNICODE_RE.findall(prose_only)
+    if inv_hits:
+        pts = min(15, 5 * len(inv_hits))
+        score += pts
+        findings.append({
+            "rule": "invisible_unicode",
+            "points": pts,
+            "detail": f"{len(inv_hits)} invisible zero-width/BOM Unicode characters detected.",
+        })
+    if profile == "human":
+        nk_hits = NON_KEYBOARD_RE.findall(prose_only)
+        if len(nk_hits) >= 2:
+            pts = min(20, 4 * len(nk_hits))
+            score += pts
+            uniq = "".join(sorted(set(nk_hits)))
+            findings.append({
+                "rule": "non_keyboard_unicode",
+                "points": pts,
+                "detail": f"{len(nk_hits)} non-keyboard Unicode chars ({uniq!r}); use --fix or --profile doc for Word/Excel/PDF.",
+            })
+
     score = min(100, score)
     grade = "CLEAN" if score <= 15 else ("WARN" if score <= 35 else "SLOP")
     return {
         "mode": "text",
+        "profile": profile,
         "slop_score": score,
         "grade": grade,
         "burstiness_cv": cv,
@@ -237,6 +298,9 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Deterministic Anti-Slop Auditor (Text & UI)")
     p.add_argument("--file", required=True, help="Path to text/markdown or HTML/CSS/JSX/TSX file")
     p.add_argument("--mode", choices=["auto", "text", "ui"], default="auto")
+    p.add_argument("--profile", choices=["human", "doc"], default="human",
+                   help="human: strict keyboard-native check (chat/email/posts); doc: allows native Word/Excel/PDF typography")
+    p.add_argument("--fix", action="store_true", help="In-place convert non-keyboard Unicode to keyboard-native chars")
     p.add_argument("--max-slop", type=int, default=20, help="Maximum allowed slop score (exit 1 if exceeded)")
     p.add_argument("--json", action="store_true")
     a = p.parse_args(argv)
@@ -247,7 +311,14 @@ def main(argv=None):
         content = fh.read()
 
     mode = detect_mode(a.file, a.mode)
-    res = audit_ui(content) if mode == "ui" else audit_text(content)
+    if a.fix and mode == "text":
+        cleaned = fix_keyboard_typography(content)
+        if cleaned != content:
+            with open(a.file, "w", encoding="utf-8") as fh:
+                fh.write(cleaned)
+            content = cleaned
+
+    res = audit_ui(content) if mode == "ui" else audit_text(content, profile=a.profile)
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:

@@ -99,6 +99,25 @@ class AntiSlopAuditTests(unittest.TestCase):
         self.assertIn("cliche", rules)
         self.assertGreater(res["slop_score"], 20)
 
+    def test_keyboard_native_check_and_doc_profile_exemption(self):
+        msg = "Привет — вот «план» → шаг 1… срок ≤ 5 дней."
+        res_human = asa.audit_text(msg, profile="human")
+        self.assertIn("non_keyboard_unicode", {f["rule"] for f in res_human["findings"]})
+
+        # Word/Excel/PDF formatted doc profile exempts standard typography
+        res_doc = asa.audit_text(msg, profile="doc")
+        self.assertNotIn("non_keyboard_unicode", {f["rule"] for f in res_doc["findings"]})
+
+        # Zero-width invisible chars are ALWAYS caught even in doc profile
+        res_inv = asa.audit_text("Clean\u200b text", profile="doc")
+        self.assertIn("invisible_unicode", {f["rule"] for f in res_inv["findings"]})
+
+    def test_fix_converts_non_keyboard_unicode_preserving_code(self):
+        raw = "План — «тест» → итог…\n```\nconst arrow = '→';\n```\n"
+        fixed = asa.fix_keyboard_typography(raw)
+        self.assertIn('План - "тест" -> итог...', fixed)
+        self.assertIn("const arrow = '→';", fixed)
+
 
 if __name__ == "__main__":
     unittest.main()
