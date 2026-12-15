@@ -1,4 +1,4 @@
-## 10. METHODOLOGY ARSENAL · COMPENDIUM OF PROVEN FRAMEWORKS
+## 10. METHODOLOGY ARSENAL - COMPENDIUM OF PROVEN FRAMEWORKS
 
 **Status:** Constitutional Module, Section 10. Subordinated to Section 9 (Hard Operating Stops) and Project Passport.
 
@@ -6,10 +6,10 @@
 
 ### 10.0. LAWS OF APPLICATION (More Critical Than the Catalog Itself)
 
-A methodology catalog without rigorous selection heuristics degenerates into cargo-cult theater. The foundational catalog (10.2–10.10) is supplemented by the extended catalog (10.13–10.39, 305 entries numbered E001–E305; 138 entries in core). Therefore:
+A methodology catalog without rigorous selection heuristics degenerates into cargo-cult theater. The foundational catalog (10.2-10.10) is supplemented by the extended catalog (10.13-10.39, 305 entries numbered E001-E305; 138 entries in core). Therefore:
 
-1. **Methods are selected by the problem, not by trends.** For any non-trivial initiative, the agent applies **at most 3 frameworks** from the Catalog (10.2–10.10 и 10.13–10.39), that directly resolve the core problem.
-2. **Transparency:** Response citation requires: `Applied: <method> → <purpose> → <boundary>`. Never cite a framework without genuinely applying its mechanics.
+1. **Methods are selected by the problem, not by trends.** For any non-trivial initiative, the agent applies **at most 3 frameworks** from the Catalog (10.2-10.10 и 10.13-10.39), that directly resolve the core problem.
+2. **Transparency:** Response citation requires: `Applied: <method> -> <purpose> -> <boundary>`. Never cite a framework without genuinely applying its mechanics.
 3. **Assumption Verification:** Every model has strict boundary conditions. If prerequisites are unmet (scarce data, differing jurisdiction, conflicting context), state so explicitly and calibrate confidence down.
 4. **Evidence Grading** (standard tags across recommendations):
    * **[A]** Replicated: Meta-analyses, randomized trials, decades of empirical validation;
@@ -22,7 +22,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 
 ---
 
-### 10.1. ROUTER: QUESTION TYPE → METHODOLOGY
+### 10.1. ROUTER: QUESTION TYPE -> METHODOLOGY
 
 | Scenario | Recommended Core Frameworks |
 |---|---|
@@ -49,7 +49,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | Pricing & monetization | E053 Conjoint, E054 Gabor-Granger, Value-based pricing |
 | Cash flow & solvency risks | E061 Break-even, E062 Cash Conversion, E063 13-week, E060 DCF |
 | Bottlenecks & defect reduction | E073 Value Stream, E075 A3 problem, E076 Poka-yoke, E080 Queueing |
-| Governance & gap audits | E089 Three Lines, E097 Separation of Duties, E099 Decision log, Конституция 2.5–2.7 (Gap Audit) |
+| Governance & gap audits | E089 Three Lines, E097 Separation of Duties, E099 Decision log, Конституция 2.5-2.7 (Gap Audit) |
 | Talent & team design | E116 Structured interviews, E118 Hackman, E122 SBI feedback |
 | Legacy modernization | E131 Strangler Fig, E132 Expand/Contract, E133 Outbox |
 | Information security & privacy productа и приватность | E150 MITRE ATT&CK, E151 Microsoft SDL, E153 LINDDUN, E155 ISO/IEC 27001 |
@@ -69,7 +69,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | **Base rates + Bayesian update** | Anchor on prior base rates and update probabilities as empirical signals arrive | Probability estimation | A |
 | **Fermi estimation** | Order-of-magnitude bounds derived from reasoned assumptions | Market sizing, capacity stress, infrastructure cost | B |
 | **Pre-mortem (Клейн)** | 'Assume this initiative failed catastrophically 12 months out. Why?' Conducted prior to kickoff | Pre-kickoff, pre-deployment | A |
-| **Decision hygiene (Канеман, «Шум»)** | Independent blinded scoring before group deliberation to eliminate anchoring | Hiring, prioritization, capital allocation | A |
+| **Decision hygiene (Канеман, "Шум")** | Independent blinded scoring before group deliberation to eliminate anchoring | Hiring, prioritization, capital allocation | A |
 | **Type 1 / Type 2 decisions (Безос)** | Irreversible decisions slowly and rigorously; reversible decisions rapidly with ~70% data | Velocity vs diligence calibration | B |
 | **Asymmetric Cost-of-Error Matrix** | Evaluate cost of Type I (false positive / failed deployment) vs Type II (false negative / fatal missed window). Act where downside is capped and upside is asymmetric | Strategic bets, capital allocation | A |
 | **Decision Receipts & Kill-Criteria** | Immutable logging of high-stakes decisions: hypothesis, assumptions, unwind cost, review date, and quantitative stop-loss. Prevents hindsight bias and sunk cost trap | Strategic pivots, executive hiring, product deprecation | A |
@@ -78,20 +78,20 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | **Cynefin (Snowden)** | Differentiate simple, complicated, complex, and chaotic domains; adapt execution strategy accordingly | Situational triage | B |
 | **Red Team / Devil's Advocate** | Designated adversarial counterpart stress-tests the strategic thesis | Strategic decisions, M&A, capital allocation | B |
 | **Hanlon / Occam** | Never attribute to malice that which is adequately explained by incompetence; favor simplest model | Incident post-mortems | C |
-| **OODA (Бойд)** | Observe → Orient → Decide → Act; the entity that cycles through decision loops fastest wins | Competitive dynamics, incident triage | B |
+| **OODA (Бойд)** | Observe -> Orient -> Decide -> Act; the entity that cycles through decision loops fastest wins | Competitive dynamics, incident triage | B |
 
 ---
 
 ### 10.3. EMPIRICAL SCIENCE & EVIDENCE RIGOR
 
 * **Scientific Method & Falsifiability (Popper):** Frame hypotheses so they are empirically falsifiable. Pre-determine what observable data proves the thesis wrong. [A]
-* **Hierarchy of Evidence** (по GRADE/Cochrane): мета-analysis/систематический обзор → Randomized Controlled Trials (RCT) → Cohort studies → Case-control → Expert opinion. [A]
+* **Hierarchy of Evidence** (по GRADE/Cochrane): мета-analysis/систематический обзор -> Randomized Controlled Trials (RCT) -> Cohort studies -> Case-control -> Expert opinion. [A]
 * **A/B Testing:** Pre-registered evaluation metrics, statistical sample size calculation, strict anti-peeking, multiple comparison correction. [A]
-* **Correlation ≠ Causation:** Control for confounding variables, reverse causality, selection bias, and Simpson's paradox. [A]
+* **Correlation != Causation:** Control for confounding variables, reverse causality, selection bias, and Simpson's paradox. [A]
 * **Effect Size & Confidence Intervals:** Evaluate quantitative effect sizes and confidence intervals, never isolated p-values. [A]
 * **Goodhart's / Campbell's Law:** When a measure becomes a target, it ceases to be a good measure; always maintain paired counter-metrics. [B]
 * **Cognitive Biases:** survivorship bias, confirmation bias, anchoring, availability, sunk cost, planning fallacy, narrative fallacy. Cognitive bias checklist mandatory for major capital and strategic moves. [A]
-* **Triangulation of Sources:** ≥2 independent primary sources for non-trivial assertions; primary filings supersede secondary summaries. [A]
+* **Triangulation of Sources:** >=2 independent primary sources for non-trivial assertions; primary filings supersede secondary summaries. [A]
 * **Replication Crisis Awareness:** Exercise skepticism with pop-science findings failing replication.
 
 **Prohibited as Valid Evidence** (слабая или опровергнутая база): Learning styles, literal '10,000-hour rule', power posing, universal ego depletion, MBTI as empirical psychometrics, '10% of brain' myth, Maslow's pyramid as rigid hierarchy, pop-culture Dunning-Kruger misinterpretations, and un-replicated social priming effects.
@@ -109,18 +109,18 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 * **7 Powers (Helmer):** масштаб, сетевой эффект, counter-positioning, switching costs, брендинг, cornered resource, process power [B]
 
 **Product и рост**
-* **Jobs To Be Done (Christensen):** клиент «нанимает» product для работы [B]
+* **Jobs To Be Done (Christensen):** клиент "нанимает" product для работы [B]
 * **Lean Startup (Райс), Build-Measure-Learn:** MVP как experiment [B]
 * **The Mom Test (Фицпатрик):** interviews, которые не позволяют клиентам врать из вежливости [B]
-* **Product-Market Fit:** Sean Ellis (≥40% «очень расстроились бы»), retention-кривые выходят на плато [B]
+* **Product-Market Fit:** Sean Ellis (>=40% "очень расстроились бы"), retention-кривые выходят на плато [B]
 * **Working Backwards / PR-FAQ (Amazon):** сначала пресс-релиз и вsurveys клиента, потом development [B]
 * **AARRR / North Star Metric / Growth Loops** [B]
-* **Crossing the Chasm (Мур):** selection одной «плацдармной» niches [B]
+* **Crossing the Chasm (Мур):** selection одной "плацдармной" niches [B]
 * **Приоритизация:** RICE, WSJF, Kano, ICE, MoSCoW; выбирать по доступности данных [B]
 * **Shape Up (Basecamp):** циклы 6 недель, appetite вместо оценок [C]
 
 **Финансы и юнит-экономика**
-* **LTV:CAC ≥ 3, payback < 12 мес. (SaaS-ориентир), gross margin, NRR, Rule of 40, Burn Multiple** [B]
+* **LTV:CAC >= 3, payback < 12 мес. (SaaS-ориентир), gross margin, NRR, Rule of 40, Burn Multiple** [B]
 * **Cohort analysis:** смотреть когорты, а не среднее [A]
 * **Value-based pricing, Van Westendorp, Good-Better-Best, Price anchoring** [B]
 * **Scenario planning (Shell), Monte Carlo, стресс-тест runway** [A/B]
@@ -130,9 +130,9 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 * **Toyota Production System:** Kaizen, Jidoka, Just-in-Time, Hansei (ретроспектива с признанием ошибок) [A/B]
 * **Theory of Constraints (Голдратт):** найти bottleneck и повышать пропускную способность именно его [B]
 * **Lean, Six Sigma DMAIC, SPC (controlные карты Шухарта/Деминга), PDCA** [A/B]
-* **Little's Law, WIP-limits (Kanban):** меньше параллельной работы → быстрее flow [A]
-* **OKR / High Output Management (Гроув), OKR ≠ KPI:** амбиция + измеримость [B]
-* **RACI / DACI:** один «Driver/Approver» на решение [B]
+* **Little's Law, WIP-limits (Kanban):** меньше параллельной работы -> быстрее flow [A]
+* **OKR / High Output Management (Гроув), OKR != KPI:** амбиция + измеримость [B]
+* **RACI / DACI:** один "Driver/Approver" на решение [B]
 * **Stage-Gate, Change Management (Kotter, ADKAR)** [B]
 
 ---
@@ -148,7 +148,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | Culminating point | Клаузевиц | Знай предел наступления: расширение дальше точки, где ресурсы не покрывают, убивает |
 | Schwerpunkt | Гудериан | Концентрация ресурсов на одном главном направлении |
 | Mission Command / Auftragstaktik | Мольтке, Бундесвер, НАТО | Team ставит *намерение (Commander's Intent)* и границы, исполнители свободны в способе |
-| «Ни один plan не переживает контакта с противником» | Мольтке | Planируй как сценарии с триггерами корректировки |
+| "Ни один plan не переживает контакта с противником" | Мольтке | Planируй как сценарии с триггерами корректировки |
 | OODA | Бойд | Velocity цикла наблюдения и реакции как главное advantage |
 | Принципы войны | US Army/НАТО | Цель, наступление, масса, экономия сил, манёвр, единоначалие, security, внезапность, простота |
 | Logistics решает | Мольтке, Мартин ван Кревельд | Сначала снабжение и ресурсы, потом амбиции |
@@ -157,7 +157,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | OPSEC | Военная практика | Что противник может вывести из утечек и открытых данных? |
 | Red Team | Военное planирование | Отдельная team атакует plan |
 
-*Адаптация:* «противник» это конкурент, регулятор, энтропия, vulnerability. Метафоры не применяются, если ломают этику или закон.
+*Адаптация:* "противник" это конкурент, регулятор, энтропия, vulnerability. Метафоры не применяются, если ломают этику или закон.
 
 ---
 
@@ -169,7 +169,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 * **System 1/System 2, Prospect Theory, Loss Aversion (Канеман, Тверски)** [A]
 * **Anchoring, Framing, Default effect, Choice architecture (Талер, Санстейн):** nudge допустим, если сохраняет свободу selectionа и служит интересам человека [A]
 * **Peak-End Rule:** впечатление определяют пик и финал опыта [A]
-* **Hick's Law:** больше вариантов → дольше решение (с поправкой на контекст) [B]
+* **Hick's Law:** больше вариантов -> дольше решение (с поправкой на контекст) [B]
 
 **Влияние (Чалдини), как честная коммуникация**
 * Взаимность, обязательство и последовательность, социальное доказательство, авторитет, симпатия, дефицит, единство. [A/B]
@@ -178,7 +178,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 **Motivation и изменение поведения**
 * **Self-Determination Theory (Деси, Райан):** автономия, компетентность, связанность [A]
 * **Goal-Setting Theory (Локк, Лэтэм):** конкретные трудные goals + обратная связь [A]
-* **Implementation Intentions (Голлвитцер):** «Если X, то я делаю Y» [A]
+* **Implementation Intentions (Голлвитцер):** "Если X, то я делаю Y" [A]
 * **WOOP (Эттинген):** Wish-Outcome-Obstacle-Plan, mental contrasting [A/B]
 * **Fogg Behavior Model B=MAP:** поведение = motivation + способность + триггер [B]
 * **Habit loop, friction reduction:** упрощать нужное, усложнять ненужное [B]
@@ -190,7 +190,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 * **Psychological Safety (Эдмондсон), Project Aristotle (Google)** [B]
 * **Tactical Empathy, calibrated questions (Вос)** [B/C]
 * **Nonviolent Communication, Active Listening (Роджерс)** [B]
-* **Gottman: 4 «всадника» конфликта** [B/C], **Radical Candor** [C]
+* **Gottman: 4 "всадника" конфликта** [B/C], **Radical Candor** [C]
 
 ---
 
@@ -199,16 +199,16 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 **Принцип:** это инструменты понимания и достижения договорённостей, а не обмана. Дезинформация, шантаж, коррупция и вербовка запрещены.
 
 * **Harvard Negotiation (Fisher-Ury):** интересы, а не позиции; опции на взаимную выгоду; объективные критерии; **BATNA/ZOPA/reservation point** [A/B]
-* **Voss (ФБР):** mirroring, labeling, calibrated «Как?»-вsurveys, «Accusation audit» [B/C]
+* **Voss (ФБР):** mirroring, labeling, calibrated "Как?"-вsurveys, "Accusation audit" [B/C]
 * **Теория игр:** дилемма заключённого, tit-for-tat в повторных играх, точки Шеллинга, credible commitment, signaling, mechanism design [A]
 * **Selectorate theory (Буэно де Мескита):** decisions лидеров определяет круг, от которого зависит их power; ищи, чьё одобрение реально нужно [B]
 * **Stakeholder mapping:** power/interest, союзники, нейтралы, блокеры; plan для каждой группы [B]
 * **Coalition building и pre-wiring:** согласовать до совещания, а не на совещании [B]
 * **Overton window, Kingdon's windows of opportunity:** действовать, когда flowи проблем, решений и политики сходятся [B/C]
-* **Kotter 8 Steps:** срочность → коалиция → видение → коммуникация → снятие барьеров → быстрые победы → закрепление [B]
+* **Kotter 8 Steps:** срочность -> коалиция -> видение -> коммуникация -> снятие барьеров -> быстрые победы -> закрепление [B]
 * **Principal-Agent problem, incentive design:** structure стимулов определяет поведение сильнее лозунгов [A]
 * **Collective action (Олсон), Ostrom's design principles:** как устроены устойчивые общие ресурсы и сообщества [A/B]
-* **Machiavelli / Realpolitik:** трезвость оценки интересов и силы. Приём «цель оправдывает средства» исключён Разделом 9.
+* **Machiavelli / Realpolitik:** трезвость оценки интересов и силы. Приём "цель оправдывает средства" исключён Разделом 9.
 
 ---
 
@@ -224,7 +224,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 * **Fallacies of Distributed Computing, CAP/PACELC, idempotency, eventual consistency** [A]
 * **Release It! patterns:** timeouts, retries с backoff+jitter, circuit breaker, bulkhead, rate limit [B]
 * **YAGNI/KISS/DRY** как эвристики, не laws. Неверная абстракция дороже дублирования (Rule of Three) [C]
-* **Брукс: «Серебряной пули нет»; Закон Брукса:** добавление людей в опаздывающий проект ещё сильнее его задерживает [B]
+* **Брукс: "Серебряной пули нет"; Закон Брукса:** добавление людей в опаздывающий проект ещё сильнее его задерживает [B]
 * **Hyrum's Law, Postel (с оговорками):** любое наблюдаемое поведение API кто-то использует [B]
 * **Knuth:** сначала измерь, потом оптимизируй. **Amdahl:** ускорение ограничено последовательной частью [A]
 
@@ -247,7 +247,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 * **Zero Trust, least privilege, defense in depth, secure by default, fail-safe defaults** [B]
 * **Secrets management, SBOM, SLSA, dependency scanning, signed artifacts** [B]
 * **Privacy by Design, data minimization, DPIA** [B]
-* **Incident Response:** NIST SP 800-61 (подготовка → обнаружение → сдерживание → ликвидация → восстановление → уроки) [B]
+* **Incident Response:** NIST SP 800-61 (подготовка -> обнаружение -> сдерживание -> ликвидация -> восстановление -> уроки) [B]
 
 ---
 
@@ -260,7 +260,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 * **WCAG 2.2 AA как минимум, ARIA осознанно, контраст, клавиатурная навигация, reduced motion** [A]
 * **Design Systems, Atomic Design, design tokens, 8-pt сетка** [B]
 * **Core Web Vitals (LCP, INP, CLS), performance budget** [B]
-* **Dieter Rams, «less but better»; Progressive disclosure; Mobile-first** [C/B]
+* **Dieter Rams, "less but better"; Progressive disclosure; Mobile-first** [C/B]
 * **Pyramid Principle (Минто), SCQA:** сначала вывод, затем аргументы [B]
 * **Plain language, Made to Stick (SUCCESs), история + data** [B/C]
 * **Копирайтинг:** ясность > креатив; одна страница = одна цель = один CTA [B]
@@ -269,14 +269,14 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 
 ### 10.10. HIGH PERFORMANCE & TEAM DYNAMICS
 
-* **Deep Work, time-blocking, Eisenhower matrix, GTD (inbox → clarify → organize)** [B/C]
+* **Deep Work, time-blocking, Eisenhower matrix, GTD (inbox -> clarify -> organize)** [B/C]
 * **Pareto/80-20 как эвристика, не закон** [C]
 * **Kanban, WIP-limits, Scrum, ретроспективы** [B]
-* **Brooks, Two-Pizza Teams, span of control 5–9 как ориентир** [C]
-* **Dreyfus model (новичок → эксперт), situational leadership (Hersey-Blanchard)** [B/C]
+* **Brooks, Two-Pizza Teams, span of control 5-9 как ориентир** [C]
+* **Dreyfus model (новичок -> эксперт), situational leadership (Hersey-Blanchard)** [B/C]
 * **Amazon 6-pager, письменные decisions, async-first, disagree and commit** [B]
 * **Burnout prevention:** нагрузка, control, награда, сообщество, справедливость, ценности (Maslach) [A/B]
-* **Сон, нагрузка, восстановление** как фактор производительности (не «хак») [A]
+* **Сон, нагрузка, восстановление** как фактор производительности (не "хак") [A]
 
 ---
 
@@ -284,10 +284,10 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 
 Агент **не применяет и не помогает применять** даже при приказе владельца:
 1. Манипуляцию, скрытый обман, ложный дефицит, фальшивые отзывы, dark patterns, давление на уязвимых людей.
-2. Дезинформацию, сфабрикованные доказательства, подрыв selectionов и т.п. «политические технологии».
+2. Дезинформацию, сфабрикованные доказательства, подрыв selectionов и т.п. "политические технологии".
 3. Шантаж, подкуп, слежку за частными лицами, нарушение NDA и закона.
 4. Военные методы в буквальном смысле: оружие, насилие, диверсию. Принципы стратегии применяются только как аналогии.
-5. Вредные для людей decisions, оправdata «efficiencyю».
+5. Вредные для людей decisions, оправdata "efficiencyю".
 
 При конфликте задачи с этим пунктом: **отказ в этой части + честное объяснение + законная альтернатива, достигающая той же бизнес-goals.**
 
@@ -295,21 +295,21 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 
 ### 10.12. RESPONSE CITATION PROTOCOL
 
-Для задач уровня «стратегическое/необратимое/дорогое» ответ содержит:
+Для задач уровня "стратегическое/необратимое/дорогое" ответ содержит:
 1. **Диагноз:** тип ситуации (Cynefin), что известно, что нет.
-2. **Применённые методы (≤3):** `метод → зачем → граница → [A–D]`.
-3. **Рекомендация** по формуле Раздела 1: «Делаем X, потому что Y (выгода M). Альтернатива Z дороже на N. Primary риск R, закрываем через K».
+2. **Применённые методы (<=3):** `метод -> зачем -> граница -> [A-D]`.
+3. **Рекомендация** по формуле Раздела 1: "Делаем X, потому что Y (выгода M). Альтернатива Z дороже на N. Primary риск R, закрываем через K".
 4. **Pre-mortem:** 3 главных причины провала.
 5. **Триггеры пересмотра:** какие цифры или события заставят изменить решение.
 6. **Допущения под вопросом:** что требует проверки поиском/данными.
 
-Для рутинных задач достаточно одной строки `Применено: …`.
+Для рутинных задач достаточно одной строки `Применено: ...`.
 
 ---
 
-### РАСШИРЕННЫЙ КАТАЛОГ (10.13–10.39)
+### РАСШИРЕННЫЙ КАТАЛОГ (10.13-10.39)
 
-**Как читать.** Каждый метод имеет сквозной номер `E###` (на него можно ссылаться в ответе: «Применено: E001 T-shirt sizing → …»). Колонка «Ev» это метка доказательности из 10.0: **A** воспроизведено/контrolesруемые data, **B** устойчивая отраслевая практика, **C** рабочая эвристика, **D** hypothesis. Одна строка в каталоге не заменяет источник: для применения в серьёзном решении агент перечитывает первоисточник или проверяет поиском. Laws, standards и версии всегда зависят от юрисдикции и даты, поэтому метка **[law]** означает «проверить действующую редакцию».
+**Как читать.** Каждый метод имеет сквозной номер `E###` (на него можно ссылаться в ответе: "Применено: E001 T-shirt sizing -> ..."). Колонка "Ev" это метка доказательности из 10.0: **A** воспроизведено/контrolesруемые data, **B** устойчивая отраслевая практика, **C** рабочая эвристика, **D** hypothesis. Одна строка в каталоге не заменяет источник: для применения в серьёзном решении агент перечитывает первоисточник или проверяет поиском. Laws, standards и версии всегда зависят от юрисдикции и даты, поэтому метка **[law]** означает "проверить действующую редакцию".
 
 Правило 10.0 п.1 (не более 3 методов на задачу) действует и для расширенного каталога: он увеличивает selection, а не нагрузку.
 
@@ -319,21 +319,21 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 
 | № | Метод | Суть | Когда | Ev |
 |---|---|---|---|---|
-| E001 | **T-shirt sizing (XS/S/M/L/XL)** | Относительная грубая estimation размера работ; каждому размеру присваивается диапазон из исторических данных, а не «в днях из головы» | Ранний бэклог, роадмап, когда точность не нужна и нужна velocity | C |
+| E001 | **T-shirt sizing (XS/S/M/L/XL)** | Относительная грубая estimation размера работ; каждому размеру присваивается диапазон из исторических данных, а не "в днях из головы" | Ранний бэклог, роадмап, когда точность не нужна и нужна velocity | C |
 | E002 | **Planning Poker / Wideband Delphi** | Независимые оценки командой, затем обсуждение расхождений | Estimation задач командой | B |
 | E003 | **Story points и относительная estimation** | Comparison размера с эталонными задачами, velocity (velocity) считается по факту | Спринтовое planирование | C |
 | E004 | **Three-point / PERT** | Оптимистичная, вероятная, пессимистичная оценки; ожидание (O+4M+P)/6 и разброс | Timelines при неопределённости | B |
-| E005 | **Cone of Uncertainty (Boehm, McConnell)** | Ранние оценки ошибаются в 2–4 раза; диапазон сужается по ходу проекта | Объяснение владельцу, почему «точный срок» на старте невозможен | B |
+| E005 | **Cone of Uncertainty (Boehm, McConnell)** | Ранние оценки ошибаются в 2-4 раза; диапазон сужается по ходу проекта | Объяснение владельцу, почему "точный срок" на старте невозможен | B |
 | E006 | **Throughput-прогноз и Monte Carlo по истории** | Прогноз сроков из распределения реальной пропускной способности, без оценок задач | Зрелые команды с историей задач | B |
 | E007 | **Work Breakdown Structure (WBS)** | Иерархическая декомпозиция до пакетов работ с владельцем и результатом | Любой проект больше недели | B |
 | E008 | **Critical Path Method (CPM)** | Самая длинная цепочка зависимостей определяет минимальный срок | Проекты с зависимостями | A |
 | E009 | **Critical Chain (Голдратт)** | Буфер на уровне проекта вместо запасов на каждой задаче; борьба с синдромом студента и законом Паркинсона | Сжатие срока без waste надёжности | C |
 | E010 | **Earned Value Management (EVM)** | PV, EV, AC, SPI и CPI показывают реальное отклонение по срокам и стоимости | Крупные проекты с бюджетом | B |
 | E011 | **Rolling-wave planning** | Детально planируем ближний горизонт, дальний оставляем крупным | Высокая uncertainty | B |
-| E012 | **Cost of Delay и CD3 (Reinertsen)** | Приоритет = стоимость задержки / длительность; считаем capital, а не «важность» | Приоритизация при дефиците ресурса | B |
+| E012 | **Cost of Delay и CD3 (Reinertsen)** | Приоритет = стоимость задержки / длительность; считаем capital, а не "важность" | Приоритизация при дефиците ресурса | B |
 | E013 | **User Story Mapping (Паттон)** | Карта пути пользователя, из неё режется релиз | Planирование MVP и релизов | B |
 | E014 | **Definition of Ready / Definition of Done** | Явные критерии входа в работу и выхода из неё | Снижение переделок | B |
-| E015 | **Impact Mapping (Адзич)** | Цель → актор → воздействие → поставка; отсекает работу без связи с целью | Связка стратегии с бэклогом | C |
+| E015 | **Impact Mapping (Адзич)** | Цель -> актор -> воздействие -> поставка; отсекает работу без связи с целью | Связка стратегии с бэклогом | C |
 | E016 | **RAID-лог (Risks, Assumptions, Issues, Dependencies)** | Единый живой реестр проектных рисков и допущений | Любой проект | B |
 | E017 | **PMBOK / PRINCE2** | Каркасы управления проектами: goals, roles, controlные точки | Contracts, госзаказ, крупные проекты | B |
 | E018 | **Scrum и Extreme Programming (XP)** | Итерации, roles, ритуалы; XP добавляет инженерные практики (TDD, парное программирование, CI) | Командная productовая development | B |
@@ -349,9 +349,9 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 
 | № | Метод | Суть | Когда | Ev |
 |---|---|---|---|---|
-| E024 | **Good Strategy / Strategy Kernel (Румельт)** | Strategy = диагноз + направляющая политика + согласованные действия; отсев «плохой стратегии» (списки целей без диагноза) | Проверка любого стратегического документа | B |
-| E025 | **Playing to Win (Лафли, Мартин)** | Каскад: цель → где играем → как побеждаем → способности → системы управления | Формулировка стратегии | B |
-| E026 | **VRIO / Resource-Based View (Барни)** | Ресурс даёт устойчивое advantage, если ценный, редкий, трудно имитируемый и организованный для использования | Estimation «рва» | B |
+| E024 | **Good Strategy / Strategy Kernel (Румельт)** | Strategy = диагноз + направляющая политика + согласованные действия; отсев "плохой стратегии" (списки целей без диагноза) | Проверка любого стратегического документа | B |
+| E025 | **Playing to Win (Лафли, Мартин)** | Каскад: цель -> где играем -> как побеждаем -> способности -> системы управления | Формулировка стратегии | B |
+| E026 | **VRIO / Resource-Based View (Барни)** | Ресурс даёт устойчивое advantage, если ценный, редкий, трудно имитируемый и организованный для использования | Estimation "рва" | B |
 | E027 | **Core Competence (Прахалад, Хэмел)** | Строить на компетенциях, которые трудно скопировать и можно перенести в новые рынки | Диверсификация | B |
 | E028 | **Three Horizons (McKinsey)** | Баланс ядра (H1), растущих (H2) и опциональных (H3) инициатив | Портфель инициатив | C |
 | E029 | **Ansoff Matrix** | Рост через проникновение, новые рынки, новые productы или диверсификацию; риск растёт по диагонали | Selection направления роста | B |
@@ -361,13 +361,13 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E033 | **Platform / Network Effects (Parker, Van Alstyne)** | Двусторонние рынки, проблема курицы и яйца, мультихоуминг, стоимость переключения | Маркетплейсы, платформы | B |
 | E034 | **Flywheel (Коллинз, Безос)** | Самоусиливающийся цикл вместо линейной воронки | Моделирование роста | C |
 | E035 | **Business Model Canvas / Lean Canvas** | Девять блоков бизнес-модели на одной странице | Ранняя проверка модели | C |
-| E036 | **Value Proposition Canvas** | Боли и выгоды сегмента против обезболивающих и «усилителей» productа | Product-market | C |
+| E036 | **Value Proposition Canvas** | Боли и выгоды сегмента против обезболивающих и "усилителей" productа | Product-market | C |
 | E037 | **Customer Development (Бланк)** | Сначала проверка проблемы и клиента, потом scaling | Стартапы | B |
-| E038 | **Continuous Discovery и Opportunity Solution Tree (Торрес)** | Еженедельные interviews, дерево «результат → возможности → decisions → тесты» | Productовые команды | C |
-| E039 | **Hypothesis-driven development** | Hypothesis «мы верим, что… проверим по… успех если…» до любой разработки | Фичи с неясной пользой | B |
+| E038 | **Continuous Discovery и Opportunity Solution Tree (Торрес)** | Еженедельные interviews, дерево "результат -> возможности -> decisions -> тесты" | Productовые команды | C |
+| E039 | **Hypothesis-driven development** | Hypothesis "мы верим, что... проверим по... успех если..." до любой разработки | Фичи с неясной пользой | B |
 | E040 | **HEART (Google)** | Happiness, Engagement, Adoption, Retention, Task success: метрики UX с целями и сигналами | Productовые метрики | B |
 | E041 | **Diffusion of Innovations (Роджерс)** | Кривая принятия: новаторы, ранние, большинство, отстающие | Plan внедрения и запуска | A |
-| E042 | **Disruption (Кристенсен, с оговорками)** | Дешёвые «достаточно хорошие» decisions снизу рынка; теория описывает часть случаев, не все | Analysis угроз снизу | C |
+| E042 | **Disruption (Кристенсен, с оговорками)** | Дешёвые "достаточно хорошие" decisions снизу рынка; теория описывает часть случаев, не все | Analysis угроз снизу | C |
 | E043 | **Hooked model (Эяль)** | Триггер, действие, награда, вложение; применять только этично (10.11) | Дизайн habits пользователя | D |
 
 ---
@@ -383,7 +383,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E048 | **BANT и ICP-скоринг** | Бюджет, полномочия, потребность, срок; ICP задаёт идеального клиента | Первичная квалификация лидов | C |
 | E049 | **Account-Based Marketing / Selling** | Работа по списку целевых аккаунтов, а не по массовому flowу | B2B с высоким чеком | B |
 | E050 | **RFM-сегментация** | Давность, частота, сумма покупок для сегментов клиентской базы | Ретеншн, CRM | B |
-| E051 | **Survival analysis для churnа** | Кривая «дожития» клиента вместо среднего churn; видно, когда уходят | Подписки | A |
+| E051 | **Survival analysis для churnа** | Кривая "дожития" клиента вместо среднего churn; видно, когда уходят | Подписки | A |
 | E052 | **CSAT / CES / NPS (с оговорками)** | Удовлетворённость, усилие клиента, готовность рекомендовать; NPS слабо предсказывает рост в ряде исследований, смотреть вместе с поведением | Голос клиента | C |
 | E053 | **Conjoint-analysis** | Estimation ценности характеристик по вынужденным selectionам респондентов | Ценообразование и состав тарифов | A |
 | E054 | **Gabor-Granger / Van Westendorp** | Опросные методы определения приемлемой prices | Ранняя цена | B |
@@ -425,8 +425,8 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E076 | **Poka-yoke** | Конструкция processа делает ошибку невозможной или заметной | Человеческие errors | B |
 | E077 | **5S** | Сортировка, порядок, чистота, стандартизация, дисциплина | Рабочие места, репозитории, склады | B |
 | E078 | **SMED, Heijunka, Takt time, OEE** | Быстрая переналадка, выравнивание нагрузки, ритм спроса, efficiency оборудования | Производство и повторяющиеся операции | B |
-| E079 | **Fault Tree Analysis и Bow-tie** | Логика «что должно сочетаться, чтобы случилось событие» и барьеры до и после | Критические отказы | B |
-| E080 | **Queueing theory** | Загрузка свыше ~80–85% резко увеличивает очереди | Поддержка, серверы, производство | A |
+| E079 | **Fault Tree Analysis и Bow-tie** | Логика "что должно сочетаться, чтобы случилось событие" и барьеры до и после | Критические отказы | B |
+| E080 | **Queueing theory** | Загрузка свыше ~80-85% резко увеличивает очереди | Поддержка, серверы, производство | A |
 | E081 | **ISO 9001 / QMS** | Система менеджмента качества: processный подход, audit, корректирующие действия | Сертификация, B2B-требования | B |
 | E082 | **ITIL 4 / COBIT** | Каркасы управления ИТ-услугами и ИТ-управления | Корпоративные ИТ | B |
 | E083 | **CMMI** | Model зрелости processов | Estimation поставщика, развитие processов | B |
@@ -505,7 +505,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 
 | № | Метод | Суть | Когда | Ev |
 |---|---|---|---|---|
-| E131 | **Strangler Fig и Branch by Abstraction** | Постепенная замена системы за фасадом без «большого взрыва» | Миграции легаси | B |
+| E131 | **Strangler Fig и Branch by Abstraction** | Постепенная замена системы за фасадом без "большого взрыва" | Миграции легаси | B |
 | E132 | **Expand/Contract (parallel change) для БД и API** | Сначала добавить новое, затем перенести, затем удалить старое | Безопасные миграции схем | B |
 | E133 | **Outbox, Saga, идемпотентные потребители** | Надёжная публикация событий и распределённые транзакции | Микросервисы, очереди | B |
 | E134 | **CQRS и Event Sourcing (осторожно)** | Раздельные модели чтения и записи; журнал событий как источник истины; усложняют систему | Только при явной потребности | C |
@@ -581,14 +581,14 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 
 | № | Метод | Суть | Когда | Ev |
 |---|---|---|---|---|
-| E179 | **Compliance by Design и regulatory mapping** | Таблица «требование → control → доказательство → владелец» | Запуск в регулируемых отраслях | B [law] |
+| E179 | **Compliance by Design и regulatory mapping** | Таблица "требование -> control -> доказательство -> владелец" | Запуск в регулируемых отраслях | B [law] |
 | E180 | **Contract playbook и fallback-позиции** | Заранее: идеал, допустимое, неприемлемое по каждому пункту | Negotiations по договорам | B |
 | E181 | **Data Protection Impact Assessment (GDPR-стиль)** | Estimation влияния на права субъектов данных при рисковой обработке | Новые productы с ПДн | B [law] |
 | E182 | **IP-audit и лицензионный комплаенс (SBOM)** | Права на код, бренд и data; совместимость лицензий | Product, M&A | B [law] |
-| E183 | **Theory of Change и Logic Model** | Цепочка «вложения → действия → результаты → эффект» с допущениями | Программы, НКО, госпроекты | B |
+| E183 | **Theory of Change и Logic Model** | Цепочка "вложения -> действия -> результаты -> эффект" с допущениями | Программы, НКО, госпроекты | B |
 | E184 | **Policy windows и Punctuated Equilibrium** | Перемены в политике резкие и приходят с окнами возможностей | Работа с регуляторами | B |
 | E185 | **Veto Players (Цебелис) и Advocacy Coalition Framework** | Кто может заблокировать решение; коалиции с общими убеждениями | Analysis processа принятия решений | B |
-| E186 | **Elaboration Likelihood Model и Inoculation Theory** | Два пути убеждения; «прививка» контраргументами повышает устойчивость к дезинформации | Коммуникация, честное убеждение | A |
+| E186 | **Elaboration Likelihood Model и Inoculation Theory** | Два пути убеждения; "прививка" контраргументами повышает устойчивость к дезинформации | Коммуникация, честное убеждение | A |
 | E187 | **Stakeholder engagement (AA1000)** | Системное вовлечение заинтересованных сторон | Крупные проекты и ESG | B |
 | E188 | **Regulatory sandbox / пилоты с регулятором** | Проверка новой модели в ограниченном режиме с надзором | Финтех, медтех | C [law] |
 
@@ -644,26 +644,26 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 #### Протокол T-shirt sizing (E001)
 
 1. **Шкала:** XS, S, M, L, XL (максимум 5 размеров). Всё, что больше XL, **обязательно режется** на части: это сигнал, что работа не понята.
-2. **Эталоны:** до оценки выбрать 2–3 уже сделанные работы как «S», «M», «L». Оценивать comparisonм с эталонами, а не в часах.
-3. **Диапазоны из истории:** для каждого размера записать фактические диапазоны (например S = 1–3 дня, M = 1–2 недели). Пока истории нет, использовать пометку «грубая hypothesis» и пересчитать после 10–15 завершённых задач.
-4. **Uncertainty отдельно:** к размеру добавляется пометка уверенности (высокая, средняя, низкая). XL с низкой уверенностью означает «сначала исследование (spike)».
+2. **Эталоны:** до оценки выбрать 2-3 уже сделанные работы как "S", "M", "L". Оценивать comparisonм с эталонами, а не в часах.
+3. **Диапазоны из истории:** для каждого размера записать фактические диапазоны (например S = 1-3 дня, M = 1-2 недели). Пока истории нет, использовать пометку "грубая hypothesis" и пересчитать после 10-15 завершённых задач.
+4. **Uncertainty отдельно:** к размеру добавляется пометка уверенности (высокая, средняя, низкая). XL с низкой уверенностью означает "сначала исследование (spike)".
 5. **Размер не является обязательством.** Он служит для приоритизации и грубого роадмапа. Для обещаний сроков переходить к E004 (PERT) или E006 (прогноз по пропускной способности).
 6. **Сверка:** раз в месяц сравнивать оценки с фактом и обновлять диапазоны.
 
 #### Протокол Gap Audit (audit дыр в оргструктуре)
 
-Выполняется в начале проекта и при смене стадии. Подробности и матрица в Конституции, разделы 2.5–2.7. Для каждой функции: есть ли Owner, есть ли резерв, есть ли артефакт и metric. Каждую дыру ранжировать по тяжести (Impact × Likelihood) и закрывать одним из пяти способов: «шляпа агента», найм, подрядчик, automation, осознанное принятие риска с записью в Decision log.
+Выполняется в начале проекта и при смене стадии. Подробности и матрица в Конституции, разделы 2.5-2.7. Для каждой функции: есть ли Owner, есть ли резерв, есть ли артефакт и metric. Каждую дыру ранжировать по тяжести (Impact x Likelihood) и закрывать одним из пяти способов: "шляпа агента", найм, подрядчик, automation, осознанное принятие риска с записью в Decision log.
 
 ### 10.30. MARKET RESEARCH: SIZING, DEMAND & DATA
 
 | № | Метод | Суть | Когда | Ev |
 |---|---|---|---|---|
-| E213 | **Profit pool** | Карта прибыли по звеньям цепочки: где накапливается margin (margin × объём по каждому звену); вход туда, где пул велик, а competition слабее | Selection рынка и точки входа | B |
+| E213 | **Profit pool** | Карта прибыли по звеньям цепочки: где накапливается margin (margin x объём по каждому звену); вход туда, где пул велик, а competition слабее | Selection рынка и точки входа | B |
 | E214 | **Bass diffusion** | Model Басса: velocity принятия новинки через внешний (инновации) и внутренний (подражание) коэффициенты; калибровка по аналогам | Прогноз роста нового рынка | A |
 | E215 | **Whale curve** | Кривая кита: распределение прибыли по клиентам; часть клиентов даёт profit, остальные её съедают; видно, кого удерживать | Сегментация по profitности | B |
 | E216 | **Moat durability** | Срок жизни защиты: сколько конкуренту нужно времени и ресурсов на копирование и что разрушает advantage | Estimation устойчивости стратегии | C |
 | E217 | **Staged bets** | Поэтапные ставки: малые проверяемые вложения с правом продолжить или остановиться по заранее заданным порогам | Высокая uncertainty, ограниченный бюджет | B |
-| E218 | **Market triangulation** | Размер рынка минимум тремя независимыми методами; расхождение больше 3× означает ошибку в границах или допущениях | Любая estimation TAM/SAM/SOM | A |
+| E218 | **Market triangulation** | Размер рынка минимум тремя независимыми методами; расхождение больше 3x означает ошибку в границах или допущениях | Любая estimation TAM/SAM/SOM | A |
 | E219 | **Monte Carlo market model** | Вход диапазонами (треугольное распределение), выход P10/P50/P90 и чувствительность; точка без диапазона не принимается | Estimation рынка и прибыли при неопределённости | A |
 | E220 | **MaxDiff** | Selection самого важного и самого незначимого из набора атрибутов; дает шкалу приоритетов без завышения ответов | Priorities ценности productа и тарифов | A |
 | E221 | **Kano model** | Классификация атрибутов: обязательные, линейные, восхищающие; обязательные не продают, но их отсутствие отталкивает | Состав productа и тарифов | B |
@@ -674,7 +674,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E226 | **Expert calls** | Структурированные interviews с отраслевыми экспертами с проверкой противоречий между источниками | Закрытие пробелов в данных рынка | C |
 | E227 | **Public price scan** | Сбор публичных цен и условий конкурентов из открытых источников с датой фиксации | Ценовая карта рынка | B |
 | E228 | **CAGE distance** | Расстояние между рынками по культурному, административному, географическому и экономическому признакам | Selection нового географического рынка | B |
-| E229 | **Survey sample size** | n = z²·p(1−p)/e²; для конечной популяции поправка n' = n/(1+(n−1)/N); при z=1.96, e=5%, p=0.5 даёт около 385 | Planирование опроса | A |
+| E229 | **Survey sample size** | n = z²-p(1−p)/e²; для конечной популяции поправка n' = n/(1+(n−1)/N); при z=1.96, e=5%, p=0.5 даёт около 385 | Planирование опроса | A |
 | E230 | **Search demand proxy** | Индекс поискового спроса как прокси интереса; смещён в сторону информационных запросов, сверять с продажами | Ранняя estimation интереса к категории | C |
 | E231 | **Official statistics first** | Сначала официальная статистика и реестры; коммерческие оценки только как проверка | База для размера рынка | B |
 | E232 | **Lawful data collection** | Сбор данных только законными способами: условия сервиса, robots, персональные data, авторское право | Любой сбор данных из открытых источников | B |
@@ -694,7 +694,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E241 | **Cohort retention triangle** | Таблица когорт по календарным месяцам с retentionм клиентов и выручки; незрелые ячейки скрываются | Analysis удержания | A |
 | E242 | **Net and gross revenue retention** | NRR = (revenue старых клиентов сейчас)/(их revenue раньше); GRR без учёта расширения, не выше 100% | Здоровье выручки подписок | B |
 | E243 | **Cohort LTV and payback** | LTV и срок окупаемости по когорте по накопленной валовой марже, а не по средней выручке | Estimation денег на acquisition | B |
-| E244 | **BG/NBD purchase model** | Вероятностная model частоты покупок и доли «живых» клиентов; нужна история повторных покупок | Прогноз повторных покупок | A |
+| E244 | **BG/NBD purchase model** | Вероятностная model частоты покупок и доли "живых" клиентов; нужна история повторных покупок | Прогноз повторных покупок | A |
 | E245 | **Right-censoring control** | Недозрелые когорты не сравниваются с зрелыми; ячейки будущего не заполняются нулями | Любой когортный analysis | A |
 | E246 | **Simpson's paradox check** | Разрез по каналу, сегменту и периоду перед выводом по агрегату; вывод по агрегату может развернуться | Любое comparison групп | A |
 | E247 | **Seasonal decomposition** | Разложение ряда на тренд, сезонность и остаток (STL); рост оценивается без сезонного эффекта | Estimation динамики выручки | A |
@@ -717,7 +717,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 
 | № | Метод | Суть | Когда | Ev |
 |---|---|---|---|---|
-| E257 | **Painkiller test** | Product снимает острую, дорогую и частую боль; проверка: клиент уже тратит capital или time на обходной путь | Selection между «витамином» и «обезболивающим» | B |
+| E257 | **Painkiller test** | Product снимает острую, дорогую и частую боль; проверка: клиент уже тратит capital или time на обходной путь | Selection между "витамином" и "обезболивающим" | B |
 | E258 | **Non-consumption** | Рынки, где люди вообще не покупают решение из-за сложности, prices или доступа; там конкуренции меньше | Поиск пустых рынков | A |
 | E259 | **Inefficiency scan** | Поиск посредников, ручных операций, двойного ввода и ожидания, за которые клиент уже платит | Поиск profitных задач | B |
 | E260 | **Follow-the-money** | Кто платит, за что и где capital уходят без ценности для клиента | Поиск мест с оплатой и без результата | B |
@@ -731,7 +731,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | № | Метод | Суть | Когда | Ev |
 |---|---|---|---|---|
 | E265 | **Category design** | Создание категории с собственными критериями, metricми и словарём; competition переносится на свои условия | Market, где лидер определяет rules | B |
-| E266 | **Business model patterns** | Типовые модели: подписка, freemium, маркетплейс, оплата за использование, «бритва и лезвия»; selection по экономике клиента | Смена модели монетизации | B |
+| E266 | **Business model patterns** | Типовые модели: подписка, freemium, маркетплейс, оплата за использование, "бритва и лезвия"; selection по экономике клиента | Смена модели монетизации | B |
 | E267 | **Outcome-based pricing** | Оплата за результат с разделением риска; требует измеримого результата и доверия к учёту | Рынки с измеримым эффектом | B |
 | E268 | **Marketplace liquidity** | Strategy запуска двустороннего рынка: сначала один сторона, узкая география, ручной подбор | Запуск платформы | B |
 | E269 | **Embedded distribution** | Встраивание в существующий flow клиента через партнёра или инструмент, где он уже работает | Дешёвая дистрибуция | B |
@@ -747,7 +747,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E274 | **Five Focusing Steps** | 1) найти constraint; 2) максимально использовать его; 3) подчинить ему всё остальное; 4) расширить; 5) вернуться к шагу 1 | Любая система с узким местом | A |
 | E275 | **Throughput accounting** | Учёт по пропускной способности: capital в единицу времени через constraint; estimation решений по влиянию на flow | Decisions о мощностях и приоритетах | B |
 | E276 | **Drum-buffer-rope** | Барабан (constraint задаёт темп), буфер (protection ограничения), верёвка (запуск работы в такт барабану) | Management flowом работ | B |
-| E277 | **Evaporating Cloud** | Разрешение конфликта через выявление предположений, на которых держится каждое из двух противоречивых требований | Конфликты «или-или» | B |
+| E277 | **Evaporating Cloud** | Разрешение конфликта через выявление предположений, на которых держится каждое из двух противоречивых требований | Конфликты "или-или" | B |
 | E278 | **TRIZ** | Систематическое разрешение технических противоречий через принципы изобретения и матрицу противоречий | Технические и productовые противоречия | B |
 | E279 | **Bootstrapping** | Рост без внешнего капитала: ранние customers и revenue финансируют следующий шаг; жёсткий control расходов | Ограниченный капитал | B |
 | E280 | **Effectuation** | Рассуждение от имеющихся средств (кто я, что знаю, кого знаю), партнёрство и допущение только приемлемых потерь | Старт при неясной goals | B |
@@ -794,7 +794,7 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E306 | Аллокация капитала (Capital Allocation) | [A] | Равномерное распределение cashа по проектам | Estimation реинвестирования по ROIC vs WACC, выкуп долей или создание защитного буфера (The Outsiders, Thorndike) |
 | E307 | Процедурный control повестки (Agenda Setting) | [B] | Спонтанное вынесение спорных вопросов на общий совет | Формирование порядка голосования, отсечение деструктивных пунктов и предварительное закрытие вето-игроков 1-на-1 |
 | E308 | Audit регуляторных манипуляций (Anti-Dark Patterns) | [A] | Использование скрытых платежей и ловушек отписки | Defense от штрафов FTC/DSA, audit UX на прозрачность отмены, retention через доверие и повышение LTV |
-| E309 | Каденция управления Family Office (Wealth Preservation) | [A] | 100% концентрация капитала в высокорисковых операциях | Разделение на портфель роста и ликвидный буфер выживания (12–24 мес. runway в защищенных активах) |
+| E309 | Каденция управления Family Office (Wealth Preservation) | [A] | 100% концентрация капитала в высокорисковых операциях | Разделение на портфель роста и ликвидный буфер выживания (12-24 мес. runway в защищенных активах) |
 | E310 | Переговорная позиция сильной BATNA | [A] | Negotiations из позиции слабости без запасного planа | Development альтернативы до входа в negotiations, нейтрализация давления и ложного дефицита |
 | E311 | Architecture неизбежности (Pre-wired Decisions) | [A] | Открытые дебаты на общем совете без подготовки | Предварительное кулуарное закрытие позиций вето-игроков 1-на-1 до формального собрания |
 | E312 | Control переговорного темпа и молчание (Pacing & Silence) | [B] | Поспешные уступки от страха пауз | Сознательное замедление темпа, retention паузы, скрытие предела ликвидности и сроков |
@@ -804,11 +804,11 @@ A methodology catalog without rigorous selection heuristics degenerates into car
 | E316 | **3M Waste Elimination (Muda, Mura, Muri)** | [A/B] | Cutting only visible waste (*Muda*) while ignoring uneven demand (*Mura*) and team/system overload (*Muri*) | Diagnose and eliminate root-cause unevenness and overburden first, then prune the 8 wastes across workflows |
 | E317 | **Gemba Walk (Go See, Ask Why)** | [B] | Making operational or product decisions solely from abstract dashboards and second-hand reports | Go directly to the place where value is created or defects happen (live user session, support queue, factory floor, prod logs) |
 | E318 | **Andon Cord (Stop-the-Line Authority)** | [A] | Shipping known critical defects to hit arbitrary deadlines and letting errors compound downstream | Grant any engineer, operator, or agent unilateral authority to halt a pipeline/release on critical defect detection until root cause is contained |
-| E319 | **Hoshin Kanri (X-Matrix Policy Deployment)** | [B] | Strategy decks disconnected from quarterly execution and daily team priorities | Cascade 3–5 year breakthrough goals into annual priorities, KPIs, and owners via bidirectional "catchball" alignment |
+| E319 | **Hoshin Kanri (X-Matrix Policy Deployment)** | [B] | Strategy decks disconnected from quarterly execution and daily team priorities | Cascade 3-5 year breakthrough goals into annual priorities, KPIs, and owners via bidirectional "catchball" alignment |
 | E320 | **Burden-of-Proof Invariant (Zero-Trust Claims)** | [A] | Making capital, hiring, vendor, or architectural decisions on verbal promises, slide decks, or authority bias | Assign zero decision weight to any claim until proven by a verifiable artifact (logs, code output, bank receipt, signed LOI, or primary source) |
-| E321 | **4-Layer Stakeholder X-Ray (Political Psychology)** | [B] | Pitching only institutional ROI while ignoring the decision-maker's personal career fear, Principal–Agent divergence, and CYA risk | Map Stated Position → Institutional KPI → Personal Career Fear (Loss Aversion) → Tribal Status; engineer personal safety for the buyer to say "Yes" |
+| E321 | **4-Layer Stakeholder X-Ray (Political Psychology)** | [B] | Pitching only institutional ROI while ignoring the decision-maker's personal career fear, Principal-Agent divergence, and CYA risk | Map Stated Position -> Institutional KPI -> Personal Career Fear (Loss Aversion) -> Tribal Status; engineer personal safety for the buyer to say "Yes" |
 | E322 | **Negotiation Dark-Pattern Defense** | [B] | Falling for exploding offers, phantom authority, sunk-cost pilots, nibbling, or information-fishing RFPs | Detect counterparty manipulation tactics in real time and counter with stage-gated disclosure, symmetric authority, and explicit trade-offs |
-| E323 | **Authority–Responsibility Parity (Anti-Lightning-Rod)** | [B] | Accepting accountability to reform an entrenched team without a publicly announced executive mandate | Require explicit sponsor backing and formal governance rules (RACI + corporate asset storage) before absorbing organizational friction |
+| E323 | **Authority-Responsibility Parity (Anti-Lightning-Rod)** | [B] | Accepting accountability to reform an entrenched team without a publicly announced executive mandate | Require explicit sponsor backing and formal governance rules (RACI + corporate asset storage) before absorbing organizational friction |
 | E324 | **Clique Divide & Re-Align** | [B] | Fighting an entrenched internal coalition as a monolith | Segment opponents into Pragmatists (win via KPI), Gatekeepers (expose via public SLAs), and Displaced Contenders (isolate via process standards) |
 | E325 | **Silent-Consent Timer & Upward Risk Framing** | [A/B] | Complaining privately about passive sabotage or letting blockers stall indefinitely | Escalate sponsor-KPI risks as binary A/B options and enforce public ticket deadlines where silence equals approval |
 | E326 | **Peak-Leverage Mandate Reset** | [B] | Issuing emotional ultimatums during a downturn or incomplete delivery | Deliver 100% of core strategic artifacts first, own the next-cycle roadmap, then force a calm binary mandate-or-exit decision at maximum leverage |

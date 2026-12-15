@@ -15,7 +15,7 @@
 ## 2. High-Stakes Decisions Due for Review
 
 Run `python3 scripts/decision_log.py --file .agent/DECISIONS.csv due`:
-- [ID]: [Original thesis] → Review against Kill-Criteria → Verdict: [VALIDATED / TERMINATED / PIVOTED].
+- [ID]: [Original thesis] -> Review against Kill-Criteria -> Verdict: [VALIDATED / TERMINATED / PIVOTED].
 
 ---
 
@@ -29,4 +29,4 @@ Run `python3 scripts/decision_log.py --file .agent/DECISIONS.csv due`:
 ## 4. Source Ledger Freshness Check
 
 Run `python3 scripts/ledger.py check`:
-- Stale claims flagged (> 180 days): [Count] → Queued for re-verification.
+- Stale claims flagged (> 180 days): [Count] -> Queued for re-verification.

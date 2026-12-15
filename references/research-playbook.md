@@ -68,7 +68,7 @@ Grade all strategic assertions by empirical rigor:
 - **L5 (Repeatable Cohort Data):** Statistically significant multi-cohort retention and organic expansion data.
 
 **Inline Epistemic Tagging & Source Divergence:**
-- Tag quantitative claims inline as `[FACT — source]`, `[ESTIMATE — formula]`, or `[HYPOTHESIS]`.
+- Tag quantitative claims inline as `[FACT - source]`, `[ESTIMATE - formula]`, or `[HYPOTHESIS]`.
 - When credible sources diverge, explicitly state the range and model on the **conservative bound** rather than picking the most favorable number.
 - Separate verified external data from the agent's own modeling assumptions in an explicit *Responsibility Boundary* note.
 
@@ -95,5 +95,5 @@ All critical metrics must be logged in `.agent/RESEARCH/ledger.csv` using `scrip
 Before submitting research to the executive suite:
 1. Are all numbers backed by primary sources or explicit calculations?
 2. Has bottom-up sizing been cross-verified against an independent method?
-3. Are ranges (P10–P90) provided wherever uncertainty exceeds 20%?
+3. Are ranges (P10-P90) provided wherever uncertainty exceeds 20%?
 4. Are competitive moat claims defensible against well-funded fast-followers?

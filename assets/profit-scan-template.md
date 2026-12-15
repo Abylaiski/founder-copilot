@@ -1,6 +1,6 @@
 # Profit Scan: Quarterly Review [Q# YYYY]
 
-**Operating Lead:** Department I (Profit Office) · **Stage:** [growth | scale | enterprise]
+**Operating Lead:** Department I (Profit Office) - **Stage:** [growth | scale | enterprise]
 
 ---
 
@@ -31,7 +31,7 @@ Run `python3 scripts/opportunity_score.py --input assets/opps.json`:
 
 ---
 
-## 4. Immediate Validation Plan (7–14 Days)
+## 4. Immediate Validation Plan (7-14 Days)
 
 - **The 10-Customer Test:** Can we manually secure 10 paying commitments in 30 days without custom code?
 - **Capital Committed:** $___

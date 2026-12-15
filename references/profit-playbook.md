@@ -49,8 +49,8 @@ Every proposal, strategic initiative, or capital expenditure must carry a standa
 | Field | Content & Standards |
 |---|---|
 | Lever | Primary lever from the 7 fundamental categories |
-| Δ Profit (12M) | P10–P50–P90 projection range |
-| Probability | Calibrated confidence with empirical grounding (L0–L5 evidence ladder) |
+| Δ Profit (12M) | P10-P50-P90 projection range |
+| Probability | Calibrated confidence with empirical grounding (L0-L5 evidence ladder) |
 | Upfront Capital | Required capital expenditure and timeline of outlays |
 | Runway to Cash | Time elapsed until initial cash receipt |
 | Payback Horizon | Months to full cash-on-cash payback (cohort basis) |
@@ -66,7 +66,7 @@ Proposals lacking a fully articulated Profit Tag fail strategic prioritization a
 ## 3. Resource-Bottleneck Prioritization
 
 1. Identify the primary system bottleneck: cash runway, founder focus, engineering bandwidth, or market attention.
-2. Calculate **Expected Profit = Δ Profit (P50) × Probability of Success** divided by the consumption of the bottleneck resource.
+2. Calculate **Expected Profit = Δ Profit (P50) x Probability of Success** divided by the consumption of the bottleneck resource.
 3. Prioritize cash velocity and payback horizon over gross top-line vanity metrics.
 4. Fast, reversible bets (Type II decisions) execute immediately; irreversible capital allocations (Type I decisions) require Red Team review and explicit stop-loss gates (E217).
 5. Explicitly measure the opportunity cost: every committed sprint or dollar locks out an alternative bet.
@@ -76,13 +76,13 @@ Proposals lacking a fully articulated Profit Tag fail strategic prioritization a
 
 ## 4. Profit Scan Protocol: Quarterly Profit Pool Mapping
 
-A 5–10 day strategic assessment resulting in 3–5 ranked, high-conviction bets:
+A 5-10 day strategic assessment resulting in 3-5 ranked, high-conviction bets:
 1. **Value Chain Profit Pool Mapping:** Map gross revenue and margin distribution across each link of the industry value chain (E213). Locate where economic profit is actively migrating (E264).
 2. **Structural Inefficiency Scans:** Fragmented markets with high transaction frictions, opaque pricing structures, bloated legacy intermediaries, or manual work in high-ACV industries.
 3. **Technological & Regulatory Catalysts:** Technologies undergoing 10x cost reductions; emerging regulatory mandates that create compulsory enterprise budget lines.
 4. **Follow the Cash:** Audit customer enterprise balance sheets, hiring surges, and outsourced expenditures to identify repeatable pain points.
 5. **Hypothesis Filtering:** Rank top opportunities via strict scoring criteria (Section 5).
-6. **Rapid Demand Verification:** Secure L1–L2 proof of demand within 7–14 days (customer problem interviews, concierge MVPs, pre-orders).
+6. **Rapid Demand Verification:** Secure L1-L2 proof of demand within 7-14 days (customer problem interviews, concierge MVPs, pre-orders).
 7. **Execution Commitments:** Record top bets in `.agent/PROFIT-SCAN.md` with explicit owners, profit tags, and stop-loss deadlines.
 
 The "10 Customers in 30 Days" rule: If you cannot manually secure 10 paying accounts within 30 days without custom software, market demand or acquisition channels remain unproven.
@@ -107,7 +107,7 @@ Score potential initiatives using `scripts/opportunity_score.py`:
 
 ## 7. Constraint & Bottleneck Breaking (Theory of Constraints)
 
-- **Identify the True Bottleneck:** Goldratt's Law — any optimization made outside the primary system constraint is a complete illusion.
+- **Identify the True Bottleneck:** Goldratt's Law - any optimization made outside the primary system constraint is a complete illusion.
 - **Exploit the Constraint:** Ensure the bottleneck operates at 100% capacity with zero downtime or trivial tasks.
 - **Subordinate Everything Else:** Align all auxiliary workflows to serve the throughput of the primary constraint.
 - **Elevate the Constraint:** Invest capital to break through the limitation once operational efficiency is maximized.
@@ -146,15 +146,15 @@ Standard SaaS/Tech Benchmarks: LTV:CAC $\ge 3.0x$; CAC Payback $\le 12$ months; 
 
 **Capital Efficiency Metrics:**
 - **Net Burn Multiple** = $\frac{\text{Net Burn (Cash Outflow)}}{\text{Net New ARR (Added Run-Rate Revenue)}}$.
-  - $< 1.0x$ — Exceptional capital efficiency.
-  - $1.0x - 1.5x$ — Healthy venture scaling benchmark.
-  - $1.5x - 2.0x$ — Cautionary territory: growth is requiring excessive capital burn.
-  - $> 2.0x$ — Capital destruction: freeze hiring expansion and discretionary ad spend immediately until cohort retention stabilizes.
+  - $< 1.0x$ - Exceptional capital efficiency.
+  - $1.0x - 1.5x$ - Healthy venture scaling benchmark.
+  - $1.5x - 2.0x$ - Cautionary territory: growth is requiring excessive capital burn.
+  - $> 2.0x$ - Capital destruction: freeze hiring expansion and discretionary ad spend immediately until cohort retention stabilizes.
 - **Rule of 40:** Annual Revenue Growth Rate (%) + Free Cash Flow Margin (%) $\ge 40\%$.
 
 **The Principle of Appetite vs Estimate:**
-- Never ask engineering teams: *"How long will this feature take to build?"* (Estimate — encourages scope bloat and missed deadlines).
-- Always ask the executive question: *"What is our appetite? How many weeks of time or dollars of capital are we willing to invest in solving this problem?"* (Appetite — fixed time/budget budget with flexible scope; everything exceeding the appetite is cut before kickoff).
+- Never ask engineering teams: *"How long will this feature take to build?"* (Estimate - encourages scope bloat and missed deadlines).
+- Always ask the executive question: *"What is our appetite? How many weeks of time or dollars of capital are we willing to invest in solving this problem?"* (Appetite - fixed time/budget budget with flexible scope; everything exceeding the appetite is cut before kickoff).
 
 ---
 
@@ -176,7 +176,7 @@ Log all strategic experiments in `.agent/EXPERIMENTS.md`:
 - Zero intellectual property infringements or contractual breaches.
 
 **Anti-Patterns That Must Be Halted Immediately:**
-- Building software before securing L2–L3 customer proof of demand.
+- Building software before securing L2-L3 customer proof of demand.
 - Chasing vanity metrics (registered users, page impressions) over cash and cohort retention.
 - Heavy reliance on discounting to mask product-market deficiencies.
 - Spreading capital across numerous unproven segments rather than dominating a focused beachhead.
@@ -186,7 +186,7 @@ Log all strategic experiments in `.agent/EXPERIMENTS.md`:
 ## 14. Financial Architecture, Asset-Light Growth & Outreach Discipline
 
 1. **Financial Architecture Over Raw Capital:** Cash trapped in inventory or premature CAPEX creates fragility. Ring-fence a dedicated liquidity reserve (e.g., a fixed % of monthly revenue swept into a non-operating account). Gate any single CAPEX exceeding 30% of gross profit behind independent validation, and track every operating expense line as a **% of revenue** to spot structural bloat early.
-2. **Asset-Light Before Validation:** Never build proprietary manufacturing, warehousing, or heavy infrastructure before demand is proven—start via contract partners and volume memorandums.
+2. **Asset-Light Before Validation:** Never build proprietary manufacturing, warehousing, or heavy infrastructure before demand is proven-start via contract partners and volume memorandums.
 3. **Distribution-First & Early Owned Audience (CDP):** Products are easily cloned; distribution and attention are not. Engineer every marketing touchpoint or promotion to leave a direct digital trail (owned contact/CRM ledger from day one) to lower future launch CAC.
-4. **Leading Churn Signal:** Measure retention by **drop in core usage** rather than billing cancellation—by the time a customer cancels, the account was already lost weeks earlier.
-5. **High-Signal Executive & Investor Outreach:** Contact decision-makers through formal channels (email or LinkedIn, not casual DMs), introduce yourself concretely, state the core ask and proof in 3–5 lines (zero life-story essays), and run disciplined, polite follow-ups.
+4. **Leading Churn Signal:** Measure retention by **drop in core usage** rather than billing cancellation-by the time a customer cancels, the account was already lost weeks earlier.
+5. **High-Signal Executive & Investor Outreach:** Contact decision-makers through formal channels (email or LinkedIn, not casual DMs), introduce yourself concretely, state the core ask and proof in 3-5 lines (zero life-story essays), and run disciplined, polite follow-ups.

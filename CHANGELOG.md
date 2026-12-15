@@ -1,6 +1,6 @@
 # CHANGELOG
 
-**Author:** Abylai B. · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
+**Author:** Abylai B. - GitHub: https://github.com/Abylaiski - LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
 ## 5.9
 
@@ -8,33 +8,33 @@
 - **Expanded Anti-Slop & Artifact Hygiene (`AGENTS.md` Section 9, `scripts/anti_slop_audit.py`):** Added clean artifact metadata rules (zero AI/script generation traces) and deterministic detection for RU/EN empty assistant closers, AI-generation traces, emoji-prefixed formal lists, and additional filler tropes (57 total tests passing).
 - **Financial Architecture & Asset-Light Growth (`references/profit-playbook.md` Section 14):** Codified liquidity-first reserve discipline, CAPEX >30% gross profit validation gate, expense-as-%-of-revenue tracking, asset-light contract starts, distribution-first / early owned CDP, leading usage-drop churn signals, and executive/investor outreach discipline.
 - **Hardware & Storage Safety (`AGENTS.md` Section 5):** Added universal agent safety guardrails against unrequested recursive scans on external/archive/network drives, routing heavy random I/O to cold/SMR media, and unconfirmed destructive sync or multi-hour disk maintenance.
-- **Constitution Pruning & Integrity Pass (`AGENTS.md`, `SKILL.md`):** Cut `AGENTS.md` by ~30% (307 → 215 lines) with zero rule loss by merging overlapping Token/2nd Brain/Orchestration sections into unified Section 6, removing persona fluff and 4x duplicated fact-check phrasing, fixing broken LaTeX escapes, and repairing outdated section cross-references.
+- **Constitution Pruning & Integrity Pass (`AGENTS.md`, `SKILL.md`):** Cut `AGENTS.md` by ~30% (307 -> 215 lines) with zero rule loss by merging overlapping Token/2nd Brain/Orchestration sections into unified Section 6, removing persona fluff and 4x duplicated fact-check phrasing, fixing broken LaTeX escapes, and repairing outdated section cross-references.
 
 ## 5.8
 
-- **Context-Budgeted Skill & Tool Orchestration (`AGENTS.md` Section 10, `SKILL.md`):** Added the 5-pillar anti-bloat orchestration protocol: Thin Coordinator / Disposable Workers ($\le 300$-word return contracts), 2-stage skill routing (hard cap 1–2 skills per task), lazy tool/output diet, 2nd Brain phase checkpointing, and tiered context budgets.
+- **Context-Budgeted Skill & Tool Orchestration (`AGENTS.md` Section 10, `SKILL.md`):** Added the 5-pillar anti-bloat orchestration protocol: Thin Coordinator / Disposable Workers ($\le 300$-word return contracts), 2-stage skill routing (hard cap 1-2 skills per task), lazy tool/output diet, 2nd Brain phase checkpointing, and tiered context budgets.
 - **2-Stage Skill & Tool Router (`scripts/skill_router.py`):** Added a zero-dependency stdlib BM25 orchestrator (`index`, `route`, `audit`) that estimates token costs, enforces `--max-tokens`, automatically suppresses colliding/overlapping skills from the same domain, and audits per-turn catalog overhead.
 - **Automated Test Coverage (`tests/test_skill_router.py`):** Added 3 unit tests covering collision suppression, token-budget enforcement, and end-to-end CLI `index`/`route`/`audit` (56 total tests passing).
-- **Internal Power Struggles & Anti-Sabotage Architecture (`references/political-strategy-playbook.md` Section 13, `references/arsenal.md` E323–E326):** Added domain-agnostic institutional Realpolitik protocols: Outsider/Lightning-Rod Trap, Hostile Clique Typology (Pragmatists/Gatekeepers/Contenders), Shadow Asset Hoarding counter, Upward Risk Framing, Silent-Consent Timers, Backchannel Sterilization, and Peak-Leverage Mandate Reset.
+- **Internal Power Struggles & Anti-Sabotage Architecture (`references/political-strategy-playbook.md` Section 13, `references/arsenal.md` E323-E326):** Added domain-agnostic institutional Realpolitik protocols: Outsider/Lightning-Rod Trap, Hostile Clique Typology (Pragmatists/Gatekeepers/Contenders), Shadow Asset Hoarding counter, Upward Risk Framing, Silent-Consent Timers, Backchannel Sterilization, and Peak-Leverage Mandate Reset.
 
 ## 5.7
 
 - **Anti-Slop & Register Calibration Protocol (`AGENTS.md` Section 9):** Added a 5-register adaptive writing matrix (Board/C-Level, B2G/Regulatory, Engineering/RFC, Sales/Pitch, Editorial), text burstiness & anti-symmetry invariants, and a contract-driven UI anti-slop standard (`DESIGN.md` tokens, font pairing, layout asymmetry, real empty/loading/error states).
-- **Deterministic Anti-Slop Auditor (`scripts/anti_slop_audit.py`):** Added a stdlib-only 0–100 Slop Score linter for both prose (RU+EN AI cliches, sentence-length burstiness $CV$, bold-bullet symmetry) and frontend UI files (font monoculture, purple/indigo gradient crutch, uniform card syndrome, happy-path trap, reduced-motion checks).
+- **Deterministic Anti-Slop Auditor (`scripts/anti_slop_audit.py`):** Added a stdlib-only 0-100 Slop Score linter for both prose (RU+EN AI cliches, sentence-length burstiness $CV$, bold-bullet symmetry) and frontend UI files (font monoculture, purple/indigo gradient crutch, uniform card syndrome, happy-path trap, reduced-motion checks).
 - **Automated Test Coverage (`tests/test_anti_slop_audit.py`):** Added 4 unit tests covering clean high-burstiness prose, RU/EN slop detection, UI slop vs clean UI, and CLI exit codes (53 total tests passing).
-- **Deep Political Psychology & Dark-Pattern Defense (`references/political-strategy-playbook.md` Sections 11–12, `references/arsenal.md` E321–E322):** Added a 6-pattern Negotiation Dark-Pattern Defense matrix (exploding offers, sunk-cost pilots, phantom authority, nibbling, info-fishing, FUD anchoring) and the 4-Layer Stakeholder X-Ray (Principal–Agent divergence, CYA asymmetry, loss aversion, and status-game mechanics).
+- **Deep Political Psychology & Dark-Pattern Defense (`references/political-strategy-playbook.md` Sections 11-12, `references/arsenal.md` E321-E322):** Added a 6-pattern Negotiation Dark-Pattern Defense matrix (exploding offers, sunk-cost pilots, phantom authority, nibbling, info-fishing, FUD anchoring) and the 4-Layer Stakeholder X-Ray (Principal-Agent divergence, CYA asymmetry, loss aversion, and status-game mechanics).
 
 ## 5.6
 
 - **2nd Brain Engine v2 (`scripts/memory_graph.py`):** Upgraded retrieval from naive substring matching to **Okapi BM25 + Personalized PageRank (PPR)** with Latin/Cyrillic prefix stemming; added **SHA-256 source-file staleness detection** (`[STALE]` / `[MISSING_SOURCE]`), **Jaccard duplicate-node warnings**, and a `verify --strict` audit subcommand.
-- **Closed-Loop Cognitive Integrity Evaluator (`scripts/skill_eval.py`):** Added a stdlib-only 0–100 deliverable auditor checking epistemic tags, Net Economics, adversarial/substitute risk analysis, actionable closure, and transparent RICE scoring.
+- **Closed-Loop Cognitive Integrity Evaluator (`scripts/skill_eval.py`):** Added a stdlib-only 0-100 deliverable auditor checking epistemic tags, Net Economics, adversarial/substitute risk analysis, actionable closure, and transparent RICE scoring.
 - **Deterministic Lifecycle Hooks Template (`assets/hooks-example.json`):** Added a vendor-neutral `SessionStart`/`Stop` hooks template to enforce 2nd Brain verification and scratchpad cleanup deterministically instead of relying on soft prompt memory alone.
 - **Expanded Automated Test Suite (`tests/test_memory_graph.py`, `tests/test_skill_eval.py`):** 49 unit tests passing with 0 audit errors/warnings.
 
 ## 5.5
 
-- **Agent 2nd Brain — Honeycomb Knowledge Graph (`scripts/memory_graph.py`, `AGENTS.md` Section 8, `SKILL.md`):** Added a zero-dependency stdlib Python knowledge graph (`.agent/BRAIN/graph.json`) and auto-generated compact index (`.agent/BRAIN/MAP.md` with optional Mermaid visualization). Supports `add-node`, `link`, multi-hop BFS `query`, `map`, `prune` (anti-bloat archiving), and `stats`.
-- **Graph-First Read & Post-Task Write-Back Protocol:** Agents query the compact honeycomb subgraph first to open only exact `source` files instead of burning tokens re-reading entire repositories, and write back 1–3 dense nodes/edges after Tier 1 / Tier 2 tasks.
+- **Agent 2nd Brain - Honeycomb Knowledge Graph (`scripts/memory_graph.py`, `AGENTS.md` Section 8, `SKILL.md`):** Added a zero-dependency stdlib Python knowledge graph (`.agent/BRAIN/graph.json`) and auto-generated compact index (`.agent/BRAIN/MAP.md` with optional Mermaid visualization). Supports `add-node`, `link`, multi-hop BFS `query`, `map`, `prune` (anti-bloat archiving), and `stats`.
+- **Graph-First Read & Post-Task Write-Back Protocol:** Agents query the compact honeycomb subgraph first to open only exact `source` files instead of burning tokens re-reading entire repositories, and write back 1-3 dense nodes/edges after Tier 1 / Tier 2 tasks.
 - **Automated Test Coverage (`tests/test_memory_graph.py`):** Added 4 unit tests covering multi-hop traversal, weight/edge upserts, stale-node pruning, and end-to-end CLI + Mermaid map generation (44 total tests passing).
 
 ## 5.4
@@ -42,13 +42,13 @@
 - **Cognitive Integrity & Executive Closure Invariants (`AGENTS.md` Section 7, `SKILL.md`):** Added five domain-agnostic behavioral and reasoning gates:
   1. **Reality & Friction Gate:** Mandatory *Capability Truth*, *Substitute & Status-Quo Benchmark*, and *Adversarial Abuse Test* before recommending any product or workflow.
   2. **Epistemic Discipline:** Inline `[FACT]` / `[ESTIMATE]` / `[HYPOTHESIS]` tagging, conservative bound selection on diverging sources, and explicit responsibility boundaries (also synced to `references/research-playbook.md`).
-  3. **Executive Closure Standard:** Anti-Consensus BLUF, 60-second buyer value hook, Give–Get feedback flywheel, Next-Monday Actions, and Hard Non-Goals.
+  3. **Executive Closure Standard:** Anti-Consensus BLUF, 60-second buyer value hook, Give-Get feedback flywheel, Next-Monday Actions, and Hard Non-Goals.
   4. **Transparent Scoring & Net Economics Invariant:** Prohibits black-box prioritization scores and requires Net Economics (after team/delivery overhead) over headline gross revenue.
   5. **Pre-Ship Scope & Boundary Audit:** Final verification for complete prompt coverage and strict confidentiality/anonymization hygiene.
 - **Adversarial Realism & Shadow Incentive Lens (`references/political-strategy-playbook.md` Section 10):** Added a 6-archetype strategic realism matrix (Red Team, Information Asymmetry, Coalition/Veto Architecture, Monopolistic Lock-In, Asymmetric Capital, Shadow Incentive Radar) and five principles of Cold Realism for lawful executive defense and negotiation.
-- **Japanese Lean & Operational Excellence Expansion (`references/arsenal.md` E316–E319):** Added **3M Waste Elimination (Muda/Mura/Muri)**, **Gemba Walk**, **Andon Cord (Stop-the-Line Authority)**, and **Hoshin Kanri (X-Matrix Policy Deployment)** and wired them into the process/waste routers.
+- **Japanese Lean & Operational Excellence Expansion (`references/arsenal.md` E316-E319):** Added **3M Waste Elimination (Muda/Mura/Muri)**, **Gemba Walk**, **Andon Cord (Stop-the-Line Authority)**, and **Hoshin Kanri (X-Matrix Policy Deployment)** and wired them into the process/waste routers.
 - **Agent Execution Efficiency (`SKILL.md`, `AGENTS.md` Section 6):** Added a **3-Tier Execution Router** (Tier 0 Fast-Path / Tier 1 Decision / Tier 2 Strategic), **Progressive Disclosure (Context Diet)** for large reference files, **Parallel-First Tooling**, and **Verify-Before-Claim** invariants; fixed broken markdown row `E310` in `references/arsenal.md`.
-- **Burden-of-Proof Invariant (`AGENTS.md` Section 7, `references/arsenal.md` E320):** Codified Zero-Trust Claims — unproven verbal promises, vendor assurances, and authority claims carry zero decision weight until backed by verifiable artifacts.
+- **Burden-of-Proof Invariant (`AGENTS.md` Section 7, `references/arsenal.md` E320):** Codified Zero-Trust Claims - unproven verbal promises, vendor assurances, and authority claims carry zero decision weight until backed by verifiable artifacts.
 
 ## 5.3
 
@@ -57,10 +57,10 @@
 - **5 New Stdlib-Only Executive Analytics Scripts (16 total):**
   1. `scripts/burn_rate_calculator.py` (Fractional CFO): Base/bull/bear runway, hiring-plan burn, zero-cash date.
   2. `scripts/fundraising_model.py` (Fractional CFO/CEO): Cap table dilution, option pool shuffle, multi-round modeling.
-  3. `scripts/term_sheet_analyzer.py` (Fractional CLO): 0–100 founder-friendliness score across 12 dimensions & hostile clause flags.
+  3. `scripts/term_sheet_analyzer.py` (Fractional CLO): 0-100 founder-friendliness score across 12 dimensions & hostile clause flags.
   4. `scripts/ai_cost_economics.py` (Fractional CAIO): Frontier vs economy LLM API vs self-hosted GPU breakeven analysis.
   5. `scripts/tech_debt_analyzer.py` (Fractional CTO): Tech debt velocity drag & refactoring ROI prioritization.
-- Restored explicit 3-tier skill discovery chain (`~/.agents/skills` → `find-skills` → `skills.sh`).
+- Restored explicit 3-tier skill discovery chain (`~/.agents/skills` -> `find-skills` -> `skills.sh`).
 
 ## 5.2
 
@@ -74,7 +74,7 @@
 ## 5.1
 
 - Integrated shadow efficiency and institutional statecraft strategies (*Éminence Grise* & Master Strategists) into `references/political-strategy-playbook.md` and Constitution Section 3.7.
-- Added executive methodologies E311–E315 in `references/arsenal.md`: Architecture of Inevitability (pre-wired consensus), pacing & tactical pauses, decision-maker incentive mapping, statutory wording control, and the Golden Bridge retreat strategy.
+- Added executive methodologies E311-E315 in `references/arsenal.md`: Architecture of Inevitability (pre-wired consensus), pacing & tactical pauses, decision-maker incentive mapping, statutory wording control, and the Golden Bridge retreat strategy.
 
 ## 5.0
 
@@ -137,5 +137,5 @@
 
 ## 4.0
 
-- Re-architected Constitution around capital efficiency, profit equation, evidence ladder L0–L5, and Departments A–I.
-- Added 305 structured methodologies E001–E305 to `references/arsenal.md`.
+- Re-architected Constitution around capital efficiency, profit equation, evidence ladder L0-L5, and Departments A-I.
+- Added 305 structured methodologies E001-E305 to `references/arsenal.md`.

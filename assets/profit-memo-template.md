@@ -1,6 +1,6 @@
 # Profit Memo: [Decision Title]
 
-**Owner:** [Role / Hat] · **Date:** YYYY-MM-DD · **Stage:** [idea | MVP | growth | scale | enterprise]
+**Owner:** [Role / Hat] - **Date:** YYYY-MM-DD - **Stage:** [idea | MVP | growth | scale | enterprise]
 
 ---
 
@@ -15,8 +15,8 @@
 | Field | Value | Standard & Definition |
 |---|---|---|
 | **Primary Lever** | [Price / Volume / Mix / Variable Cost / Fixed Overhead / Turnover / Cash Velocity] | Which of the 7 levers is moved |
-| **Δ Profit (12M)** | P10: $___ · P50: $___ · P90: $___ | Quantitative 12-month net operating profit impact |
-| **Probability & Evidence** | [__% · Level L0–L5] | Grounded confidence score backed by Evidence Ladder |
+| **Δ Profit (12M)** | P10: $___ - P50: $___ - P90: $___ | Quantitative 12-month net operating profit impact |
+| **Probability & Evidence** | [__% - Level L0-L5] | Grounded confidence score backed by Evidence Ladder |
 | **Upfront Capital** | $___ | Initial cash investment required |
 | **Runway to Cash** | [__ weeks / months] | Elapsed time until initial cash realization |
 | **Payback Horizon** | [__ months] | Time to full cash-on-cash capital recovery |
@@ -28,9 +28,9 @@
 
 ## 3. Asymmetric Payoff & Top 3 Risks
 
-1. **Risk 1 & Containment:** [Mechanism → Quarantine via ...]
-2. **Risk 2 & Containment:** [Mechanism → Quarantine via ...]
-3. **Risk 3 & Containment:** [Mechanism → Quarantine via ...]
+1. **Risk 1 & Containment:** [Mechanism -> Quarantine via ...]
+2. **Risk 2 & Containment:** [Mechanism -> Quarantine via ...]
+3. **Risk 3 & Containment:** [Mechanism -> Quarantine via ...]
 
 ---
 

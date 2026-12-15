@@ -48,7 +48,7 @@ William H. Riker (1962) formulated the *Minimal Winning Coalition* theorem: asse
 
 ## 5. Decision-Making Under High Uncertainty
 
-- **Scenario Modeling over Point Predictions:** Formulate 3–4 forward paths with calibrated probability distributions (P10/P50/P90). A sound strategic move must remain viable in at least two scenarios.
+- **Scenario Modeling over Point Predictions:** Formulate 3-4 forward paths with calibrated probability distributions (P10/P50/P90). A sound strategic move must remain viable in at least two scenarios.
 - **Option Value of Reversibility:** Prioritize decisions that preserve future optionality. Calculate the exact cost of unwinding an erroneous step before committing capital.
 - **Pre-Mortem Analysis (Gary Klein):** Assume the initiative suffered a total collapse 12 months out. Identify the top 3 failure mechanisms. This represents the lowest-cost blindspot mitigation available (Constitution Section 10.2).
 - **Red Teaming & Devil's Advocacy:** Assign an independent actor to dismantle your thesis. If they fail to identify structural flaws, the conviction score increases.
@@ -95,13 +95,13 @@ In repeated games, institutional credibility is the supreme asset. A decisive, r
 
 ## 10. Adversarial Realism & Shadow Incentive Lens
 
-Real-world markets and institutions operate on **incentives, information asymmetry, leverage, and switching costs**—not ideals. Strategic naivety is a fatal vulnerability. Apply this defensive lens to diagnose counterparty behavior and fortify your own position (strictly within lawful and ethical boundaries per `AGENTS.md` Section 5):
+Real-world markets and institutions operate on **incentives, information asymmetry, leverage, and switching costs**-not ideals. Strategic naivety is a fatal vulnerability. Apply this defensive lens to diagnose counterparty behavior and fortify your own position (strictly within lawful and ethical boundaries per `AGENTS.md` Section 5):
 
 | Archetype | Core Mental Model | Fatal Weakness | Lawful Executive Takeaway |
 |---|---|---|---|
 | **Red Team / Adversarial** | Probes trust boundaries and chains minor unchecked assumptions rather than attacking head-on. | Weak at building durable institutions; tunnel vision on breaking. | Run *Adversarial Pre-Mortems*: audit every product, contract, and workflow through the eyes of someone trying to exploit or bypass it. |
 | **Intelligence & Asymmetry** | Information only has value while asymmetric; enforces need-to-know compartmentalization; trusts actions over words. | Paranoia and bureaucratic drag that slows execution. | Maintain information hygiene; research decision-maker KPIs and career horizons before meetings; verify claims across independent channels. |
-| **Coalition & Veto Architects** | Never debates "who is right" in the room—counts votes, pre-aligns 1-on-1, and drafts the statutory/memo wording first. | Short-term horizon tied to rotation/election cycles. | Pre-wire decisions before group meetings; anchor the agenda by writing the first draft; map silent veto-players early. |
+| **Coalition & Veto Architects** | Never debates "who is right" in the room-counts votes, pre-aligns 1-on-1, and drafts the statutory/memo wording first. | Short-term horizon tied to rotation/election cycles. | Pre-wire decisions before group meetings; anchor the agenda by writing the first draft; map silent veto-players early. |
 | **Monopolistic Incumbents** | Competes via distribution bottlenecks, industry standards, and high switching costs rather than isolated features. | Slow to adapt; fears cannibalizing legacy cash cows. | Build structural lock-in (workflow integration, standards, data history) and audit your own dependency on external distribution pipes. |
 | **Asymmetric Capital** | Plays multi-year horizons, holds liquidity as negotiating leverage, and diversifies away from single-point dependencies. | Overestimates invulnerability during regime or macro shifts. | Treat cash runway as negotiation armor (Time Asymmetry); ensure no single client, partner, or jurisdiction is an existential single point of failure. |
 | **Rent-Seeking / Shadow Systems** | Extracts rent where artificial bottlenecks, opacity, and zero personal accountability intersect. | Extreme fragility: every participant is a liability; collapses under audit or regime change. | **Shadow Incentive Radar:** When an obviously profitable initiative stalls inexplicably, diagnose whose *personal hidden incentive* (budget, control, legacy error) it threatens. |
@@ -110,7 +110,7 @@ Real-world markets and institutions operate on **incentives, information asymmet
 1. **Audit Incentives, Not Slogans:** Always ask *"Who personally wins and who personally loses if this succeeds?"*
 2. **Seek Asymmetry, Not Fair Fights:** Advantage comes from superior information, longer runway, and control of bottlenecks.
 3. **Red-Team Yourself First:** Before defending a strategy, find three ways a hostile actor or competitor could break or invalidate it.
-4. **Win Before Entering the Room:** Outcomes are decided in preparation, framing, and 1-on-1 pre-alignment—not in public debate.
+4. **Win Before Entering the Room:** Outcomes are decided in preparation, framing, and 1-on-1 pre-alignment-not in public debate.
 5. **Integrity as Asymmetric Armor:** In environments where counterparties leave legal or reputational vulnerabilities, spotless compliance paired with zero naivety makes you impossible to coerce.
 
 ---
@@ -124,7 +124,7 @@ Dark patterns exist in two arenas: **Product/UX** (audited deterministically via
 | **Exploding Offers & Manufactured Urgency** | Triggers scarcity panic so you skip BATNA checks and due diligence. | Slow the clock; test whether the deadline is structural or theatrical. Real value survives 48 hours of verification. |
 | **Sunk-Cost / Endless Pilot Trap** | Drags free pilots or due diligence for months until you concede on price out of exhaustion. | Lock paid discovery milestones and hard kill-criteria *before* day 1. Never invest asymmetric time without symmetric commitment. |
 | **Phantom Authority ("Good Cop / Bad Cop")** | *"I love this, but Procurement/Board/Legal demands a 30% cut."* Extracts concessions without giving reciprocation. | Refuse to negotiate against an absent decision-maker. Require direct access or mirror the constraint (*"My CFO requires X for any discount"*). |
-| **Post-Handshake Nibbling** | Adds "one tiny free extra" after agreement in principle, exploiting commitment bias. | Every post-agreement addition triggers an explicit trade-off: *"Yes—if we adjust price or timeline by X."* |
+| **Post-Handshake Nibbling** | Adds "one tiny free extra" after agreement in principle, exploiting commitment bias. | Every post-agreement addition triggers an explicit trade-off: *"Yes-if we adjust price or timeline by X."* |
 | **Information Fishing (Fake RFP / Partnership)** | Uses a "strategic partnership" or RFP to extract your pricing, architecture, or customer list for an internal team or pre-selected vendor. | Stage-gate disclosure: share verified outcomes and benchmarks first; release architecture/IP only after paid commitment or mutual skin-in-the-game. |
 | **FUD & Extreme Anchoring** | Weaponizes regulatory fear or absurd lowball anchors to shift your reference frame. | Ignore the anchor completely; re-anchor to verified market comparables and objective cost-of-inaction math. |
 
@@ -134,15 +134,15 @@ Dark patterns exist in two arenas: **Product/UX** (audited deterministically via
 
 Surface-level persuasion fails because humans in organizations rarely act on the institution's stated mission. Diagnose every key actor through the **4-Layer Stakeholder X-Ray (`E321`)**:
 
-1. **Layer 1 — Stated Position:** What they say in the room or official memo (usually sanitized PR).
-2. **Layer 2 — Institutional KPI:** What their formal bonus, budget allocation, or promotion depends on this quarter.
-3. **Layer 3 — Personal Career Fear (Loss Aversion):** What single failure could get them fired, audited, or publicly blamed. *Empirically, fear of personal downside is 2–3x stronger than desire for institutional upside.*
-4. **Layer 4 — Status & Tribal Identity:** Whose respect they protect (boss, peer group, regulator, coalition) and whose humiliation they cannot afford.
+1. **Layer 1 - Stated Position:** What they say in the room or official memo (usually sanitized PR).
+2. **Layer 2 - Institutional KPI:** What their formal bonus, budget allocation, or promotion depends on this quarter.
+3. **Layer 3 - Personal Career Fear (Loss Aversion):** What single failure could get them fired, audited, or publicly blamed. *Empirically, fear of personal downside is 2-3x stronger than desire for institutional upside.*
+4. **Layer 4 - Status & Tribal Identity:** Whose respect they protect (boss, peer group, regulator, coalition) and whose humiliation they cannot afford.
 
 **Three Laws of Institutional Psychology:**
-- **Principal–Agent Divergence:** Never assume an employee's interest equals their organization's interest. An initiative that saves a company \$1M will be quietly killed by a director if it shrinks their headcount, budget, or territory. Redesign the proposal so the key actor *gains* scope, visibility, or risk-shielding.
+- **Principal-Agent Divergence:** Never assume an employee's interest equals their organization's interest. An initiative that saves a company \$1M will be quietly killed by a director if it shrinks their headcount, budget, or territory. Redesign the proposal so the key actor *gains* scope, visibility, or risk-shielding.
 - **Bureaucratic CYA ("Cover Your Ass") Asymmetry:** In enterprises and B2G, saying *"No"* or *"Let's form a committee"* carries zero personal career risk, whereas saying *"Yes"* carries 100% blame if anything breaks. To get a *"Yes"*, **engineer personal safety for the decision-maker**: start below approval thresholds, provide verified third-party precedents, supply an audit-ready paper trail, and make inaction visibly riskier than action.
-- **Public Credit, Private Friction:** Never win an intellectual argument by humiliating a stakeholder in front of peers—a humiliated actor becomes a permanent silent saboteur. Deliver hard truths 1-on-1; let coalition partners own the public win.
+- **Public Credit, Private Friction:** Never win an intellectual argument by humiliating a stakeholder in front of peers-a humiliated actor becomes a permanent silent saboteur. Deliver hard truths 1-on-1; let coalition partners own the public win.
 
 ---
 
@@ -151,11 +151,11 @@ Surface-level persuasion fails because humans in organizations rarely act on the
 External negotiation playbooks fail inside entrenched organizations where an incoming leader ("the outsider") is tasked with imposing order on an existing "old guard." Neutralize every mutation of internal sabotage through structural immunity rather than emotional confrontation:
 
 ### 13.1. Structural Diagnostics (5 Internal Power Traps)
-1. **The Outsider / Lightning-Rod Trap (`E323`):** Never accept accountability for "cleaning up chaos" without **Authority–Responsibility Parity** (a publicly announced mandate from the executive sponsor). Without it, the sponsor stays "liked" while the outsider absorbs all resentment and burns out.
+1. **The Outsider / Lightning-Rod Trap (`E323`):** Never accept accountability for "cleaning up chaos" without **Authority-Responsibility Parity** (a publicly announced mandate from the executive sponsor). Without it, the sponsor stays "liked" while the outsider absorbs all resentment and burns out.
 2. **Hostile Clique Typology (Divide & Re-Align, `E324`):** Entrenched cliques are united by shared fear, not shared incentives. Split them into three buckets:
-   - *Pragmatists* (sales/commercial/finance): care about bonuses and KPIs—win them first with a fast, visible win that advances their quota.
-   - *Gatekeepers* (data/IT/ops): fear losing monopoly over access—neutralize them with transparent SLAs and public status visibility.
-   - *Displaced Contenders* (insiders passed over for the role): irreconcilable—isolate them by stripping informal control over workflows and files.
+   - *Pragmatists* (sales/commercial/finance): care about bonuses and KPIs-win them first with a fast, visible win that advances their quota.
+   - *Gatekeepers* (data/IT/ops): fear losing monopoly over access-neutralize them with transparent SLAs and public status visibility.
+   - *Displaced Contenders* (insiders passed over for the role): irreconcilable-isolate them by stripping informal control over workflows and files.
 3. **Shadow Asset Hoarding:** Passive sabotage thrives when files, contacts, and institutional knowledge stay on personal drives or private DMs. Institutionalize one absolute rule: *"Work outside the official corporate repository/tracker does not exist."*
 
 ### 13.2. Seven Winning Moves (Architectural Immunity Against Sabotage)
@@ -164,5 +164,5 @@ External negotiation playbooks fail inside entrenched organizations where an inc
 3. **Silent-Consent Timer (`E325`):** Kill slow-walking and "nobody consulted me" complaints with a public countdown in open channels/trackers: *"Decision X locks Thursday at 15:00. Submit objections in the ticket by Wednesday 18:00; silence counts as sign-off."*
 4. **Buy the Pragmatist First:** Deliver an immediate, tangible win to the most quota-driven member of the opposing clique. Once they defect to protect their own upside, the irreconcilable contender loses all coalition cover.
 5. **Kill Backchannels in 3 Minutes:** Gaslighting and passive aggression survive only in private DMs and unrecorded calls. Within 3 minutes of any tense conversation, post a neutral bulleted recap in a shared channel (*Decisions, Owners, Deadlines; reply by 18:00 if anything is misstated*).
-6. **Expose the Gatekeeper:** Make invisible blockers visible on shared boards (`BLOCKED BY [Function] — N days`). Public accountability destroys the incentive to stall.
-7. **Entry Mandate & Peak-Leverage Reset (`E326`):** Lock mandate boundaries on Day 1. If a mandate reset is required later, **never issue an ultimatum during emotional exhaustion or underperformance**—deliver 100% of the sponsor's core strategic artifacts first, capture authorship of the next-year roadmap, and present a calm binary choice at peak leverage: *public executive mandate or clean exit with a spotless track record*.
+6. **Expose the Gatekeeper:** Make invisible blockers visible on shared boards (`BLOCKED BY [Function] - N days`). Public accountability destroys the incentive to stall.
+7. **Entry Mandate & Peak-Leverage Reset (`E326`):** Lock mandate boundaries on Day 1. If a mandate reset is required later, **never issue an ultimatum during emotional exhaustion or underperformance**-deliver 100% of the sponsor's core strategic artifacts first, capture authorship of the next-year roadmap, and present a calm binary choice at peak leverage: *public executive mandate or clean exit with a spotless track record*.

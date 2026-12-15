@@ -1,6 +1,6 @@
 # Research Brief: [Topic / Hypothesis]
 
-**Owner:** [Role] · **Date:** YYYY-MM-DD · **Budget Class:** [S / M / L]
+**Owner:** [Role] - **Date:** YYYY-MM-DD - **Budget Class:** [S / M / L]
 
 ---
 
