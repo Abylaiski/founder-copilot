@@ -40,6 +40,7 @@ Works with any agent that supports Agent Skills (`SKILL.md` with name and descri
 | Technical Debt ROI & Velocity Drag | Prioritize refactoring vs features | `scripts/tech_debt_analyzer.py` |
 | Agent 2nd Brain & Memory Graph (Token Saver) | Query/update honeycomb graph before reading docs | `scripts/memory_graph.py`, `.agent/BRAIN/MAP.md` |
 | Skill & Tool Orchestration (Zero Context Bloat) | Route to Top-2 non-overlapping skills within token budget | `scripts/skill_router.py`, `AGENTS.md` Section 6 |
+| Windows Desktop GUI Automation (Optional) | Delegate live Windows GUI tasks to companion MCP plugin (if installed) | `https://github.com/Abylaiski/windows-desktop-mcp` |
 | Complex Problem Framework Selection | Decision methodology router | `references/arsenal.md`, Sections 10.1 and 10.39 |
 
 ## Quick Start by Role

@@ -62,6 +62,14 @@ Unlike narrow SaaS calculators, **Founder Copilot** activates top-tier executive
 
 ---
 
+## 🧩 Companion Plugins (Optional Ecosystem)
+
+`founder-copilot` stays cross-platform and zero-dependency by design. For OS-specific execution, pair it with optional standalone MCP plugins:
+
+* **[windows-desktop-mcp](https://github.com/Abylaiski/windows-desktop-mcp)** — Local Windows desktop control MCP server & plugin (cached UIA, hardware scan-code input, batched GUI actions, and live visual overlay) for delegating real-time desktop automation from the orchestrator.
+
+---
+
 ## 🧪 Verification & Testing
 
 Every script is thoroughly unit-tested. To run the full verification suite:
