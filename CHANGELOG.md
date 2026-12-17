@@ -2,6 +2,12 @@
 
 **Author:** Abylai B. - GitHub: https://github.com/Abylaiski - LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 5.10
+
+- **Battle-Tested Operational Gates (`AGENTS.md` Sections 6 & 7):** Added *Pre-Send Communication Gate* (re-read last 3 thread messages, audience visibility & legal-to-business translation, `diff` + live verification of legal/contact details), *Audit-Before-Mutate* (inherit tracker taxonomy, 10s remote host audit, PII/column scan on outgoing data files), and *Live-Source Only for Meetings & Laws*.
+- **Internal Politics Additions (`references/political-strategy-playbook.md` Section 13):** Added *Anti-Ping-Pong Protocol* and *Ammo in DMs & Channel Silence*.
+- **Repo & Token Optimization (`SKILL.md`, `.gitignore`):** Cut `SKILL.md` by ~50% (136 -> 68 lines, saving ~2,000 tokens per activation) by removing duplicated `AGENTS.md` rules and repairing stale section cross-references; purged committed `__pycache__/*.pyc` binaries from git tracking and added `.gitignore`.
+
 ## 5.9
 
 - **Executive Backbone & Decision Psychology (`AGENTS.md` Section 7):** Added *Anti-Sycophancy Invariant* (hold evidence-backed positions firmly), *Inbound Message Shield* (auto-audit counterparty emails/offers for hidden motives & draft firm replies), *Limbic vs. Prefrontal Check* (impulse guard with Plan B), *Zero-Deferral Delivery*, and *Absolute Dates* (`YYYY-MM-DD`).

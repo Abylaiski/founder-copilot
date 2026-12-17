@@ -1,9 +1,9 @@
-# Founder Copilot (v5.9)
+# Founder Copilot (v5.10)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Tests: 59 passing](https://img.shields.io/badge/Tests-59%20passing-brightgreen.svg)]()
 [![Skills.sh Compatible](https://img.shields.io/badge/Skills.sh-compatible-success.svg)](https://www.skills.sh/abylaiski/founder-copilot/founder-copilot)
-[![Release: v5.9.0](https://img.shields.io/badge/Release-v5.9.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases)
+[![Release: v5.10.0](https://img.shields.io/badge/Release-v5.10.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases)
 
 > **Universal Executive AI Copilot & Fractional Operating System** for founders, executives, and builders. Designed to transform any AI agent into a high-conviction strategic advisor, full-spectrum fractional C-suite, and technical co-founder - built to operate across **any industry, business model, or regulatory environment**.
 
