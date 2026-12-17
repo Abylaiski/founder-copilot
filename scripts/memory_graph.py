@@ -12,6 +12,7 @@ Commands:
   memory_graph.py link     --src pricing-v2 --dst enterprise-sla --rel depends_on
   memory_graph.py query    --q "pricing sla" [--hops 2] [--limit 10] [--json]
   memory_graph.py map      [--out .agent/BRAIN/MAP.md] [--mermaid]
+  memory_graph.py helicopter [--json]
   memory_graph.py verify   [--strict] [--json]
   memory_graph.py prune    [--older-than-days 90] [--today YYYY-MM-DD] [--apply]
   memory_graph.py stats
@@ -399,6 +400,104 @@ def verify_graph(data, dup_threshold=0.55):
     }
 
 
+def build_helicopter_view(data, overlap_threshold=0.25):
+    """Build a compact <=25-line top-down snapshot to counter Lost-in-the-Middle & tunnel vision.
+
+    Surfaces: top hubs/goals, semantically overlapping tasks to merge/align, active blockers/risks,
+    and stale/missing source files.
+    """
+    adj, active_ids = build_adjacency(data)
+    active_nodes = [data["nodes"][nid] for nid in active_ids]
+    uniform = {nid: 1.0 for nid in active_ids}
+    ppr = personalized_pagerank(adj, active_ids, uniform)
+
+    def centrality(n):
+        return ppr.get(n["id"], 0.0) * 100.0 + len(adj.get(n["id"], [])) * 2 + n.get("weight", 1)
+
+    goals = sorted([n for n in active_nodes if n["type"] == "goal"], key=lambda n: (-centrality(n), n["id"]))[:5]
+    top_hubs = sorted(active_nodes, key=lambda n: (-centrality(n), n["id"]))[:5]
+
+    # Detect overlapping / mergeable tasks, decisions, and goals via Jaccard + shared tags + shared neighbors
+    work_nodes = sorted(
+        [n for n in active_nodes if n["type"] in ("task", "goal", "decision", "insight")],
+        key=lambda n: n["id"],
+    )
+    tok_map = {n["id"]: node_token_set(n) for n in work_nodes}
+    tag_map = {n["id"]: set(n.get("tags", [])) for n in work_nodes}
+    nb_map = {n["id"]: {nb for nb, _, _, _ in adj.get(n["id"], [])} for n in work_nodes}
+    overlaps = []
+    for i in range(len(work_nodes)):
+        a = work_nodes[i]["id"]
+        for j in range(i + 1, len(work_nodes)):
+            b = work_nodes[j]["id"]
+            ta, tb = tok_map[a], tok_map[b]
+            jac = (len(ta & tb) / len(ta | tb)) if (ta and tb) else 0.0
+            shared_tags = sorted(tag_map[a] & tag_map[b])
+            shared_nbs = sorted(nb_map[a] & nb_map[b])
+            if jac >= overlap_threshold or len(shared_tags) >= 2 or (shared_tags and shared_nbs):
+                reasons = []
+                if shared_tags:
+                    reasons.append("tags=" + ",".join(shared_tags[:3]))
+                if shared_nbs:
+                    reasons.append("shared_links=" + ",".join(shared_nbs[:2]))
+                if jac >= overlap_threshold:
+                    reasons.append(f"sim={jac:.2f}")
+                overlaps.append({
+                    "a": a,
+                    "b": b,
+                    "score": round(jac + 0.15 * len(shared_tags) + 0.1 * len(shared_nbs), 3),
+                    "reason": "; ".join(reasons),
+                })
+    overlaps.sort(key=lambda x: (-x["score"], x["a"], x["b"]))
+
+    # Blockers, contradictions, and active risks/constraints
+    blockers = []
+    for e in data["edges"]:
+        if e["src"] in active_ids and e["dst"] in active_ids and e["rel"] in ("blocks", "contradicts"):
+            blockers.append(f"{e['src']} --{e['rel']}--> {e['dst']}" + (f" ({e['note']})" if e.get("note") else ""))
+    risks = sorted([n for n in active_nodes if n["type"] in ("risk", "constraint")], key=lambda n: (-centrality(n), n["id"]))[:5]
+    stale = [n["id"] for n in active_nodes if check_source_freshness(n) in ("stale", "missing")]
+
+    return {
+        "active_nodes": len(active_ids),
+        "goals": [{"id": n["id"], "title": n["title"], "summary": n["summary"]} for n in goals],
+        "top_hubs": [{"id": n["id"], "type": n["type"], "summary": n["summary"], "source": n.get("source", "")} for n in top_hubs],
+        "overlapping_work": overlaps[:6],
+        "blockers": blockers[:5],
+        "risks": [{"id": n["id"], "type": n["type"], "summary": n["summary"]} for n in risks],
+        "stale_nodes": sorted(stale),
+    }
+
+
+def render_helicopter_md(hv):
+    lines = [
+        f"# Helicopter View (Active: {hv['active_nodes']} nodes)",
+        "",
+    ]
+    if hv["overlapping_work"]:
+        lines.append("## Overlapping Tasks / Threads (Merge or Align)")
+        for ov in hv["overlapping_work"]:
+            lines.append(f"- `{ov['a']}` <-> `{ov['b']}` ({ov['reason']})")
+    if hv["blockers"] or hv["risks"]:
+        lines.append("## Active Blockers & Risks")
+        for b in hv["blockers"]:
+            lines.append(f"- [EDGE] {b}")
+        for r in hv["risks"]:
+            lines.append(f"- [{r['type']}] `{r['id']}`: {r['summary']}")
+    if hv["goals"]:
+        lines.append("## Active Goals")
+        for g in hv["goals"]:
+            lines.append(f"- `{g['id']}`: {g['title']} - {g['summary']}")
+    elif hv["top_hubs"]:
+        lines.append("## Top Hubs")
+        for h in hv["top_hubs"]:
+            src = f" ({h['source']})" if h.get("source") else ""
+            lines.append(f"- [{h['type']}] `{h['id']}`: {h['summary']}{src}")
+    if hv["stale_nodes"]:
+        lines.append(f"## [STALE] Re-read before citing: `{', '.join(hv['stale_nodes'])}`")
+    return "\n".join(lines)
+
+
 def render_query_md(res):
     lines = [f"# 2nd Brain Query: `{res['query']}`", ""]
     if not res["nodes"]:
@@ -569,6 +668,15 @@ def cmd_map(a):
         print(md)
 
 
+def cmd_helicopter(a):
+    data = load_graph(a.graph)
+    hv = build_helicopter_view(data, overlap_threshold=a.overlap_threshold)
+    if a.json:
+        print(json.dumps(hv, ensure_ascii=False, indent=2))
+    else:
+        print(render_helicopter_md(hv))
+
+
 def cmd_verify(a):
     data = load_graph(a.graph)
     report = verify_graph(data, dup_threshold=a.dup_threshold)
@@ -659,6 +767,11 @@ def main(argv=None):
     p_map.add_argument("--out", default=DEFAULT_MAP, help="Output path (pass '' for stdout)")
     p_map.add_argument("--mermaid", action="store_true")
     p_map.set_defaults(fn=cmd_map)
+
+    p_hv = sub.add_parser("helicopter", help="Print <=25-line top-down Helicopter View (overlapping tasks, blockers, stale nodes)")
+    p_hv.add_argument("--overlap-threshold", type=float, default=0.25)
+    p_hv.add_argument("--json", action="store_true")
+    p_hv.set_defaults(fn=cmd_helicopter)
 
     p_ver = sub.add_parser("verify", help="Audit graph for stale/missing source files, duplicates, and orphans")
     p_ver.add_argument("--dup-threshold", type=float, default=0.55)

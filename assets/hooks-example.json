@@ -3,8 +3,8 @@
   "hooks": {
     "SessionStart": [
       {
-        "description": "Verify 2nd Brain graph freshness and detect stale/missing source files at session start",
-        "command": "python3 scripts/memory_graph.py verify"
+        "description": "Load 20-line Helicopter View (overlapping tasks, blockers, stale nodes) at session start",
+        "command": "python3 scripts/memory_graph.py helicopter"
       }
     ],
     "Stop": [

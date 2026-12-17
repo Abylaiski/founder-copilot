@@ -3,7 +3,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/Abylaiski/founder-copilot?style=social)](https://github.com/Abylaiski/founder-copilot/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20(Python%20stdlib)-brightgreen.svg)]()
-[![Tests: 59 passing](https://img.shields.io/badge/Tests-59%20passing-brightgreen.svg)]()
+[![Tests: 60 passing](https://img.shields.io/badge/Tests-60%20passing-brightgreen.svg)]()
 [![Skills.sh Compatible](https://img.shields.io/badge/Skills.sh-compatible-success.svg)](https://www.skills.sh/abylaiski/founder-copilot/founder-copilot)
 [![Release: v5.10.0](https://img.shields.io/badge/Release-v5.10.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases/tag/v5.10.0)
 

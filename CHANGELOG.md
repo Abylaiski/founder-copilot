@@ -7,6 +7,7 @@
 - **Battle-Tested Operational Gates (`AGENTS.md` Sections 6 & 7):** Added *Pre-Send Communication Gate* (re-read last 3 thread messages, audience visibility & legal-to-business translation, `diff` + live verification of legal/contact details), *Audit-Before-Mutate* (inherit tracker taxonomy, 10s remote host audit, PII/column scan on outgoing data files), and *Live-Source Only for Meetings & Laws*.
 - **Internal Politics Additions (`references/political-strategy-playbook.md` Section 13):** Added *Anti-Ping-Pong Protocol* and *Ammo in DMs & Channel Silence*.
 - **Repo & Token Optimization (`SKILL.md`, `.gitignore`):** Cut `SKILL.md` by ~50% (136 -> 68 lines, saving ~2,000 tokens per activation) by removing duplicated `AGENTS.md` rules and repairing stale section cross-references; purged committed `__pycache__/*.pyc` binaries from git tracking and added `.gitignore`.
+- **Anti-Context-Rot Helicopter View & Outbound Anti-Fabrication Lock (`scripts/memory_graph.py`, `AGENTS.md`, `assets/hooks-example.json`):** Added `memory_graph.py helicopter` (<=25-line top-down anchor surfacing overlapping/mergeable tasks, blockers, and `[STALE]` nodes to defeat Lost-in-the-Middle), Anchor Refresh every ~10 turns, and mandatory `[VERIFY: ...]` markers on unverified facts in outbound messages (60 unit tests passing).
 
 ## 5.9
 

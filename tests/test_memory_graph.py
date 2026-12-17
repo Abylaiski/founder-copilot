@@ -150,6 +150,25 @@ class MemoryGraphTests(unittest.TestCase):
         self.assertEqual(v_stale.returncode, 1)
         self.assertIn("[STALE]", v_stale.stdout)
 
+    def test_helicopter_view_surfaces_overlapping_tasks_and_blockers(self):
+        data = mg.load_graph(self.graph_path)
+        mg.upsert_node(data, "pricing-deck", "task", "Update Pricing Deck",
+                       "Revise enterprise pricing tiers for Q1 sales", tags=["pricing", "sales"], today="2026-12-10")
+        mg.upsert_node(data, "pricing-contract", "task", "Update Pricing Contract",
+                       "Align enterprise pricing tiers in legal template", tags=["pricing", "sales"], today="2026-12-10")
+        mg.upsert_node(data, "legal-review", "risk", "Legal Sign-Off Delay",
+                       "Contract sign-off blocks Q1 launch", tags=["legal"], today="2026-12-10")
+        mg.upsert_edge(data, "legal-review", "pricing-contract", "blocks", note="waiting on CLO", today="2026-12-10")
+
+        hv = mg.build_helicopter_view(data)
+        pairs = {(o["a"], o["b"]) for o in hv["overlapping_work"]}
+        self.assertIn(("pricing-contract", "pricing-deck"), pairs)
+        self.assertTrue(any("legal-review --blocks--> pricing-contract" in b for b in hv["blockers"]))
+
+        md = mg.render_helicopter_md(hv)
+        self.assertIn("Overlapping Tasks", md)
+        self.assertIn("pricing-contract", md)
+
 
 if __name__ == "__main__":
     unittest.main()
