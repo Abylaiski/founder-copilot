@@ -31,12 +31,13 @@ DEFAULT_GRAPH = os.path.join(".agent", "BRAIN", "graph.json")
 DEFAULT_MAP = os.path.join(".agent", "BRAIN", "MAP.md")
 
 NODE_TYPES = {
-    "goal", "decision", "file", "concept", "entity",
+    "goal", "decision", "file", "concept", "entity", "person",
     "risk", "constraint", "insight", "task",
 }
 RELATIONS = {
     "depends_on", "blocks", "owns", "relates_to",
     "contradicts", "supersedes", "located_in", "informs",
+    "interacted_with", "must_interact_with",
 }
 
 
@@ -450,11 +451,19 @@ def build_helicopter_view(data, overlap_threshold=0.25):
                 })
     overlaps.sort(key=lambda x: (-x["score"], x["a"], x["b"]))
 
-    # Blockers, contradictions, and active risks/constraints
+    # Blockers, contradictions, stakeholder interactions, and active risks/constraints
     blockers = []
+    interacted = []
+    must_interact = []
     for e in data["edges"]:
-        if e["src"] in active_ids and e["dst"] in active_ids and e["rel"] in ("blocks", "contradicts"):
-            blockers.append(f"{e['src']} --{e['rel']}--> {e['dst']}" + (f" ({e['note']})" if e.get("note") else ""))
+        if e["src"] in active_ids and e["dst"] in active_ids:
+            note_s = f" ({e['note']})" if e.get("note") else ""
+            if e["rel"] in ("blocks", "contradicts"):
+                blockers.append(f"{e['src']} --{e['rel']}--> {e['dst']}{note_s}")
+            elif e["rel"] == "interacted_with":
+                interacted.append(f"{e['src']} <-> {e['dst']}{note_s}")
+            elif e["rel"] == "must_interact_with":
+                must_interact.append(f"{e['src']} -> {e['dst']}{note_s}")
     risks = sorted([n for n in active_nodes if n["type"] in ("risk", "constraint")], key=lambda n: (-centrality(n), n["id"]))[:5]
     stale = [n["id"] for n in active_nodes if check_source_freshness(n) in ("stale", "missing")]
 
@@ -463,6 +472,8 @@ def build_helicopter_view(data, overlap_threshold=0.25):
         "goals": [{"id": n["id"], "title": n["title"], "summary": n["summary"]} for n in goals],
         "top_hubs": [{"id": n["id"], "type": n["type"], "summary": n["summary"], "source": n.get("source", "")} for n in top_hubs],
         "overlapping_work": overlaps[:6],
+        "must_interact": must_interact[:8],
+        "interacted": interacted[:8],
         "blockers": blockers[:5],
         "risks": [{"id": n["id"], "type": n["type"], "summary": n["summary"]} for n in risks],
         "stale_nodes": sorted(stale),
@@ -478,6 +489,12 @@ def render_helicopter_md(hv):
         lines.append("## Overlapping Tasks / Threads (Merge or Align)")
         for ov in hv["overlapping_work"]:
             lines.append(f"- `{ov['a']}` <-> `{ov['b']}` ({ov['reason']})")
+    if hv.get("must_interact") or hv.get("interacted"):
+        lines.append("## Stakeholders (Must Interact / Interacted)")
+        for m in hv.get("must_interact", []):
+            lines.append(f"- [MUST INTERACT] {m}")
+        for it in hv.get("interacted", []):
+            lines.append(f"- [INTERACTED] {it}")
     if hv["blockers"] or hv["risks"]:
         lines.append("## Active Blockers & Risks")
         for b in hv["blockers"]:

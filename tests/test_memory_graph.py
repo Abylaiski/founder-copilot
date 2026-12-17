@@ -158,16 +158,23 @@ class MemoryGraphTests(unittest.TestCase):
                        "Align enterprise pricing tiers in legal template", tags=["pricing", "sales"], today="2026-12-10")
         mg.upsert_node(data, "legal-review", "risk", "Legal Sign-Off Delay",
                        "Contract sign-off blocks Q1 launch", tags=["legal"], today="2026-12-10")
+        mg.upsert_node(data, "clo-lead", "person", "CLO", "Legal approver", tags=["legal"], today="2026-12-10")
+        mg.upsert_node(data, "sales-vp", "person", "VP Sales", "Commercial owner", tags=["sales"], today="2026-12-10")
         mg.upsert_edge(data, "legal-review", "pricing-contract", "blocks", note="waiting on CLO", today="2026-12-10")
+        mg.upsert_edge(data, "pricing-contract", "clo-lead", "must_interact_with", note="align before sending", today="2026-12-10")
+        mg.upsert_edge(data, "pricing-deck", "sales-vp", "interacted_with", note="reviewed draft", today="2026-12-10")
 
         hv = mg.build_helicopter_view(data)
         pairs = {(o["a"], o["b"]) for o in hv["overlapping_work"]}
         self.assertIn(("pricing-contract", "pricing-deck"), pairs)
         self.assertTrue(any("legal-review --blocks--> pricing-contract" in b for b in hv["blockers"]))
+        self.assertTrue(any("clo-lead" in m for m in hv["must_interact"]))
+        self.assertTrue(any("sales-vp" in it for it in hv["interacted"]))
 
         md = mg.render_helicopter_md(hv)
         self.assertIn("Overlapping Tasks", md)
-        self.assertIn("pricing-contract", md)
+        self.assertIn("[MUST INTERACT]", md)
+        self.assertIn("[INTERACTED]", md)
 
 
 if __name__ == "__main__":
