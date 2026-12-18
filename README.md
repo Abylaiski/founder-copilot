@@ -1,11 +1,11 @@
-# Founder Copilot (v5.10)
+# Founder Copilot (v5.11)
 
 [![GitHub Stars](https://img.shields.io/github/stars/Abylaiski/founder-copilot?style=social)](https://github.com/Abylaiski/founder-copilot/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20(Python%20stdlib)-brightgreen.svg)]()
-[![Tests: 60 passing](https://img.shields.io/badge/Tests-60%20passing-brightgreen.svg)]()
+[![Tests: 63 passing](https://img.shields.io/badge/Tests-63%20passing-brightgreen.svg)]()
 [![Skills.sh Compatible](https://img.shields.io/badge/Skills.sh-compatible-success.svg)](https://www.skills.sh/abylaiski/founder-copilot/founder-copilot)
-[![Release: v5.10.0](https://img.shields.io/badge/Release-v5.10.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases/tag/v5.10.0)
+[![Release: v5.11.0](https://img.shields.io/badge/Release-v5.11.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases/tag/v5.11.0)
 
 **A zero-dependency executive operating system and agent skill (`SKILL.md`) for founders, executives, and engineers.**  
 Works out of the box with Claude Code, Cursor, Codex, Antigravity, and any `skills.sh`-compatible agent across any industry or regulatory environment.
@@ -69,7 +69,7 @@ python3 scripts/skill_router.py route --q "unit economics cohorts" --top 2
 
 ---
 
-## Included Tooling (20 Zero-Dependency Scripts)
+## Included Tooling (21 Zero-Dependency Scripts)
 
 | Script | Purpose | Command |
 |---|---|---|
@@ -84,6 +84,7 @@ python3 scripts/skill_router.py route --q "unit economics cohorts" --top 2
 | `burn_rate_calculator.py` | Base/bull/bear runway, hiring-plan burn, and zero-cash date (CFO) | `python3 scripts/burn_rate_calculator.py --help` |
 | `fundraising_model.py` | Cap table dilution, multi-round scenarios, option pool shuffle (CFO) | `python3 scripts/fundraising_model.py --help` |
 | `term_sheet_analyzer.py` | 0-100 founder-friendliness score & hostile clause flags (CLO) | `python3 scripts/term_sheet_analyzer.py --help` |
+| `investor_dd.py` | Investor Red-Flag Due Diligence (0-100 score) & MOIC/TVPI/DPI/IRR calculator | `python3 scripts/investor_dd.py --input deal.json` |
 | `ai_cost_economics.py` | LLM API vs self-hosted GPU breakeven economics (CAIO) | `python3 scripts/ai_cost_economics.py --help` |
 | `tech_debt_analyzer.py` | Tech debt velocity drag & refactoring ROI prioritization (CTO) | `python3 scripts/tech_debt_analyzer.py --help` |
 | `ethical_design_audit.py` | Customer journey audit against dark patterns & drip pricing | `python3 scripts/ethical_design_audit.py --input <journey.json>` |
@@ -111,7 +112,7 @@ python3 -m unittest discover -s tests -v
 python3 scripts/gap_audit.py --root .
 ```
 
-All 59 unit tests run in ~2.5 seconds with zero external dependencies.
+All 63 unit tests run in ~2.5 seconds with zero external dependencies.
 
 ---
 

@@ -2,6 +2,11 @@
 
 **Author:** Abylai B. - GitHub: https://github.com/Abylaiski - LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 5.11
+
+- **Investor Power, Large-Org Control & Public Narrative Playbook (`references/power-scale-playbook.md`):** Closed the remaining gaps for Investors (7 Red-Flag DD traps, DPI vs TVPI, Power-Law reserves), Large-Org Founders/VPs (Anti-Watermelon skip-level audits, People Power A-player hiring & clean exits, 90-day post-M&A control), and Politicians/GR (Frame ownership, Golden Hour crisis PR triage, legislative/budget timing)-loaded lazily with zero bloat to `AGENTS.md`.
+- **Investor Due Diligence & Return Calculator (`scripts/investor_dd.py`, `tests/test_investor_dd.py`):** Added a stdlib-only MOIC/TVPI/DPI/RVPI/IRR (Newton-Raphson) calculator and 0-100 Red-Flag Deal Quality scorer (63 unit tests passing).
+
 ## 5.10
 
 - **Battle-Tested Operational Gates (`AGENTS.md` Sections 6 & 7):** Added *Pre-Send Communication Gate* (re-read last 3 thread messages, audience visibility & legal-to-business translation, `diff` + live verification of legal/contact details), *Audit-Before-Mutate* (inherit tracker taxonomy, 10s remote host audit, PII/column scan on outgoing data files), and *Live-Source Only for Meetings & Laws*.
