@@ -118,6 +118,34 @@ class AntiSlopAuditTests(unittest.TestCase):
         self.assertIn('План - "тест" -> итог...', fixed)
         self.assertIn("const arrow = '→';", fixed)
 
+    def test_single_emdash_3bullet_triad_and_text_cli_fix(self):
+        # Single em-dash in human chat draft must be caught
+        res_dash = asa.audit_text("Привет — глянь файл.", profile="human")
+        self.assertIn("non_keyboard_unicode", {f["rule"] for f in res_dash["findings"]})
+
+        # 3-bullet bold triad + new RU cliches must be caught
+        triad = (
+            "Давай разберём, таким образом комплексный подход играет важную роль:\n"
+            "- **Пункт 1:** Описание один.\n"
+            "- **Пункт 2:** Описание два.\n"
+            "- **Пункт 3:** Описание три.\n"
+        )
+        res_triad = asa.audit_text(triad, profile="human")
+        rules = {f["rule"] for f in res_triad["findings"]}
+        self.assertIn("bold_bullet_symmetry", rules)
+        self.assertIn("cliche", rules)
+
+        # --text --fix --json cleans without needing a file
+        script = os.path.join(ROOT, "scripts", "anti_slop_audit.py")
+        proc = subprocess.run(
+            [sys.executable, script, "--text", "Привет — вот «файл»", "--fix", "--json"],
+            check=True, capture_output=True, text=True,
+        )
+        import json
+        payload = json.loads(proc.stdout)
+        self.assertEqual(payload["slop_score"], 0)
+        self.assertEqual(payload["cleaned_text"], 'Привет - вот "файл"')
+
 
 if __name__ == "__main__":
     unittest.main()
