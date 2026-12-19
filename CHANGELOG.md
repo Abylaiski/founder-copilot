@@ -6,6 +6,7 @@
 
 - **Investor Power, Large-Org Control & Public Narrative Playbook (`references/power-scale-playbook.md`):** Closed the remaining gaps for Investors (7 Red-Flag DD traps, DPI vs TVPI, Power-Law reserves), Large-Org Founders/VPs (Anti-Watermelon skip-level audits, People Power A-player hiring & clean exits, 90-day post-M&A control), and Politicians/GR (Frame ownership, Golden Hour crisis PR triage, legislative/budget timing)-loaded lazily with zero bloat to `AGENTS.md`.
 - **Investor Due Diligence & Return Calculator (`scripts/investor_dd.py`, `tests/test_investor_dd.py`):** Added a stdlib-only MOIC/TVPI/DPI/RVPI/IRR (Newton-Raphson) calculator and 0-100 Red-Flag Deal Quality scorer (63 unit tests passing).
+- **Executive Soft Skills & Tactical Influence (`references/political-strategy-playbook.md` Sections 13.12 & 14):** Added *Direct-First, Fair-Warning Escalation* and 6 empirically backed verbal influence mechanics (Labeling + Silence, Accusation Audit, Calibrated "How/What" & "That's Right", No-Oriented Questions, Harvard PON HEAR, and CCL SBII + Radical Candor).
 
 ## 5.10
 
