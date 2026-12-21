@@ -66,6 +66,21 @@ TEXT_CLICHES = [
 
 BOLD_BULLET_RE = re.compile(r"^\s*[-*]\s+\*\*[^*]{2,80}(?:[:—-]\*\*|\*\*\s*[:—-])")
 ANY_BULLET_RE = re.compile(r"^\s*[-*]\s+\S")
+NUMBERED_LINE_RE = re.compile(r"^\s*\d+[.)]\s+\S")
+
+CHAT_ROBO_OPENERS = [
+    (re.compile(r"^\s*(?:привет|добрый день|доброе утро|добрый вечер|коллеги|hi|hello|hey there)!\s*", re.I),
+     "Artificial exclamation greeting in chat"),
+    (re.compile(r"^\s*(?:принял(?:а)?,?\s+спасибо|благодарю за|спасибо за оперативный ответ|got it,?\s+thanks!|noted,?\s+thank you)\b", re.I),
+     "Stiff/robotic acknowledgment opener in chat"),
+]
+
+CHAT_BUREAUCRATIC_FILLER = [
+    (re.compile(r"\b(?:актуализир\w+|добавлю в (?:общую )?базу|в реестре юристов|буду держать в курсе|в рамках (?:нашего|текущего)|прошу (?:предоставить|рассмотреть|согласовать)|направляю вам|настоящим)\b", re.I),
+     "RU clerical/bureaucratic filler in chat"),
+    (re.compile(r"\b(?:please find attached|as per our conversation|circle back|keep you posted|kindly note)\b", re.I),
+     "EN clerical/bureaucratic filler in chat"),
+]
 
 INVISIBLE_UNICODE_RE = re.compile(r"[\u200b\u200c\u200d\ufeff]")
 NON_KEYBOARD_MAP = {
@@ -194,7 +209,7 @@ def audit_text(text, profile="human"):
             "points": pts,
             "detail": f"{len(inv_hits)} invisible zero-width/BOM Unicode characters detected.",
         })
-    if profile == "human":
+    if profile in ("human", "chat"):
         nk_hits = NON_KEYBOARD_RE.findall(prose_only)
         if len(nk_hits) >= 1:
             pts = min(20, 6 + 3 * (len(nk_hits) - 1))
@@ -204,6 +219,35 @@ def audit_text(text, profile="human"):
                 "rule": "non_keyboard_unicode",
                 "points": pts,
                 "detail": f"{len(nk_hits)} non-keyboard Unicode char(s) ({uniq!r}); use --fix or --profile doc for Word/Excel/PDF.",
+            })
+
+    # 6. Chat/DM specific AI tells (messenger profile)
+    if profile == "chat":
+        for pat, label in CHAT_ROBO_OPENERS:
+            if pat.search(prose_only):
+                score += 12
+                findings.append({"rule": "chat_robo_opener", "points": 12, "detail": label})
+        for pat, label in CHAT_BUREAUCRATIC_FILLER:
+            hits = pat.findall(prose_only)
+            if hits:
+                pts = min(18, 8 * len(hits))
+                score += pts
+                findings.append({"rule": "chat_bureaucratic_filler", "points": pts, "detail": f"{label} ({', '.join(hits[:3])})"})
+        num_lines = sum(1 for ln in text.splitlines() if NUMBERED_LINE_RE.match(ln))
+        bul_lines = sum(1 for ln in text.splitlines() if ANY_BULLET_RE.match(ln))
+        if (num_lines >= 1 and bul_lines >= 1) or (num_lines + bul_lines >= 4):
+            score += 15
+            findings.append({
+                "rule": "chat_memo_structure",
+                "points": 15,
+                "detail": f"Over-structured memo outline in chat ({num_lines} numbered, {bul_lines} bulleted lines).",
+            })
+        if prose_only.count("!") >= 2:
+            score += 8
+            findings.append({
+                "rule": "chat_exclamation_slop",
+                "points": 8,
+                "detail": f"Excessive exclamation marks in chat ({prose_only.count('!')}).",
             })
 
     score = min(100, score)
@@ -305,8 +349,8 @@ def main(argv=None):
     src.add_argument("--text", help="Direct text snippet to audit (e.g., chat/email draft)")
     src.add_argument("--stdin", action="store_true", help="Read text from stdin")
     p.add_argument("--mode", choices=["auto", "text", "ui"], default="auto")
-    p.add_argument("--profile", choices=["human", "doc"], default="human",
-                   help="human: strict keyboard-native check (chat/email/posts); doc: allows native Word/Excel/PDF typography")
+    p.add_argument("--profile", choices=["human", "chat", "doc"], default="human",
+                   help="human: strict keyboard-native check; chat: strict TG/Slack/DM voice & anti-memo check; doc: allows native Word/Excel/PDF typography")
     p.add_argument("--fix", action="store_true", help="Convert non-keyboard Unicode to keyboard-native chars (in-place for --file, stdout/json for --text/--stdin)")
     p.add_argument("--max-slop", type=int, default=20, help="Maximum allowed slop score (exit 1 if exceeded)")
     p.add_argument("--json", action="store_true")

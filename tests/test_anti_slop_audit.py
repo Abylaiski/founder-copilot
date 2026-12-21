@@ -146,6 +146,27 @@ class AntiSlopAuditTests(unittest.TestCase):
         self.assertEqual(payload["slop_score"], 0)
         self.assertEqual(payload["cleaned_text"], 'Привет - вот "файл"')
 
+    def test_chat_profile_catches_robo_tone_and_memo_structure(self):
+        robo_chat = (
+            "Принял, спасибо! В реестре юристов его не было, добавлю в общую базу.\n"
+            "1. Свежие документы:\n"
+            "- Семей, нужно актуализировать!\n"
+            "2. Требуется обновление:\n"
+            "- Алматы, старое письмо."
+        )
+        res_bad = asa.audit_text(robo_chat, profile="chat")
+        rules = {f["rule"] for f in res_bad["findings"]}
+        self.assertIn("chat_robo_opener", rules)
+        self.assertIn("chat_bureaucratic_filler", rules)
+        self.assertIn("chat_memo_structure", rules)
+        self.assertIn("chat_exclamation_slop", rules)
+        self.assertGreater(res_bad["slop_score"], 35)
+
+        human_chat = "ок, спасибо. передам Малике, она сама напишет Артуру по доступу и скинет по данным"
+        res_ok = asa.audit_text(human_chat, profile="chat")
+        self.assertEqual(res_ok["slop_score"], 0)
+        self.assertEqual(res_ok["grade"], "CLEAN")
+
 
 if __name__ == "__main__":
     unittest.main()
