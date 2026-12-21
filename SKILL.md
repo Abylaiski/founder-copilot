@@ -1,7 +1,7 @@
 ---
 name: founder-copilot
 description: >-
-  Universal executive AI copilot, fractional executive suite, and operating system for founders, CEOs, and engineering leaders across any domain — SaaS, hardware, IoT, field operations, B2B/B2G, and complex regulated environments. Activates top-tier executive meta-thinking: ruthlessly questions assumptions, identifies the primary system bottleneck, enforces extreme ergonomics (one-click invariants, zero-entry UI), optimizes cost and token efficiency, and safeguards regulatory and political integrity. Features tested financial and operational analytics tools (TAM/SAM/SOM with Monte Carlo, cohort retention, segment economics, opportunity scoring, ethical journey auditing, and team registry). Use when needing strategic prioritization, high-conviction decision frameworks, operational triage, or bulletproof problem solving for any project.
+  Zero-dependency fractional C-suite OS for founders, PMs, executives, and investors: deterministic financial/DD calculators, 2nd Brain knowledge graph, RU/EN/Chat/UI Anti-Slop linter, and executive playbooks. Use for strategy, unit economics, prioritization, or high-stakes decisions.
 ---
 
 # Founder Copilot (v6.0)
