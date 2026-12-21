@@ -9,7 +9,7 @@
 [![Release: v6.0.0](https://img.shields.io/badge/Release-v6.0.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases/tag/v6.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-![Founder Copilot v6.0 Reproducible Benchmark and Token Savings](assets/benchmark-demo.svg)
+![Founder Copilot v6.0 Reproducible Benchmark and Token Savings](assets/benchmark-hero.jpg)
 
 ---
 
