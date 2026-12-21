@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="450" viewBox="0 0 880 450" role="img" aria-label="Founder Copilot v6.0 Reproducible Real-Repo Benchmark and Token Savings">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .bar { fill: #161b22; }
+      .border { fill: none; stroke: #30363d; stroke-width: 1.5; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; font-size: 13.5px; }
+      .title { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12.5px; fill: #8b949e; }
+      .cmd { fill: #58a6ff; font-weight: 600; }
+      .dim { fill: #8b949e; }
+      .txt { fill: #e6edf3; }
+      .ok { fill: #3fb950; font-weight: 700; }
+      .accent { fill: #f0b429; font-weight: 700; }
+      .rule { stroke: #21262d; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="448" rx="10" class="bg"/>
+  <path d="M1 11 A10 10 0 0 1 11 1 H869 A10 10 0 0 1 879 11 V38 H1 Z" class="bar"/>
+  <rect x="1" y="1" width="878" height="448" rx="10" class="border"/>
+  <line x1="1" y1="38" x2="879" y2="38" class="rule"/>
+
+  <circle cx="22" cy="20" r="5.5" fill="#ff5f56"/>
+  <circle cx="40" cy="20" r="5.5" fill="#ffbd2e"/>
+  <circle cx="58" cy="20" r="5.5" fill="#27c93f"/>
+  <text x="440" y="24" text-anchor="middle" class="title">founder-copilot v6.0 — real-repo benchmark (zero APIs, Python 3 stdlib)</text>
+
+  <g class="mono">
+    <text x="24" y="68" class="cmd">$ python3 benchmarks/run_benchmark.py</text>
+    <text x="24" y="94" class="txt">Founder Copilot v6.0 Reproducible Benchmark (Real Repo)</text>
+    <text x="24" y="118" class="txt">  1. 2nd Brain (55 real files, 5/5 recall, 141.6ms) <tspan class="ok">[PASS]</tspan>:</text>
+    <text x="24" y="140" class="dim">     - vs smart grep+top-3 read:  <tspan class="txt">7,756 -&gt; 356 tokens</tspan>  <tspan class="ok">(-95.4%)</tspan></text>
+    <text x="24" y="162" class="dim">     - vs grep+read all matches:  <tspan class="txt">13,482 -&gt; 356 tokens</tspan> <tspan class="ok">(-97.4%)</tspan></text>
+    <text x="24" y="184" class="dim">     - vs raw full-repo scan:     <tspan class="txt">129,406 -&gt; 356 tokens</tspan> <tspan class="ok">(-99.7%)</tspan></text>
+    <text x="24" y="208" class="txt">  2. CFO/DD Math Accuracy:  IRR=0.2256 (exact), 9 red flags caught in 0.1ms <tspan class="ok">[PASS]</tspan></text>
+    <text x="24" y="230" class="txt">  3. Anti-Slop (RU/EN/Chat/UI):  6/6 (100.0%) in 1.3ms <tspan class="ok">[PASS]</tspan></text>
+    <text x="24" y="252" class="txt">  4. Core Prompt Footprint: SKILL.md=57 lines (~1506 tok), AGENTS.md=163 lines <tspan class="ok">[PASS]</tspan></text>
+
+    <line x1="24" y1="274" x2="856" y2="274" class="rule"/>
+
+    <text x="24" y="302" class="cmd">$ python3 scripts/savings.py --repo . --model claude-opus</text>
+    <text x="24" y="328" class="dim">  Workspace scanned:       <tspan class="txt">60 code/doc files (528 retrieval turns / month)</tspan></text>
+    <text x="24" y="350" class="dim">  Smart grep+top-3 / turn: <tspan class="txt">8,703 tokens</tspan>  -&gt;  2nd Brain capped: <tspan class="ok">360 tokens (-95.9%)</tspan></text>
+    <text x="24" y="376" class="txt">  Tokens saved / month:    <tspan class="accent">4,405,104 tokens</tspan></text>
+    <text x="24" y="400" class="txt">  API cost saved / month:  <tspan class="ok">$66.08 / month</tspan>  <tspan class="accent">($792.96 / year)</tspan></text>
+    <text x="24" y="428" class="dim">  69/69 unit tests passing · 22 stdlib tools · 0 dependencies · 0 telemetry</text>
+  </g>
+</svg>

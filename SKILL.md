@@ -24,7 +24,7 @@ Universal operating system and fractional C-suite for founders, executives, and 
 
 | Goal | First Step | File or Tool |
 |---|---|---|
-| Agent 2nd Brain (Token Saver) | Query BM25+PageRank graph, `affected`, `path`, `ingest` before scanning | `scripts/memory_graph.py`, `.agent/BRAIN/MAP.md` |
+| Agent 2nd Brain (Token Saver) | Query BM25+PageRank graph, `affected`, `path`, `ingest` + `savings.py` | `scripts/memory_graph.py`, `scripts/savings.py`, `.agent/BRAIN/MAP.md` |
 | Skill & Tool Orchestration | Route to Top-2 non-overlapping skills within budget | `scripts/skill_router.py`, `AGENTS.md` Section 6 |
 | Market Sizing (Monte Carlo) | Model factors & P10/P50/P90 bands | `scripts/market_size.py`, `assets/market-model-example.json` |
 | Cohort Retention & Payback | Transaction-level retention & payback | `scripts/cohort_analysis.py`, `assets/transactions-example.csv` |
@@ -45,7 +45,7 @@ Universal operating system and fractional C-suite for founders, executives, and 
 ## Core Rules (Full Constitution in `AGENTS.md`)
 
 1. **Read `AGENTS.md` before Tier 1/2 work** — load Project Passport (Section 0) and query `.agent/BRAIN/graph.json` (`scripts/memory_graph.py`) before scanning files.
-2. **Calculate via `scripts/`** (21 stdlib-only tools; run `python3 -m unittest discover -s tests -v` to verify). Never use LLM mental math for finance, cohorts, or RICE.
+2. **Calculate via `scripts/`** (22 stdlib-only tools; run `python3 -m unittest discover -s tests -v` to verify). Never use LLM mental math for finance, cohorts, or RICE.
 3. **Progressive Disclosure & Offloading:** Never read `references/arsenal.md` end-to-end; load at most 1 playbook per phase; offload `>3`-file reads or broad searches to subagents with `<= 300`-word return contracts.
 4. **Pre-Ship Gates:** Pass Reality & Friction Gate, Audit-Before-Mutate, Pre-Send Communication Gate (`AGENTS.md` Section 7), and `anti_slop_audit.py` / `skill_eval.py` before delivering major artifacts. Write back 1-3 nodes to 2nd Brain and clean scratch files via `scripts/scratch_cleanup.py`.
 5. **Hard Stops (`AGENTS.md` Section 5):** Zero deception/dark patterns, statutory compliance, privacy/consent, human sign-off on irreversible actions, and hardware/storage safety.
@@ -54,4 +54,4 @@ Universal operating system and fractional C-suite for founders, executives, and 
 
 - `AGENTS.md` — Constitution 6.0: Passport, Autonomous Skill Lifecycle, 7-Step Anti-Bloat Ladder, Scope Modes, C-Suite (A-I), Profit Doctrine, Hard Stops, Context/2nd Brain Orchestration, Cognitive Integrity & Pre-Send Gates, Anti-Slop (RU/EN/Chat/UI).
 - `references/` — Playbooks (`c-suite`, `research`, `profit`, `companion`, `political-strategy`, `power-scale`) and `arsenal.md` (E001-E326 catalog).
-- `scripts/` — 21 stdlib-only Python tools · `tests/` — 67 unit tests · `skills/` — 5 focused entry workflows · `benchmarks/` — reproducible stdlib suite · `assets/` — templates, hooks, and example datasets · `CHANGELOG.md` — release history.
+- `scripts/` — 22 stdlib-only Python tools · `tests/` — 69 unit tests · `skills/` — 5 focused entry workflows · `benchmarks/` — reproducible stdlib suite · `assets/` — templates, hooks, and example datasets · `CHANGELOG.md` — release history.
