@@ -30,39 +30,82 @@ def est_tokens(text):
 
 
 def bench_2nd_brain():
-    """Compare raw scan of 40 project markdown docs vs 2nd Brain targeted query."""
+    """Benchmark 2nd Brain on the REAL repository (no synthetic filler) against TWO baselines:
+    1. Realistic `grep + read` agent (opens every file matching query keywords).
+    2. Worst-case `raw scan` (reads all .py/.md files in the repo).
+    """
     t0 = time.perf_counter()
-    with tempfile.TemporaryDirectory() as tmp:
-        raw_total_chars = 0
-        for i in range(40):
-            topic = "pricing" if i in (3, 17) else f"module_{i}"
-            body = (
-                f"# Spec {i}: {topic}\n\n"
-                f"## Overview\nDetailed operational specification for {topic}. "
-                + ("Background context, logs, and historical notes. " * 28)
-                + "\n"
-            )
-            fp = os.path.join(tmp, f"doc_{i:02d}.md")
-            with open(fp, "w", encoding="utf-8") as fh:
-                fh.write(body)
-            raw_total_chars += len(body)
+    skip_dirs = {".git", ".agent", "__pycache__", "node_modules", ".venv", "venv", "benchmarks"}
+    repo_files = []
+    for root, dirs, fnames in os.walk(ROOT):
+        dirs[:] = sorted(d for d in dirs if d not in skip_dirs and not d.startswith("."))
+        for fn in sorted(fnames):
+            if fn.endswith((".py", ".md")):
+                repo_files.append(os.path.join(root, fn))
 
-        data = {"version": 2, "nodes": {}, "edges": []}
-        mg.ingest_path(data, tmp, today="2026-12-21")
-        res = mg.query_subgraph(data, "pricing", hops=1, limit=5)
+    raw_total_chars = 0
+    contents = {}
+    for fp in repo_files:
+        with open(fp, encoding="utf-8", errors="ignore") as fh:
+            txt = fh.read()
+        contents[fp] = txt
+        raw_total_chars += len(txt)
+
+    # Query across 5 realistic engineering/business topics on the REAL repo
+    queries = [
+        ("burn_rate", "burn_rate_calculator.py"),
+        ("anti_slop", "anti_slop_audit.py"),
+        ("affected_subgraph", "memory_graph.py"),
+        ("term_sheet", "term_sheet_analyzer.py"),
+        ("tam sam", "market_size.py"),
+    ]
+    data = {"version": 2, "nodes": {}, "edges": []}
+    mg.ingest_path(data, ROOT, today="2026-12-21", max_files=200)
+
+    grep_all_chars = 0
+    grep_top3_chars = 0
+    graph_chars_sum = 0
+    hits = 0
+    for q, expected_basename in queries:
+        q_low = q.lower()
+        # Realistic grep agent: finds all files containing query terms, ranked by hit count
+        scored_files = []
+        for fp, txt in contents.items():
+            cnt = txt.lower().count(q_low)
+            if cnt > 0:
+                scored_files.append((cnt, fp))
+        scored_files.sort(key=lambda x: -x[0])
+        grep_all_chars += sum(len(contents[fp]) for _, fp in scored_files)
+        grep_top3_chars += sum(len(contents[fp]) for _, fp in scored_files[:3])
+
+        res = mg.query_subgraph(data, q, hops=1, limit=5)
         out_md = mg.truncate_budget(mg.render_query_md(res), 1800)
-        elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+        graph_chars_sum += len(out_md)
+        if any(expected_basename in (n.get("source", "") + n.get("title", "")) for n in res["nodes"]):
+            hits += 1
 
+    elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+    n_q = len(queries)
     raw_tokens = est_tokens("x" * raw_total_chars)
-    graph_tokens = est_tokens(out_md)
-    reduction_pct = round((1.0 - graph_tokens / raw_tokens) * 100.0, 1)
+    avg_grep_all_tokens = est_tokens("x" * (grep_all_chars // n_q))
+    avg_grep_top3_tokens = est_tokens("x" * (grep_top3_chars // n_q))
+    avg_graph_tokens = est_tokens("x" * (graph_chars_sum // n_q))
+    vs_raw_pct = round((1.0 - avg_graph_tokens / raw_tokens) * 100.0, 1)
+    vs_grep_all_pct = round((1.0 - avg_graph_tokens / avg_grep_all_tokens) * 100.0, 1) if avg_grep_all_tokens else 0.0
+    vs_grep_top3_pct = round((1.0 - avg_graph_tokens / avg_grep_top3_tokens) * 100.0, 1) if avg_grep_top3_tokens else 0.0
     return {
-        "files": 40,
+        "repo_files": len(repo_files),
+        "queries_tested": n_q,
+        "recall_hits": hits,
         "raw_scan_tokens": raw_tokens,
-        "graph_query_tokens": graph_tokens,
-        "token_reduction_pct": reduction_pct,
+        "grep_all_tokens": avg_grep_all_tokens,
+        "grep_top3_tokens": avg_grep_top3_tokens,
+        "graph_query_tokens": avg_graph_tokens,
+        "reduction_vs_grep_top3_pct": vs_grep_top3_pct,
+        "reduction_vs_grep_all_pct": vs_grep_all_pct,
+        "reduction_vs_raw_pct": vs_raw_pct,
         "elapsed_ms": elapsed_ms,
-        "passed": reduction_pct >= 90.0 and len(res["nodes"]) >= 2,
+        "passed": hits == n_q and vs_grep_top3_pct >= 70.0 and vs_raw_pct >= 90.0,
     }
 
 
@@ -166,8 +209,11 @@ def main(argv=None):
         m = results["cfo_dd_math"]
         s = results["anti_slop"]
         f = results["core_footprint"]
-        print("Founder Copilot v6.0 Reproducible Benchmark")
-        print(f"  1. 2nd Brain (40 docs):   {b['raw_scan_tokens']} -> {b['graph_query_tokens']} tokens (-{b['token_reduction_pct']}%) in {b['elapsed_ms']}ms [{'PASS' if b['passed'] else 'FAIL'}]")
+        print("Founder Copilot v6.0 Reproducible Benchmark (Real Repo)")
+        print(f"  1. 2nd Brain ({b['repo_files']} real files, {b['recall_hits']}/{b['queries_tested']} recall, {b['elapsed_ms']}ms) [{'PASS' if b['passed'] else 'FAIL'}]:")
+        print(f"     - vs smart grep+top-3 read: {b['grep_top3_tokens']} -> {b['graph_query_tokens']} tokens (-{b['reduction_vs_grep_top3_pct']}%)")
+        print(f"     - vs grep+read all matches: {b['grep_all_tokens']} -> {b['graph_query_tokens']} tokens (-{b['reduction_vs_grep_all_pct']}%)")
+        print(f"     - vs raw full-repo scan:    {b['raw_scan_tokens']} -> {b['graph_query_tokens']} tokens (-{b['reduction_vs_raw_pct']}%)")
         print(f"  2. CFO/DD Math Accuracy:  IRR={m['irr_computed']} (expected {m['irr_expected']}), {m['red_flags_caught']} red flags caught in {m['elapsed_ms']}ms [{'PASS' if m['passed'] else 'FAIL'}]")
         print(f"  3. Anti-Slop (RU/EN/UI):  {s['correct']}/{s['cases']} ({s['accuracy_pct']}%) in {s['elapsed_ms']}ms [{'PASS' if s['passed'] else 'FAIL'}]")
         print(f"  4. Core Prompt Footprint: SKILL.md={f['skill_md_lines']} lines (~{f['skill_md_tokens_est']} tok), AGENTS.md={f['agents_md_lines']} lines (~{f['agents_md_tokens_est']} tok) [{'PASS' if f['passed'] else 'FAIL'}]")

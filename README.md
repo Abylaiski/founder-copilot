@@ -14,14 +14,18 @@ Works out of the box with Claude Code, Cursor, Codex, Antigravity, and any `skil
 
 ## Reproducible Benchmark (`benchmarks/run_benchmark.py`)
 
-Run locally in `< 2 seconds` with zero API keys or external packages (`python3 benchmarks/run_benchmark.py`):
+Run locally on this **real repository (53 files, overlapping vocabulary, zero synthetic filler)** in `< 0.5 seconds` with zero API keys (`python3 benchmarks/run_benchmark.py`):
 
 | Dimension | Measured Result | Why It Matters |
 |---|---|---|
-| **2nd Brain Token Savings** (40-file workspace) | **-99.1% tokens** (`14,281 -> 132`) | Retrieves only BM25 + PageRank subgraph instead of dumping full repo |
+| **2nd Brain vs Smart `grep + top-3 files`** (5 real queries, 5/5 recall) | **-95.4% tokens** (`7,755 -> 356`) | Realistic comparison against modern grep-equipped agents (no strawman) |
+| **2nd Brain vs `grep + read all matches`** | **-97.4% tokens** (`13,566 -> 356`) | Avoids dumping every file mentioning a shared keyword |
+| **2nd Brain vs Raw Full-Repo Scan** (53 files) | **-99.7% tokens** (`127,427 -> 356`) | Worst-case ceiling comparison |
 | **Deterministic CFO / DD Math** | **100% accuracy** (Newton-Raphson IRR + 9 Red Flags) | Zero LLM arithmetic hallucinations on TAM, cohorts, runway, or IRR |
 | **Anti-Slop Precision** (RU / EN / Work Chat / UI) | **6/6 (100%)** labeled fixtures | Catches em-dashes, robo chat openers, memo-in-chat, and UI gradient slop |
 | **Core Prompt Footprint** | `SKILL.md`: **57 lines** · `AGENTS.md`: **163 lines** | 3-Tier Router prevents 7-11x token bloat on simple tasks |
+
+> Note: 2nd Brain savings come from **pre-context deterministic budgeting** (`--max-chars 1800` after local BM25 + PageRank retrieval) so the model receives exact file pointers + 1-line summaries before deciding which 1 file to open.
 
 ---
 

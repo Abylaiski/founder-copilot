@@ -831,12 +831,20 @@ def ingest_path(data, target_path, today=None, max_files=200):
             py_modules[mod_name] = nid
             try:
                 tree = ast.parse(content)
-                doc = (ast.get_docstring(tree) or "").splitlines()[0].strip() if ast.get_docstring(tree) else ""
+                raw_doc = ast.get_docstring(tree) or ""
+                doc_lines = [ln.strip() for ln in raw_doc.splitlines() if ln.strip()][:2]
+                doc = " ".join(doc_lines)
                 defs = [
                     n.name for n in tree.body
                     if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and not n.name.startswith("_")
                 ]
-                summary = doc or (f"Defines: {', '.join(defs[:6])}" if defs else f"Python module {rel}")
+                if doc and defs:
+                    summary = f"{doc} | Exports: {', '.join(defs[:8])}"
+                elif defs:
+                    summary = f"Defines: {', '.join(defs[:8])}"
+                else:
+                    summary = doc or f"Python module {rel}"
+                py_tags = ["code", "python"] + [d.lower() for d in defs[:40]]
                 for node in ast.walk(tree):
                     if isinstance(node, ast.Import):
                         for alias in node.names:
@@ -845,7 +853,8 @@ def ingest_path(data, target_path, today=None, max_files=200):
                         pending_edges.append((nid, node.module.split(".")[0], "depends_on", "from-import"))
             except SyntaxError:
                 summary = f"Python file {rel}"
-            upsert_node(data, nid, "file", rel, summary[:180], source=fp, tags=["code", "python"], today=today)
+                py_tags = ["code", "python"]
+            upsert_node(data, nid, "file", rel, summary[:220], source=fp, tags=py_tags, today=today)
             added_nodes += 1
         elif fp.endswith(".md"):
             md_paths[rel.lower()] = nid
