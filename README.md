@@ -1,25 +1,39 @@
-# Founder Copilot (v5.11)
+# Founder Copilot (v6.0)
 
 [![GitHub Stars](https://img.shields.io/github/stars/Abylaiski/founder-copilot?style=social)](https://github.com/Abylaiski/founder-copilot/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20(Python%20stdlib)-brightgreen.svg)]()
-[![Tests: 63 passing](https://img.shields.io/badge/Tests-63%20passing-brightgreen.svg)]()
+[![Tests: 67 passing](https://img.shields.io/badge/Tests-67%20passing-brightgreen.svg)]()
 [![Skills.sh Compatible](https://img.shields.io/badge/Skills.sh-compatible-success.svg)](https://www.skills.sh/abylaiski/founder-copilot/founder-copilot)
-[![Release: v5.11.0](https://img.shields.io/badge/Release-v5.11.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases/tag/v5.11.0)
+[![Release: v6.0.0](https://img.shields.io/badge/Release-v6.0.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases/tag/v6.0.0)
 
-**A zero-dependency executive operating system and agent skill (`SKILL.md`) for founders, executives, and engineers.**  
-Works out of the box with Claude Code, Cursor, Codex, Antigravity, and any `skills.sh`-compatible agent across any industry or regulatory environment.
+**Zero-dependency Fractional C-Suite OS and Agent 2nd Brain (`SKILL.md` + 21 Python stdlib tools).**  
+Works out of the box with Claude Code, Cursor, Codex, Antigravity, and any `skills.sh`-compatible agent across SaaS, hardware, IoT, B2B/B2G, and regulated industries.
 
 ---
 
-## Why `founder-copilot`?
+## Reproducible Benchmark (`benchmarks/run_benchmark.py`)
 
-| Generic AI Prompting | `founder-copilot` (v5.10) |
-|---|---|
-| Re-reads 40 files every turn and blows up context limits | **Agent 2nd Brain (`memory_graph.py`)**: BM25 + Personalized PageRank knowledge graph with SHA-256 source-file staleness detection |
-| Hallucinates TAM/SAM/SOM, burn rate, and RICE scores in prose | **20 deterministic Python stdlib scripts**: Monte Carlo market sizing, cohort retention, cap table dilution, term sheet audit, tech debt ROI |
-| Produces sycophantic, generic LLM prose and cookie-cutter UI | **Deterministic Anti-Slop (`anti_slop_audit.py`) & Eval (`skill_eval.py`)**: catches RU/EN AI cliches, low burstiness, non-keyboard Unicode, and UI slop |
-| Loads 50+ conflicting global skills into every chat | **2-Stage Skill Router (`skill_router.py`)**: BM25 routing with collision suppression, token budgets, and project-scoped `npx skills` lifecycle |
+Run locally in `< 2 seconds` with zero API keys or external packages (`python3 benchmarks/run_benchmark.py`):
+
+| Dimension | Measured Result | Why It Matters |
+|---|---|---|
+| **2nd Brain Token Savings** (40-file workspace) | **-99.1% tokens** (`14,281 -> 132`) | Retrieves only BM25 + PageRank subgraph instead of dumping full repo |
+| **Deterministic CFO / DD Math** | **100% accuracy** (Newton-Raphson IRR + 9 Red Flags) | Zero LLM arithmetic hallucinations on TAM, cohorts, runway, or IRR |
+| **Anti-Slop Precision** (RU / EN / Work Chat / UI) | **6/6 (100%)** labeled fixtures | Catches em-dashes, robo chat openers, memo-in-chat, and UI gradient slop |
+| **Core Prompt Footprint** | `SKILL.md`: **57 lines** · `AGENTS.md`: **163 lines** | 3-Tier Router prevents 7-11x token bloat on simple tasks |
+
+---
+
+## How `founder-copilot` Compares
+
+| Capability | `founder-copilot` (v6.0) | `gstack` | `ponytail` | `graphify` | `ECC` / mega-packs |
+|---|---|---|---|---|---|
+| **Fractional C-Suite & Unit Economics** | **21 stdlib calculators** (CFO/CLO/CTO/DD) | Review prompts only | Coding only | Code graph only | Prompt packs / Node deps |
+| **Zero External Dependencies** | **100% Python stdlib** (0 telemetry) | Bun + Node.js | Node + Band hooks | `tree-sitter` + `uvx` | Heavy `node_modules` |
+| **2nd Brain Knowledge Graph** | **Decisions + Code AST + SHA-256 + `affected`** | None | None | Code AST + PDF | Session hooks |
+| **Anti-Slop (RU / EN / Chat / UI)** | **Deterministic linter + `--fix`** | None | Code brevity only | None | None |
+| **Fast-Path Overhead Guard** | **3-Tier Router + 7-Step Decision Ladder** | Heavy (7-11x on simple tasks) | Strong | Graph-guided | High context load |
 
 ---
 
@@ -31,41 +45,54 @@ Install via `skills.sh` CLI:
 npx skills add Abylaiski/founder-copilot -y
 ```
 
+Or install individual focused entry skills (`skills/`):
+
+```bash
+npx skills add Abylaiski/founder-copilot@fc-ceo-review -y
+npx skills add Abylaiski/founder-copilot@fc-unit-econ -y
+npx skills add Abylaiski/founder-copilot@fc-anti-slop -y
+npx skills add Abylaiski/founder-copilot@fc-brain -y
+npx skills add Abylaiski/founder-copilot@fc-investor-dd -y
+```
+
 Or clone directly into your global orchestrator skills folder:
 
 ```bash
 git clone https://github.com/Abylaiski/founder-copilot.git ~/.agents/skills/founder-copilot
 ```
 
-No `pip install`. No API keys. No vendor lock-in. Runs on pure Python 3 standard library.
+Claude Code Marketplace manifest included at `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. No `pip install`. No API keys. No telemetry.
 
 ---
 
 ## Try It Right Away (CLI Examples)
 
 ```bash
-# 1. Query your project's 2nd Brain before scanning files
-python3 scripts/memory_graph.py query --q "pricing sla" --hops 2
+# 1. Ingest a repo (Python AST + Markdown) and query your 2nd Brain with a strict char budget
+python3 scripts/memory_graph.py ingest --path .
+python3 scripts/memory_graph.py helicopter --max-chars 1800
+python3 scripts/memory_graph.py affected --node pricing-v2 --hops 3
 
 # 2. Run Monte Carlo TAM/SAM/SOM with P10/P50/P90 confidence bands
 python3 scripts/market_size.py --config assets/market-model-example.json
 
-# 3. Audit any memo, post, or frontend file for AI slop (and auto-clean non-keyboard Unicode)
-python3 scripts/anti_slop_audit.py --file draft.md --fix
+# 3. Audit & auto-clean a Telegram/Slack DM draft before sending
+python3 scripts/anti_slop_audit.py --text "Привет — вот «файл»" --profile chat --fix --json
 
-# 4. Route a task to Top-2 non-overlapping skills within a strict token budget
-python3 scripts/skill_router.py index --skills-dir ~/.agents/skills
-python3 scripts/skill_router.py route --q "unit economics cohorts" --top 2
+# 4. Run reproducible local benchmarks & self-audit
+python3 benchmarks/run_benchmark.py
+python3 scripts/gap_audit.py --root .
 ```
 
 ---
 
 ## Core Architecture
 
-- **3-Tier Execution Router:** Tier 0 fast-path (`<= 2 turns`), Tier 1 decision (`3-8 turns`), Tier 2 strategic workflow - zero heavy ceremony on simple questions.
+- **3-Tier Execution Router + 7-Step Anti-Bloat Ladder:** Tier 0 fast-path (`<= 2 turns`), Tier 1 decision (`3-8 turns`), Tier 2 strategic workflow with explicit **Scope Modes** (`EXPAND` / `SELECTIVE` / `HOLD` / `REDUCE`) and a 2-line **Skip Receipt**.
 - **Fractional C-Suite (Departments A-I):** 68 executive and specialist roles mapped to local skills via `scripts/build_team_registry.py`.
-- **Cognitive Integrity & Backbone (`AGENTS.md`):** Reality & Friction Gate, Burden-of-Proof (`E320`), Anti-Sycophancy, Pre-Send Communication Gate, Audit-Before-Mutate, and Hard Ethical/Hardware Stops.
-- **Playbooks (`references/`):** Fractional C-Suite, Research, Profit & Asset-Light Growth, Solo Founder Companion, Political Strategy & Anti-Sabotage, plus 326 methodologies in `arsenal.md` (loaded lazily via routers).
+- **Cognitive Integrity & Backbone (`AGENTS.md`):** Reality & Friction Gate, Burden-of-Proof (`E320`), Anti-Sycophancy, Pre-Send Communication Gate (with Work Chat/DM voice mirroring), Audit-Before-Mutate, and Hard Ethical/Hardware Stops.
+- **Valid Lifecycle Hooks (`assets/hooks-example.json`):** Ready-to-wire `SessionStart` (`startup|resume|clear|compact`), `SubagentStart`, `PreToolUse` 2nd Brain hint, and `Stop` scratchpad cleanup.
+- **Playbooks (`references/`):** Fractional C-Suite, Research, Profit & Asset-Light Growth, Solo Founder Companion, Political Strategy & Executive Soft Skills, Power/Investor DD & Large-Org Control, plus 326 methodologies in `arsenal.md` (loaded lazily via routers).
 
 ---
 
@@ -73,9 +100,9 @@ python3 scripts/skill_router.py route --q "unit economics cohorts" --top 2
 
 | Script | Purpose | Command |
 |---|---|---|
-| `memory_graph.py` | Agent 2nd Brain: BM25 + PageRank honeycomb graph & SHA-256 staleness guard | `python3 scripts/memory_graph.py query --q "<topic>"` |
+| `memory_graph.py` | Agent 2nd Brain v3: BM25 + PageRank, God Nodes, edge provenance, `affected`, `path`, stdlib `ingest`, SHA-256 staleness | `python3 scripts/memory_graph.py helicopter` |
 | `skill_router.py` | 2-stage BM25 skill & tool orchestrator with collision guard & token budget | `python3 scripts/skill_router.py route --q "<task>"` |
-| `anti_slop_audit.py` | Anti-Slop linter for RU/EN prose (burstiness, cliches, keyboard Unicode `--fix`) & UI | `python3 scripts/anti_slop_audit.py --file <path>` |
+| `anti_slop_audit.py` | Anti-Slop linter for RU/EN prose, Work Chat/DM (`--profile chat --fix`), office docs (`--profile doc`), and UI | `python3 scripts/anti_slop_audit.py --file <path>` |
 | `skill_eval.py` | Closed-loop Cognitive Integrity evaluator (0-100 score for strategic docs) | `python3 scripts/skill_eval.py --doc <memo.md>` |
 | `market_size.py` | TAM/SAM/SOM Monte Carlo model with sensitivity & capacity caps | `python3 scripts/market_size.py --config <model.json>` |
 | `cohort_analysis.py` | Transaction-level logo & net revenue retention, payback period | `python3 scripts/cohort_analysis.py --input <tx.csv>` |
@@ -92,7 +119,7 @@ python3 scripts/skill_router.py route --q "unit economics cohorts" --top 2
 | `decision_log.py` | Immutable CSV decision log with review triggers | `python3 scripts/decision_log.py add ...` |
 | `ledger.py` | Source-of-truth claim & metrics registry with freshness checks | `python3 scripts/ledger.py check` |
 | `weekly_review.py` | One-page weekly executive review from decisions & ledger | `python3 scripts/weekly_review.py` |
-| `gap_audit.py` | Skill integrity self-audit verifying paths, versions, and E-codes | `python3 scripts/gap_audit.py --root .` |
+| `gap_audit.py` | Skill integrity self-audit verifying paths, versions, script counts, and E-codes | `python3 scripts/gap_audit.py --root .` |
 | `scratch_cleanup.py` | Safe temporary scratchpad cleanup utility | `python3 scripts/scratch_cleanup.py --root <dir> --apply` |
 
 ---
@@ -101,7 +128,7 @@ python3 scripts/skill_router.py route --q "unit economics cohorts" --top 2
 
 `founder-copilot` stays cross-platform and zero-dependency by design. For OS-specific execution, pair it with optional standalone MCP plugins:
 
-* **[windows-desktop-mcp](https://github.com/Abylaiski/windows-desktop-mcp)** - Local Windows desktop control MCP server & plugin (cached UIA, `Windows.Media.Ocr`, scan-code `SendInput`, `USER_CONTROL` abort, and click-through border overlay).
+* **[wdesk](https://github.com/Abylaiski/wdesk)** - Local Windows desktop control MCP server & CLI (cached UIA, `Windows.Media.Ocr`, scan-code `SendInput`, `USER_CONTROL` abort, and click-through border overlay).
 
 ---
 
@@ -110,9 +137,10 @@ python3 scripts/skill_router.py route --q "unit economics cohorts" --top 2
 ```bash
 python3 -m unittest discover -s tests -v
 python3 scripts/gap_audit.py --root .
+python3 benchmarks/run_benchmark.py
 ```
 
-All 63 unit tests run in ~2.5 seconds with zero external dependencies.
+All 67 unit tests run in ~3 seconds with zero external dependencies.
 
 ---
 

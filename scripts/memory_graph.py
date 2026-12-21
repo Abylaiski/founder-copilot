@@ -18,6 +18,7 @@ Commands:
   memory_graph.py stats
 """
 import argparse
+import ast
 import hashlib
 import json
 import math
@@ -39,6 +40,7 @@ RELATIONS = {
     "contradicts", "supersedes", "located_in", "informs",
     "interacted_with", "must_interact_with",
 }
+PROVENANCE_LEVELS = {"verified", "inferred", "ambiguous"}
 
 
 def slugify(text):
@@ -203,9 +205,12 @@ def upsert_node(data, node_id, ntype, title, summary, source="", tags=None, weig
     return node
 
 
-def upsert_edge(data, src, dst, rel, note="", today=None):
+def upsert_edge(data, src, dst, rel, note="", provenance="verified", confidence=1.0, today=None):
     if rel not in RELATIONS:
         raise SystemExit(f"Error: --rel must be one of {sorted(RELATIONS)}, got: {rel!r}")
+    if provenance not in PROVENANCE_LEVELS:
+        raise SystemExit(f"Error: --provenance must be one of {sorted(PROVENANCE_LEVELS)}, got: {provenance!r}")
+    conf = round(max(0.0, min(1.0, float(confidence))), 3)
     src_id, dst_id = slugify(src), slugify(dst)
     if src_id not in data["nodes"]:
         raise SystemExit(f"Error: source node not found: {src_id!r}")
@@ -218,9 +223,19 @@ def upsert_edge(data, src, dst, rel, note="", today=None):
         if e["src"] == src_id and e["dst"] == dst_id and e["rel"] == rel:
             if note:
                 e["note"] = note
+            e["provenance"] = provenance
+            e["confidence"] = conf
             e["updated_at"] = now
             return e
-    edge = {"src": src_id, "dst": dst_id, "rel": rel, "note": note or "", "updated_at": now}
+    edge = {
+        "src": src_id,
+        "dst": dst_id,
+        "rel": rel,
+        "note": note or "",
+        "provenance": provenance,
+        "confidence": conf,
+        "updated_at": now,
+    }
     data["edges"].append(edge)
     return edge
 
@@ -451,10 +466,11 @@ def build_helicopter_view(data, overlap_threshold=0.25):
                 })
     overlaps.sort(key=lambda x: (-x["score"], x["a"], x["b"]))
 
-    # Blockers, contradictions, stakeholder interactions, and active risks/constraints
+    # Blockers, contradictions, stakeholder interactions, ambiguous links, and active risks/constraints
     blockers = []
     interacted = []
     must_interact = []
+    ambiguous_links = []
     for e in data["edges"]:
         if e["src"] in active_ids and e["dst"] in active_ids:
             note_s = f" ({e['note']})" if e.get("note") else ""
@@ -464,6 +480,10 @@ def build_helicopter_view(data, overlap_threshold=0.25):
                 interacted.append(f"{e['src']} <-> {e['dst']}{note_s}")
             elif e["rel"] == "must_interact_with":
                 must_interact.append(f"{e['src']} -> {e['dst']}{note_s}")
+            prov = e.get("provenance", "verified")
+            conf = float(e.get("confidence", 1.0))
+            if prov == "ambiguous" or conf < 0.6:
+                ambiguous_links.append(f"{e['src']} --{e['rel']}--> {e['dst']} [{prov}, conf={conf:.2f}]{note_s}")
     risks = sorted([n for n in active_nodes if n["type"] in ("risk", "constraint")], key=lambda n: (-centrality(n), n["id"]))[:5]
     stale = [n["id"] for n in active_nodes if check_source_freshness(n) in ("stale", "missing")]
 
@@ -475,6 +495,7 @@ def build_helicopter_view(data, overlap_threshold=0.25):
         "must_interact": must_interact[:8],
         "interacted": interacted[:8],
         "blockers": blockers[:5],
+        "ambiguous_links": ambiguous_links[:6],
         "risks": [{"id": n["id"], "type": n["type"], "summary": n["summary"]} for n in risks],
         "stale_nodes": sorted(stale),
     }
@@ -505,11 +526,15 @@ def render_helicopter_md(hv):
         lines.append("## Active Goals")
         for g in hv["goals"]:
             lines.append(f"- `{g['id']}`: {g['title']} - {g['summary']}")
-    elif hv["top_hubs"]:
-        lines.append("## Top Hubs")
+    if hv["top_hubs"]:
+        lines.append("## Top Hubs (God Nodes)")
         for h in hv["top_hubs"]:
             src = f" ({h['source']})" if h.get("source") else ""
             lines.append(f"- [{h['type']}] `{h['id']}`: {h['summary']}{src}")
+    if hv.get("ambiguous_links"):
+        lines.append("## Ambiguous Links (Verify)")
+        for al in hv["ambiguous_links"]:
+            lines.append(f"- [AMBIGUOUS] {al}")
     if hv["stale_nodes"]:
         lines.append(f"## [STALE] Re-read before citing: `{', '.join(hv['stale_nodes'])}`")
     return "\n".join(lines)
@@ -594,7 +619,16 @@ def render_map_md(data, include_mermaid=False, max_per_type=12):
         lines.append("")
         lines.append("## Key Links")
         for e in active_edges[:40]:
-            lines.append(f"- `{e['src']}` --{e['rel']}--> `{e['dst']}`")
+            prov = e.get("provenance", "verified")
+            ptag = f" [{prov}]" if prov != "verified" else ""
+            lines.append(f"- `{e['src']}` --{e['rel']}--> `{e['dst']}`{ptag}")
+
+    ambig = [e for e in active_edges if e.get("provenance") == "ambiguous" or float(e.get("confidence", 1.0)) < 0.6]
+    if ambig:
+        lines.append("")
+        lines.append("## Ambiguous Links (Verify)")
+        for e in ambig[:15]:
+            lines.append(f"- `{e['src']}` --{e['rel']}--> `{e['dst']}` ({e.get('provenance', 'ambiguous')}, conf={float(e.get('confidence', 1.0)):.2f})")
 
     if include_mermaid and hubs:
         hub_ids = {h["id"] for h in hubs}
@@ -657,11 +691,201 @@ def cmd_add_node(a):
         print(f"WARN: possible duplicate of '{oid}' ({otitle!r}, similarity={sim}) — consider merging/linking.")
 
 
+def resolve_node_id(data, raw_query):
+    """Resolve exact or unambiguous partial node ID.
+
+    Returns (node_id, candidates):
+      - exact or single partial match -> (nid, [])
+      - multiple partial matches -> (None, sorted_candidates)  [exit code 3]
+      - no match -> (None, [])                                 [exit code 4]
+    """
+    active = {nid for nid, n in data["nodes"].items() if n.get("status", "active") == "active"}
+    slug = slugify(raw_query)
+    if slug in active:
+        return slug, []
+    q_low = (raw_query or "").strip().lower()
+    if q_low in active:
+        return q_low, []
+    matches = sorted(
+        nid for nid in active
+        if slug in nid or (q_low and q_low in data["nodes"][nid].get("title", "").lower())
+    )
+    if len(matches) == 1:
+        return matches[0], []
+    return None, matches
+
+
+def affected_subgraph(data, node_id, max_hops=3):
+    """Reverse impact analysis: find all downstream nodes impacted if `node_id` changes."""
+    active_ids = {nid for nid, n in data["nodes"].items() if n.get("status", "active") == "active"}
+    if node_id not in active_ids:
+        return {"root": node_id, "affected": [], "edges": []}
+    # If A depends_on B, changing B affects A. If B blocks/informs/supersedes/contradicts A, changing B affects A.
+    impact_adj = defaultdict(list)
+    for e in data["edges"]:
+        s, d, r = e["src"], e["dst"], e["rel"]
+        if s not in active_ids or d not in active_ids:
+            continue
+        if r in ("depends_on", "located_in"):
+            impact_adj[d].append((s, e))
+        elif r in ("blocks", "informs", "contradicts", "supersedes", "owns"):
+            impact_adj[s].append((d, e))
+        else:
+            impact_adj[s].append((d, e))
+            impact_adj[d].append((s, e))
+
+    visited = {node_id: 0}
+    used_edges = []
+    q = deque([(node_id, 0)])
+    while q:
+        cur, dist = q.popleft()
+        if dist >= max_hops:
+            continue
+        for nxt, edge in impact_adj.get(cur, []):
+            used_edges.append(edge)
+            if nxt not in visited:
+                visited[nxt] = dist + 1
+                q.append((nxt, dist + 1))
+
+    affected = []
+    for nid, hop in sorted(visited.items(), key=lambda x: (x[1], x[0])):
+        if nid == node_id:
+            continue
+        n = data["nodes"][nid]
+        affected.append({
+            "id": nid,
+            "type": n["type"],
+            "title": n["title"],
+            "summary": n["summary"],
+            "hop": hop,
+            "source": n.get("source", ""),
+        })
+    seen_e = set()
+    uniq_edges = []
+    for e in used_edges:
+        k = (e["src"], e["dst"], e["rel"])
+        if k not in seen_e:
+            seen_e.add(k)
+            uniq_edges.append(e)
+    return {"root": node_id, "affected": affected, "edges": uniq_edges}
+
+
+def shortest_path(data, src_id, dst_id):
+    """Find shortest path between two active nodes using BFS."""
+    adj, active_ids = build_adjacency(data)
+    if src_id not in active_ids or dst_id not in active_ids:
+        return None
+    if src_id == dst_id:
+        return {"nodes": [src_id], "steps": []}
+    q = deque([(src_id, [src_id], [])])
+    visited = {src_id}
+    while q:
+        cur, path_nodes, path_steps = q.popleft()
+        for nb, rel, direction, note in adj.get(cur, []):
+            if nb in visited:
+                continue
+            step = {"from": cur, "to": nb, "rel": rel, "direction": direction, "note": note}
+            if nb == dst_id:
+                return {"nodes": path_nodes + [nb], "steps": path_steps + [step]}
+            visited.add(nb)
+            q.append((nb, path_nodes + [nb], path_steps + [step]))
+    return None
+
+
+def ingest_path(data, target_path, today=None, max_files=200):
+    """Zero-dependency stdlib ingest of Python (.py via ast) and Markdown (.md) files."""
+    files = []
+    if os.path.isfile(target_path):
+        files = [target_path]
+    elif os.path.isdir(target_path):
+        skip_dirs = {".git", ".agent", "__pycache__", "node_modules", ".venv", "venv", "dist", "build"}
+        for root, dirs, fnames in os.walk(target_path):
+            dirs[:] = sorted(d for d in dirs if d not in skip_dirs and not d.startswith("."))
+            for fn in sorted(fnames):
+                if fn.endswith((".py", ".md")):
+                    files.append(os.path.join(root, fn))
+                    if len(files) >= max_files:
+                        break
+            if len(files) >= max_files:
+                break
+    else:
+        raise SystemExit(f"Error: path not found: {target_path!r}")
+
+    base_dir = target_path if os.path.isdir(target_path) else os.path.dirname(os.path.abspath(target_path))
+    py_modules = {}
+    md_paths = {}
+    pending_edges = []
+    added_nodes = 0
+
+    for fp in files:
+        rel = os.path.relpath(fp, base_dir).replace("\\", "/")
+        nid = slugify("file-" + rel)
+        try:
+            with open(fp, encoding="utf-8", errors="ignore") as fh:
+                content = fh.read()
+        except OSError:
+            continue
+
+        if fp.endswith(".py"):
+            mod_name = os.path.splitext(os.path.basename(fp))[0]
+            py_modules[mod_name] = nid
+            try:
+                tree = ast.parse(content)
+                doc = (ast.get_docstring(tree) or "").splitlines()[0].strip() if ast.get_docstring(tree) else ""
+                defs = [
+                    n.name for n in tree.body
+                    if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and not n.name.startswith("_")
+                ]
+                summary = doc or (f"Defines: {', '.join(defs[:6])}" if defs else f"Python module {rel}")
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Import):
+                        for alias in node.names:
+                            pending_edges.append((nid, alias.name.split(".")[0], "depends_on", "import"))
+                    elif isinstance(node, ast.ImportFrom) and node.module:
+                        pending_edges.append((nid, node.module.split(".")[0], "depends_on", "from-import"))
+            except SyntaxError:
+                summary = f"Python file {rel}"
+            upsert_node(data, nid, "file", rel, summary[:180], source=fp, tags=["code", "python"], today=today)
+            added_nodes += 1
+        elif fp.endswith(".md"):
+            md_paths[rel.lower()] = nid
+            md_paths[os.path.basename(fp).lower()] = nid
+            h1 = re.search(r"^#\s+(.+)$", content, re.M)
+            h2s = re.findall(r"^##\s+(.+)$", content, re.M)[:4]
+            title = h1.group(1).strip() if h1 else rel
+            summary = f"Sections: {', '.join(h2s)}" if h2s else f"Markdown doc {rel}"
+            for link in re.findall(r"\[[^\]]+\]\(([^)#]+)\)", content):
+                if not link.startswith(("http://", "https://", "mailto:")):
+                    pending_edges.append((nid, link.strip().lower(), "relates_to", "md-link"))
+            upsert_node(data, nid, "file", title[:100], summary[:180], source=fp, tags=["doc", "markdown"], today=today)
+            added_nodes += 1
+
+    added_edges = 0
+    for src_nid, target_ref, rel_type, note in pending_edges:
+        dst_nid = py_modules.get(target_ref) or md_paths.get(target_ref) or md_paths.get(os.path.basename(target_ref))
+        if dst_nid and dst_nid != src_nid:
+            upsert_edge(data, src_nid, dst_nid, rel_type, note=note, provenance="verified", confidence=1.0, today=today)
+            added_edges += 1
+    return {"files_scanned": len(files), "nodes_upserted": added_nodes, "edges_upserted": added_edges}
+
+
+def truncate_budget(text, max_chars):
+    if not max_chars or len(text) <= max_chars:
+        return text
+    return text[: max(0, max_chars - 24)].rstrip() + "\n... [truncated budget]"
+
+
 def cmd_link(a):
     data = load_graph(a.graph)
-    edge = upsert_edge(data, a.src, a.dst, a.rel, note=a.note or "", today=a.today)
+    edge = upsert_edge(
+        data, a.src, a.dst, a.rel,
+        note=a.note or "",
+        provenance=a.provenance,
+        confidence=a.confidence,
+        today=a.today,
+    )
     save_graph(a.graph, data)
-    print(f"Edge saved: {edge['src']} --{edge['rel']}--> {edge['dst']}")
+    print(f"Edge saved: {edge['src']} --{edge['rel']}--> {edge['dst']} [{edge['provenance']}, conf={edge['confidence']}]")
 
 
 def cmd_query(a):
@@ -670,7 +894,7 @@ def cmd_query(a):
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
-        print(render_query_md(res))
+        print(truncate_budget(render_query_md(res), a.max_chars))
 
 
 def cmd_map(a):
@@ -691,7 +915,61 @@ def cmd_helicopter(a):
     if a.json:
         print(json.dumps(hv, ensure_ascii=False, indent=2))
     else:
-        print(render_helicopter_md(hv))
+        print(truncate_budget(render_helicopter_md(hv), a.max_chars))
+
+
+def cmd_affected(a):
+    data = load_graph(a.graph)
+    nid, cands = resolve_node_id(data, a.node)
+    if not nid:
+        if cands:
+            print(f"AMBIGUOUS node '{a.node}'. Candidates: {', '.join(cands[:10])}")
+            sys.exit(3)
+        print(f"NOT_FOUND node '{a.node}'.")
+        sys.exit(4)
+    res = affected_subgraph(data, nid, max_hops=a.hops)
+    if a.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return
+    lines = [f"# Affected by `{nid}` ({len(res['affected'])} downstream nodes)"]
+    for n in res["affected"]:
+        lines.append(f"- [hop-{n['hop']}] `{n['id']}` ({n['type']}): {n['title']} - {n['summary']}")
+    print(truncate_budget("\n".join(lines), a.max_chars))
+
+
+def cmd_path(a):
+    data = load_graph(a.graph)
+    s_id, s_cands = resolve_node_id(data, a.src)
+    if not s_id:
+        if s_cands:
+            print(f"AMBIGUOUS src '{a.src}'. Candidates: {', '.join(s_cands[:10])}")
+            sys.exit(3)
+        print(f"NOT_FOUND src '{a.src}'.")
+        sys.exit(4)
+    d_id, d_cands = resolve_node_id(data, a.dst)
+    if not d_id:
+        if d_cands:
+            print(f"AMBIGUOUS dst '{a.dst}'. Candidates: {', '.join(d_cands[:10])}")
+            sys.exit(3)
+        print(f"NOT_FOUND dst '{a.dst}'.")
+        sys.exit(4)
+    res = shortest_path(data, s_id, d_id)
+    if res is None:
+        print(f"NO_PATH between '{s_id}' and '{d_id}'.")
+        sys.exit(4)
+    if a.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return
+    print(f"Path ({len(res['steps'])} hops): " + " -> ".join(res["nodes"]))
+    for st in res["steps"]:
+        print(f"  {st['from']} --{st['rel']}({st['direction']})--> {st['to']}")
+
+
+def cmd_ingest(a):
+    data = load_graph(a.graph)
+    rep = ingest_path(data, a.path, today=a.today, max_files=a.max_files)
+    save_graph(a.graph, data)
+    print(json.dumps(rep, indent=2))
 
 
 def cmd_verify(a):
@@ -770,6 +1048,8 @@ def main(argv=None):
     p_link.add_argument("--dst", required=True)
     p_link.add_argument("--rel", required=True, choices=sorted(RELATIONS))
     p_link.add_argument("--note", default="")
+    p_link.add_argument("--provenance", default="verified", choices=sorted(PROVENANCE_LEVELS))
+    p_link.add_argument("--confidence", type=float, default=1.0)
     p_link.add_argument("--today", default=None)
     p_link.set_defaults(fn=cmd_link)
 
@@ -777,6 +1057,7 @@ def main(argv=None):
     p_q.add_argument("--q", required=True, help="Search keywords")
     p_q.add_argument("--hops", type=int, default=1)
     p_q.add_argument("--limit", type=int, default=10)
+    p_q.add_argument("--max-chars", type=int, default=0, help="Optional character budget cap")
     p_q.add_argument("--json", action="store_true")
     p_q.set_defaults(fn=cmd_query)
 
@@ -785,10 +1066,30 @@ def main(argv=None):
     p_map.add_argument("--mermaid", action="store_true")
     p_map.set_defaults(fn=cmd_map)
 
-    p_hv = sub.add_parser("helicopter", help="Print <=25-line top-down Helicopter View (overlapping tasks, blockers, stale nodes)")
+    p_hv = sub.add_parser("helicopter", help="Print <=25-line top-down Helicopter View (overlapping tasks, blockers, hubs, stale nodes)")
     p_hv.add_argument("--overlap-threshold", type=float, default=0.25)
+    p_hv.add_argument("--max-chars", type=int, default=0, help="Optional character budget cap")
     p_hv.add_argument("--json", action="store_true")
     p_hv.set_defaults(fn=cmd_helicopter)
+
+    p_aff = sub.add_parser("affected", help="Reverse impact analysis: downstream nodes impacted if target node changes (exit 3=ambiguous, 4=not found)")
+    p_aff.add_argument("--node", required=True)
+    p_aff.add_argument("--hops", type=int, default=3)
+    p_aff.add_argument("--max-chars", type=int, default=0)
+    p_aff.add_argument("--json", action="store_true")
+    p_aff.set_defaults(fn=cmd_affected)
+
+    p_path = sub.add_parser("path", help="Shortest path between two nodes (exit 3=ambiguous, 4=not found)")
+    p_path.add_argument("--src", required=True)
+    p_path.add_argument("--dst", required=True)
+    p_path.add_argument("--json", action="store_true")
+    p_path.set_defaults(fn=cmd_path)
+
+    p_ing = sub.add_parser("ingest", help="Zero-dependency stdlib ingest of Python (.py AST) and Markdown (.md) files")
+    p_ing.add_argument("--path", required=True, help="File or directory to ingest")
+    p_ing.add_argument("--max-files", type=int, default=200)
+    p_ing.add_argument("--today", default=None)
+    p_ing.set_defaults(fn=cmd_ingest)
 
     p_ver = sub.add_parser("verify", help="Audit graph for stale/missing source files, duplicates, and orphans")
     p_ver.add_argument("--dup-threshold", type=float, default=0.55)

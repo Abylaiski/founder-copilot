@@ -1,0 +1,31 @@
+{
+  "name": "founder-copilot",
+  "version": "6.0.0",
+  "description": "Universal fractional C-suite OS for founders, PMs, executives, and investors. Zero dependencies (Python 3 stdlib), 21 deterministic calculators, 2nd Brain knowledge graph, and RU/EN/Chat/UI Anti-Slop auditor.",
+  "author": {
+    "name": "Abylai B.",
+    "url": "https://github.com/Abylaiski"
+  },
+  "homepage": "https://github.com/Abylaiski/founder-copilot",
+  "repository": "https://github.com/Abylaiski/founder-copilot",
+  "license": "MIT",
+  "skills": [
+    "./",
+    "./skills/fc-ceo-review",
+    "./skills/fc-unit-econ",
+    "./skills/fc-anti-slop",
+    "./skills/fc-brain",
+    "./skills/fc-investor-dd"
+  ],
+  "hooks": "./assets/hooks-example.json",
+  "keywords": [
+    "founder",
+    "c-suite",
+    "product-management",
+    "unit-economics",
+    "knowledge-graph",
+    "anti-slop",
+    "due-diligence",
+    "zero-dependency"
+  ]
+}

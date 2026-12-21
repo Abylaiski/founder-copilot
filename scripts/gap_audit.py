@@ -111,7 +111,7 @@ def audit(root):
                     continue
                 warnings.append(f"{label}: section {sec} not found in headings")
 
-    # 3. версии
+    # 3. версии и дрифт счётчиков
     vm = re.search(r"\*\*Версия:\*\*\s*([0-9.]+)", agents)
     cl_path = os.path.join(root, "CHANGELOG.md")
     if vm and os.path.isfile(cl_path):
@@ -122,6 +122,24 @@ def audit(root):
             errors.append(f"Constitution version {vm.group(1)} does not match CHANGELOG {cm.group(1)}")
     elif not vm:
         errors.append("AGENTS.md: missing string **Версия:**")
+
+    if vm:
+        ver = vm.group(1)
+        sm = re.search(r"^#\s+Founder Copilot \(v([0-9.]+)\)", skill, re.M)
+        if sm and sm.group(1) != ver:
+            errors.append(f"SKILL.md version {sm.group(1)} does not match AGENTS.md {ver}")
+        readme_path = os.path.join(root, "README.md")
+        if os.path.isfile(readme_path):
+            readme = read(readme_path)
+            rm = re.search(r"^#\s+Founder Copilot \(v([0-9.]+)\)", readme, re.M)
+            if rm and rm.group(1) != ver:
+                errors.append(f"README.md version {rm.group(1)} does not match AGENTS.md {ver}")
+            scripts_dir = os.path.join(root, "scripts")
+            if os.path.isdir(scripts_dir):
+                actual_scripts = len([f for f in os.listdir(scripts_dir) if f.endswith(".py")])
+                for m_cnt in re.finditer(r"\b(\d+)\s+(?:zero-dependency|deterministic Python stdlib|stdlib-only Python)\s+(?:scripts|tools)\b", readme + "\n" + skill, re.I):
+                    if int(m_cnt.group(1)) != actual_scripts:
+                        errors.append(f"script count drift: doc says {m_cnt.group(1)}, actual scripts/*.py = {actual_scripts}")
 
     # 4. универсальность и старые имена
     for label, text in docs.items():

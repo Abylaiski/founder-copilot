@@ -176,6 +176,58 @@ class MemoryGraphTests(unittest.TestCase):
         self.assertIn("[MUST INTERACT]", md)
         self.assertIn("[INTERACTED]", md)
 
+    def test_v6_top_hubs_always_shown_with_goals_and_ambiguous_provenance(self):
+        data = mg.load_graph(self.graph_path)
+        mg.upsert_node(data, "g1", "goal", "Hit $1M ARR", "Primary revenue target", today="2026-12-21")
+        mg.upsert_node(data, "d1", "decision", "Enterprise Tier", "Add $2k/mo tier", today="2026-12-21")
+        mg.upsert_node(data, "r1", "risk", "Support Load", "Needs 24/7 SLA", today="2026-12-21")
+        mg.upsert_edge(data, "d1", "g1", "informs", provenance="verified", confidence=0.95, today="2026-12-21")
+        mg.upsert_edge(data, "r1", "d1", "blocks", provenance="ambiguous", confidence=0.4, note="unverified", today="2026-12-21")
+
+        hv = mg.build_helicopter_view(data)
+        md = mg.render_helicopter_md(hv)
+        self.assertIn("## Active Goals", md)
+        self.assertIn("## Top Hubs (God Nodes)", md)
+        self.assertIn("## Ambiguous Links (Verify)", md)
+
+    def test_v6_affected_shortest_path_exit_codes_and_stdlib_ingest(self):
+        data = mg.load_graph(self.graph_path)
+        mg.upsert_node(data, "base-api", "concept", "Base API", "Core contract", today="2026-12-21")
+        mg.upsert_node(data, "pricing-v1", "decision", "Pricing V1", "Depends on API", today="2026-12-21")
+        mg.upsert_node(data, "pricing-v2", "decision", "Pricing V2", "Alternative tier", today="2026-12-21")
+        mg.upsert_node(data, "q4-goal", "goal", "Q4 Revenue", "Depends on pricing", today="2026-12-21")
+        mg.upsert_edge(data, "pricing-v1", "base-api", "depends_on", today="2026-12-21")
+        mg.upsert_edge(data, "q4-goal", "pricing-v1", "depends_on", today="2026-12-21")
+        mg.save_graph(self.graph_path, data)
+
+        aff = mg.affected_subgraph(data, "base-api", max_hops=3)
+        self.assertEqual({n["id"] for n in aff["affected"]}, {"pricing-v1", "q4-goal"})
+
+        sp = mg.shortest_path(data, "base-api", "q4-goal")
+        self.assertEqual(sp["nodes"], ["base-api", "pricing-v1", "q4-goal"])
+
+        script = os.path.join(ROOT, "scripts", "memory_graph.py")
+        # Ambiguous prefix 'pricing' -> exit code 3
+        p_amb = subprocess.run([sys.executable, script, "--graph", self.graph_path, "affected", "--node", "pricing"], capture_output=True, text=True)
+        self.assertEqual(p_amb.returncode, 3)
+        # Missing node -> exit code 4
+        p_miss = subprocess.run([sys.executable, script, "--graph", self.graph_path, "affected", "--node", "nonexistent-xyz"], capture_output=True, text=True)
+        self.assertEqual(p_miss.returncode, 4)
+
+        # Stdlib ingest of Python + Markdown
+        src_dir = os.path.join(self.tmp.name, "mini_repo")
+        os.makedirs(src_dir)
+        with open(os.path.join(src_dir, "helper.py"), "w", encoding="utf-8") as fh:
+            fh.write('"""Helper module."""\ndef calc(): return 1\n')
+        with open(os.path.join(src_dir, "main.py"), "w", encoding="utf-8") as fh:
+            fh.write('"""Main app."""\nimport helper\ndef run(): return helper.calc()\n')
+        with open(os.path.join(src_dir, "guide.md"), "w", encoding="utf-8") as fh:
+            fh.write("# Guide\n## Setup\nSee [main](main.py)\n")
+        rep = mg.ingest_path(data, src_dir, today="2026-12-21")
+        self.assertEqual(rep["files_scanned"], 3)
+        self.assertEqual(rep["nodes_upserted"], 3)
+        self.assertGreaterEqual(rep["edges_upserted"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

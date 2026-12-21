@@ -1,0 +1,16 @@
+{
+  "name": "founder-copilot-marketplace",
+  "owner": {
+    "name": "Abylai B.",
+    "url": "https://github.com/Abylaiski"
+  },
+  "plugins": [
+    {
+      "name": "founder-copilot",
+      "source": "./",
+      "description": "Fractional C-Suite OS (v6.0.0): 21 zero-dependency Python stdlib calculators, Honeycomb 2nd Brain knowledge graph, Anti-Slop auditor (RU/EN/Chat/UI), and 5 focused executive workflows.",
+      "version": "6.0.0",
+      "license": "MIT"
+    }
+  ]
+}

@@ -2,6 +2,14 @@
 
 **Author:** Abylai B. - GitHub: https://github.com/Abylaiski - LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 6.0
+
+- **2nd Brain Engine v3 (`scripts/memory_graph.py`, `tests/test_memory_graph.py`):** Fixed `Top Hubs (God Nodes)` visibility bug in `helicopter` view alongside active goals; added edge `provenance` (`verified`/`inferred`/`ambiguous`) & `confidence` with `Ambiguous Links` surfacing; added `affected` (reverse impact traversal), `path` (shortest path), `--max-chars` token budgets, strict exit codes (`0`/`3`/`4`), and zero-dependency `ingest` (Python `ast` + Markdown headings/links).
+- **Work Chat / DM Anti-Slop Profile (`scripts/anti_slop_audit.py`, `AGENTS.md` Sections 7.5 & 8):** Added the 6th register (`Work Chat / DM`) and `--profile chat` detector for robo chat openers, memo-in-chat nested outlines, clerical filler, excessive exclamation marks, and single non-keyboard Unicode characters.
+- **Anti-Bloat Ladder, Scope Modes & Skip Receipt (`AGENTS.md` Sections 1 & 7):** Integrated the 7-step Anti-Bloat Decision Ladder (with Section 5 Safety Floor), 4 explicit Scope Modes (`EXPAND`/`SELECTIVE`/`HOLD`/`REDUCE`), and 2-line Skip Receipt closure.
+- **Valid Lifecycle Hooks, Plugin Packaging & 5 Focused Entry Skills (`.claude-plugin/`, `assets/hooks-example.json`, `skills/`):** Upgraded `hooks-example.json` to valid `matcher` + `hooks` schema (`SessionStart: startup|resume|clear|compact`, `SubagentStart`, `PreToolUse`, `Stop`), added `.claude-plugin/{plugin,marketplace}.json`, and shipped 5 thin entry skills (`fc-ceo-review`, `fc-unit-econ`, `fc-anti-slop`, `fc-brain`, `fc-investor-dd`).
+- **Reproducible Benchmarks & Integrity Checks (`benchmarks/run_benchmark.py`, `scripts/gap_audit.py`, `README.md`):** Added zero-dependency benchmark suite measuring 2nd Brain token savings, CFO/DD math accuracy, Anti-Slop precision, and prompt footprint; added automated version/script-count drift checks to `gap_audit.py` (67 unit tests passing).
+
 ## 5.11
 
 - **Investor Power, Large-Org Control & Public Narrative Playbook (`references/power-scale-playbook.md`):** Closed the remaining gaps for Investors (7 Red-Flag DD traps, DPI vs TVPI, Power-Law reserves), Large-Org Founders/VPs (Anti-Watermelon skip-level audits, People Power A-player hiring & clean exits, 90-day post-M&A control), and Politicians/GR (Frame ownership, Golden Hour crisis PR triage, legislative/budget timing)-loaded lazily with zero bloat to `AGENTS.md`.

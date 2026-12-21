@@ -1,16 +1,51 @@
 {
-  "_comment": "Reference lifecycle hooks template for enforcing Founder Copilot 2nd Brain & hygiene deterministically instead of relying on soft prompt memory alone.",
   "hooks": {
     "SessionStart": [
       {
-        "description": "Load 20-line Helicopter View (overlapping tasks, blockers, stale nodes) at session start",
-        "command": "python3 scripts/memory_graph.py helicopter"
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 scripts/memory_graph.py helicopter --max-chars 1800 && python3 scripts/memory_graph.py verify",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"print('Founder Copilot Subagent Contract: follow AGENTS.md Section 5 (Hard Stops), run math via scripts/, return <=300 words with exact paths/lines and verdict.')\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Grep|Read|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import os; print('2nd Brain Hint: query scripts/memory_graph.py before scanning >3 files.') if os.path.isfile('.agent/BRAIN/graph.json') else None\"",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "Stop": [
       {
-        "description": "Dry-run ephemeral scratchpad cleanup check before session exit",
-        "command": "python3 scripts/scratch_cleanup.py --root ."
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 scripts/scratch_cleanup.py --root .",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }
