@@ -167,6 +167,22 @@ class AntiSlopAuditTests(unittest.TestCase):
         self.assertEqual(res_ok["slop_score"], 0)
         self.assertEqual(res_ok["grade"], "CLEAN")
 
+    def test_catches_staccato_triad_label_wall_and_engagement_bait(self):
+        linkedin_slop = (
+            "No pip install. No vector DB. No API keys.\n"
+            "- Metric A: 100\n"
+            "- Metric B: 200\n"
+            "- Metric C: 300\n"
+            "- Metric D: 400\n"
+            "Curious what your numbers look like. Drop your savings below."
+        )
+        res = asa.audit_text(linkedin_slop, profile="human")
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("staccato_triad", rules)
+        self.assertIn("label_bullet_wall", rules)
+        self.assertIn("engagement_bait_closer", rules)
+        self.assertGreater(res["slop_score"], 25)
+
 
 if __name__ == "__main__":
     unittest.main()

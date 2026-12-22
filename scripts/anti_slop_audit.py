@@ -65,8 +65,16 @@ TEXT_CLICHES = [
 ]
 
 BOLD_BULLET_RE = re.compile(r"^\s*[-*]\s+\*\*[^*]{2,80}(?:[:—-]\*\*|\*\*\s*[:—-])")
+LABEL_BULLET_RE = re.compile(r"^\s*[-*]\s+[^:\n]{2,55}:\s+\S")
 ANY_BULLET_RE = re.compile(r"^\s*[-*]\s+\S")
 NUMBERED_LINE_RE = re.compile(r"^\s*\d+[.)]\s+\S")
+STACCATO_TRIAD_RE = re.compile(
+    r"(?:\b(?:no|zero|без)\s+[^.!?\n]{2,35}\.\s*){3,}", re.I
+)
+ENGAGEMENT_BAIT_RE = re.compile(
+    r"\b(?:drop your [^.!?\n]{1,40} below|let me know in the comments|comment below|напишите в комментариях|делитесь в комментариях|curious what your [^.!?\n]{1,35} look like)\b",
+    re.I,
+)
 
 CHAT_ROBO_OPENERS = [
     (re.compile(r"^\s*(?:привет|добрый день|доброе утро|добрый вечер|коллеги|hi|hello|hey there)!\s*", re.I),
@@ -167,14 +175,17 @@ def audit_text(text, profile="human"):
             "detail": f"Monotonous sentence rhythm (CV={cv} < 0.30 across {n_sent} sentences).",
         })
 
-    # 3. Symmetrical bold-bullet overload
+    # 3. Symmetrical bold-bullet or plain Label:value bullet wall overload
     total_bullets = 0
     bold_bullets = 0
+    label_bullets = 0
     for line in text.splitlines():
         if ANY_BULLET_RE.match(line):
             total_bullets += 1
             if BOLD_BULLET_RE.match(line):
                 bold_bullets += 1
+            if LABEL_BULLET_RE.match(line):
+                label_bullets += 1
     if total_bullets >= 3 and (bold_bullets / total_bullets) >= 0.75:
         pts = 12
         score += pts
@@ -182,6 +193,30 @@ def audit_text(text, profile="human"):
             "rule": "bold_bullet_symmetry",
             "points": pts,
             "detail": f"{bold_bullets}/{total_bullets} bullets follow rigid '- **Header:** text' template.",
+        })
+    elif total_bullets >= 4 and (label_bullets / total_bullets) >= 0.75:
+        pts = 12
+        score += pts
+        findings.append({
+            "rule": "label_bullet_wall",
+            "points": pts,
+            "detail": f"{label_bullets}/{total_bullets} bullets follow rigid '- Label: value' wall template.",
+        })
+
+    # 3b. Staccato negative triads ('No X. No Y. No Z.' / 'Без X. Без Y. Без Z.') & social engagement-bait closers
+    if STACCATO_TRIAD_RE.search(text):
+        score += 12
+        findings.append({
+            "rule": "staccato_triad",
+            "points": 12,
+            "detail": "AI staccato negative triad detected ('No X. No Y. No Z.' / 'Без X. Без Y. Без Z.').",
+        })
+    if ENGAGEMENT_BAIT_RE.search(text):
+        score += 10
+        findings.append({
+            "rule": "engagement_bait_closer",
+            "points": 10,
+            "detail": "Formulaic social engagement-bait closer detected.",
         })
 
     # 4. Emoji-prefixed formal lines/bullets
