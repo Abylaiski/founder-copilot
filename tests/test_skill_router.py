@@ -94,6 +94,23 @@ class SkillRouterTests(unittest.TestCase):
         self.assertEqual(audit["total_skills"], 3)
         self.assertGreaterEqual(len(audit["collision_pairs"]), 1)
 
+    def test_audit_flags_bloated_description(self):
+        self._make_skill("bloated-skill", " ".join(["verbose"] * 75), "# Bloated\n")
+        script = os.path.join(ROOT, "scripts", "skill_router.py")
+        subprocess.run([
+            sys.executable, script, "index",
+            "--skills-dir", self.skills_dir,
+            "--out", self.index_path,
+        ], check=True, capture_output=True)
+        out = subprocess.run([
+            sys.executable, script, "audit",
+            "--index", self.index_path,
+            "--max-desc-words", "60",
+            "--json",
+        ], check=True, capture_output=True, text=True)
+        audit = json.loads(out.stdout)
+        self.assertEqual([b["name"] for b in audit["bloated_descriptions"]], ["bloated-skill"])
+
 
 if __name__ == "__main__":
     unittest.main()

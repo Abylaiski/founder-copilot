@@ -1,7 +1,7 @@
 {
   "name": "founder-copilot",
-  "version": "6.0.0",
-  "description": "Universal fractional C-suite OS for founders, PMs, executives, and investors. Zero dependencies (Python 3 stdlib), 21 deterministic calculators, 2nd Brain knowledge graph, and RU/EN/Chat/UI Anti-Slop auditor.",
+  "version": "6.1.0",
+  "description": "Universal fractional C-suite OS for founders, PMs, executives, and investors. Zero dependencies (Python 3 stdlib), 22 deterministic calculators, 2nd Brain knowledge graph (AST capsules + dream), and RU/EN/Chat/UI Anti-Slop auditor.",
   "author": {
     "name": "Abylai B.",
     "url": "https://github.com/Abylaiski"

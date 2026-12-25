@@ -974,6 +974,168 @@ def cmd_path(a):
         print(f"  {st['from']} --{st['rel']}({st['direction']})--> {st['to']}")
 
 
+def build_ast_capsule(root_path, symbol_name, max_files=250):
+    """Extract a compact structural AST capsule for a Python function/class:
+    definition signature + exact lines + docstring + file imports + direct callers.
+    Reduces output-token orientation chatter without reading whole files.
+    """
+    skip_dirs = {".git", ".agent", "__pycache__", "node_modules", ".venv", "venv", "dist", "build"}
+    py_files = []
+    if os.path.isfile(root_path) and root_path.endswith(".py"):
+        py_files = [root_path]
+        base_dir = os.path.dirname(os.path.abspath(root_path))
+    elif os.path.isdir(root_path):
+        base_dir = os.path.abspath(root_path)
+        for cur, dirs, fnames in os.walk(base_dir):
+            dirs[:] = sorted(d for d in dirs if d not in skip_dirs and not d.startswith("."))
+            for fn in sorted(fnames):
+                if fn.endswith(".py"):
+                    py_files.append(os.path.join(cur, fn))
+                    if len(py_files) >= max_files:
+                        break
+            if len(py_files) >= max_files:
+                break
+    else:
+        raise SystemExit(f"Error: path not found: {root_path!r}")
+
+    definitions = []
+    callers = []
+    target_re = re.compile(r"\b" + re.escape(symbol_name) + r"\s*\(")
+
+    for fp in py_files:
+        rel = os.path.relpath(fp, base_dir).replace("\\", "/")
+        try:
+            with open(fp, encoding="utf-8", errors="ignore") as fh:
+                src = fh.read()
+        except OSError:
+            continue
+        lines = src.splitlines()
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            continue
+
+        file_imports = []
+        for node in tree.body:
+            if isinstance(node, ast.Import):
+                file_imports.extend(a.name for a in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                file_imports.append(node.module)
+
+        def_lines = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.name == symbol_name:
+                start = node.lineno
+                end = getattr(node, "end_lineno", start)
+                sig = lines[start - 1].strip() if 0 <= start - 1 < len(lines) else f"def {symbol_name}(...)"
+                doc = (ast.get_docstring(node) or "").splitlines()[0].strip() if ast.get_docstring(node) else ""
+                definitions.append({
+                    "file": rel,
+                    "kind": "class" if isinstance(node, ast.ClassDef) else "function",
+                    "lines": f"L{start}-L{end}",
+                    "signature": sig,
+                    "docstring": doc[:180],
+                    "imports": sorted(set(file_imports))[:10],
+                })
+                def_lines.add(start)
+
+        for idx, ln in enumerate(lines, 1):
+            if idx in def_lines:
+                continue
+            if target_re.search(ln) and not ln.lstrip().startswith(("def ", "async def ", "class ", "#")):
+                callers.append({"file": rel, "line": idx, "snippet": ln.strip()[:120]})
+
+    return {
+        "symbol": symbol_name,
+        "definitions": definitions,
+        "callers": callers[:15],
+        "total_callers": len(callers),
+    }
+
+
+def render_capsule_md(cap):
+    lines = [f"# AST Capsule: `{cap['symbol']}`"]
+    if not cap["definitions"]:
+        lines.append("_Symbol not found._")
+        return "\n".join(lines)
+    for d in cap["definitions"]:
+        lines.append(f"- **Def ({d['kind']}):** `{d['file']}#{d['lines']}` -> `{d['signature']}`")
+        if d["docstring"]:
+            lines.append(f"  Doc: {d['docstring']}")
+        if d["imports"]:
+            lines.append(f"  Imports: `{', '.join(d['imports'])}`")
+    if cap["callers"]:
+        lines.append(f"## Direct Callers ({cap['total_callers']} total)")
+        for c in cap["callers"]:
+            lines.append(f"- `{c['file']}#L{c['line']}`: `{c['snippet']}`")
+    return "\n".join(lines)
+
+
+def dream_consolidate(data, dup_threshold=0.55, apply=False):
+    """Offline memory consolidation ('Dreaming'):
+    audits staleness/missing sources, flags duplicate nodes & ambiguous edges,
+    refreshes unhashed local files when --apply is set, and returns a compact report.
+    """
+    ver = verify_graph(data, dup_threshold=dup_threshold)
+    active_ids = {nid for nid, n in data["nodes"].items() if n.get("status", "active") == "active"}
+    ambiguous_edges = [
+        {"src": e["src"], "dst": e["dst"], "rel": e["rel"], "provenance": e.get("provenance", "verified"), "confidence": float(e.get("confidence", 1.0))}
+        for e in data["edges"]
+        if e["src"] in active_ids and e["dst"] in active_ids
+        and (e.get("provenance") == "ambiguous" or float(e.get("confidence", 1.0)) < 0.6)
+    ]
+    rehashed = []
+    if apply:
+        for nid in sorted(active_ids):
+            n = data["nodes"][nid]
+            src = n.get("source", "")
+            if src and not src.startswith(("http://", "https://")) and os.path.isfile(src) and not n.get("source_sha256"):
+                n["source_sha256"] = file_sha256(src) or ""
+                if n["source_sha256"]:
+                    rehashed.append(nid)
+    return {
+        "active_nodes": ver["active_nodes"],
+        "stale": ver["stale"],
+        "missing": ver["missing"],
+        "duplicates": ver["duplicates"],
+        "orphans": ver["orphans"],
+        "ambiguous_edges": ambiguous_edges,
+        "rehashed_nodes": rehashed,
+    }
+
+
+def cmd_capsule(a):
+    cap = build_ast_capsule(a.path, a.symbol, max_files=a.max_files)
+    if not cap["definitions"]:
+        print(f"NOT_FOUND symbol '{a.symbol}' in '{a.path}'.")
+        sys.exit(4)
+    if a.json:
+        print(json.dumps(cap, ensure_ascii=False, indent=2))
+    else:
+        print(truncate_budget(render_capsule_md(cap), a.max_chars))
+
+
+def cmd_dream(a):
+    data = load_graph(a.graph)
+    rep = dream_consolidate(data, dup_threshold=a.dup_threshold, apply=a.apply)
+    if a.apply:
+        save_graph(a.graph, data)
+        if a.map_out:
+            md = render_map_md(data)
+            os.makedirs(os.path.dirname(os.path.abspath(a.map_out)), exist_ok=True)
+            with open(a.map_out, "w", encoding="utf-8") as fh:
+                fh.write(md)
+            rep["map_written"] = a.map_out
+    if a.json:
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+    else:
+        print(
+            f"2nd Brain Dream: active={rep['active_nodes']}, stale={len(rep['stale'])}, "
+            f"missing={len(rep['missing'])}, duplicates={len(rep['duplicates'])}, "
+            f"ambiguous_edges={len(rep['ambiguous_edges'])}, rehashed={len(rep['rehashed_nodes'])}"
+        )
+
+
 def cmd_ingest(a):
     data = load_graph(a.graph)
     rep = ingest_path(data, a.path, today=a.today, max_files=a.max_files)
@@ -1099,6 +1261,21 @@ def main(argv=None):
     p_ing.add_argument("--max-files", type=int, default=200)
     p_ing.add_argument("--today", default=None)
     p_ing.set_defaults(fn=cmd_ingest)
+
+    p_cap = sub.add_parser("capsule", help="Extract compact AST context capsule (signature, lines, imports, callers) for a Python symbol")
+    p_cap.add_argument("--symbol", required=True, help="Function or class name")
+    p_cap.add_argument("--path", default=".", help="File or directory to scan")
+    p_cap.add_argument("--max-files", type=int, default=250)
+    p_cap.add_argument("--max-chars", type=int, default=1800)
+    p_cap.add_argument("--json", action="store_true")
+    p_cap.set_defaults(fn=cmd_capsule)
+
+    p_drm = sub.add_parser("dream", help="Offline 2nd Brain consolidation: audit stale/duplicates/ambiguous edges, rehash & rebuild MAP.md")
+    p_drm.add_argument("--dup-threshold", type=float, default=0.55)
+    p_drm.add_argument("--map-out", default=DEFAULT_MAP)
+    p_drm.add_argument("--apply", action="store_true")
+    p_drm.add_argument("--json", action="store_true")
+    p_drm.set_defaults(fn=cmd_dream)
 
     p_ver = sub.add_parser("verify", help="Audit graph for stale/missing source files, duplicates, and orphans")
     p_ver.add_argument("--dup-threshold", type=float, default=0.55)

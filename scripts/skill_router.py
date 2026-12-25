@@ -273,12 +273,24 @@ def cmd_route(a):
 
 def cmd_audit(a):
     idx = load_index(a.index)
-    heaviest = sorted(idx.get("skills", []), key=lambda s: -s.get("full_tokens", 0))[:5]
+    skills = idx.get("skills", [])
+    heaviest = sorted(skills, key=lambda s: -s.get("full_tokens", 0))[:5]
+    bloated_descriptions = []
+    for s in skills:
+        words = len((s.get("description") or "").split())
+        if words > a.max_desc_words:
+            bloated_descriptions.append({
+                "name": s["name"],
+                "description_words": words,
+                "catalog_tokens": s.get("catalog_tokens", 0),
+            })
+    bloated_descriptions.sort(key=lambda x: -x["description_words"])
     report = {
-        "total_skills": len(idx.get("skills", [])),
+        "total_skills": len(skills),
         "total_tools": len(idx.get("tools", [])),
         "per_turn_catalog_tokens": idx.get("total_catalog_tokens", 0),
         "collision_pairs": idx.get("collisions", []),
+        "bloated_descriptions": bloated_descriptions,
         "heaviest_skills": [{"name": s["name"], "full_tokens": s["full_tokens"]} for s in heaviest],
     }
     if a.json:
@@ -287,10 +299,13 @@ def cmd_audit(a):
         print(
             f"Skill Catalog Audit: {report['total_skills']} skills, "
             f"~{report['per_turn_catalog_tokens']} tokens/turn catalog overhead, "
-            f"{len(report['collision_pairs'])} overlapping pairs"
+            f"{len(report['collision_pairs'])} overlapping pairs, "
+            f"{len(bloated_descriptions)} bloated descriptions (>{a.max_desc_words}w)"
         )
         for c in report["collision_pairs"][:10]:
             print(f"  [COLLISION {c['similarity']}] {c['a']} <-> {c['b']}")
+        for b in bloated_descriptions[:10]:
+            print(f"  [DESC_BLOAT] {b['name']}: {b['description_words']} words (~{b['catalog_tokens']} always-on tok/turn)")
         for h in report["heaviest_skills"]:
             print(f"  [HEAVY] {h['name']}: ~{h['full_tokens']} tokens")
 
@@ -313,8 +328,9 @@ def main(argv=None):
     p_rt.add_argument("--json", action="store_true")
     p_rt.set_defaults(fn=cmd_route)
 
-    p_aud = sub.add_parser("audit", help="Audit skill catalog overhead and overlapping collisions")
+    p_aud = sub.add_parser("audit", help="Audit skill catalog overhead, bloated descriptions, and overlapping collisions")
     p_aud.add_argument("--index", default=DEFAULT_INDEX)
+    p_aud.add_argument("--max-desc-words", type=int, default=60, help="Warn if SKILL.md description exceeds N words (default 60)")
     p_aud.add_argument("--json", action="store_true")
     p_aud.set_defaults(fn=cmd_audit)
 

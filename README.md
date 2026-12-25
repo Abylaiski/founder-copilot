@@ -1,12 +1,12 @@
-# Founder Copilot (v6.0)
+# Founder Copilot (v6.1)
 
 ### −95.4% tokens vs smart `grep+top-3` (−99.7% vs raw scan). 5/5 recall. 0 dependencies.
 
 [![CI](https://github.com/Abylaiski/founder-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Abylaiski/founder-copilot/actions/workflows/ci.yml)
-[![Tests: 69 passing](https://img.shields.io/badge/Tests-69%20passing-brightgreen.svg)](tests/)
+[![Tests: 72 passing](https://img.shields.io/badge/Tests-72%20passing-brightgreen.svg)](tests/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20(Python%20stdlib)-brightgreen.svg)]()
 [![Skills.sh Compatible](https://img.shields.io/badge/Skills.sh-compatible-success.svg)](https://www.skills.sh/abylaiski/founder-copilot/founder-copilot)
-[![Release: v6.0.0](https://img.shields.io/badge/Release-v6.0.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases/tag/v6.0.0)
+[![Release: v6.1.0](https://img.shields.io/badge/Release-v6.1.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases/tag/v6.1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ![Founder Copilot v6.0 Reproducible Benchmark and Token Savings](assets/benchmark-hero.jpg)
@@ -104,9 +104,9 @@ python3 scripts/anti_slop_audit.py --text "Привет — вот «файл»"
 
 | Script | Purpose | Command |
 |---|---|---|
-| `memory_graph.py` | Agent 2nd Brain v3: BM25 + PageRank, God Nodes, edge provenance, `affected`, `path`, stdlib `ingest`, SHA-256 staleness | `python3 scripts/memory_graph.py helicopter` |
+| `memory_graph.py` | Agent 2nd Brain v3.1: BM25 + PageRank, AST `capsule`, offline `dream`, God Nodes, provenance, `affected`, `path`, stdlib `ingest` | `python3 scripts/memory_graph.py helicopter` |
 | `savings.py` | Token & API cost savings calculator on any local repo (`--repo .`) vs `smart grep+top-3` | `python3 scripts/savings.py --repo .` |
-| `skill_router.py` | 2-stage BM25 skill & tool orchestrator with collision guard & token budget | `python3 scripts/skill_router.py route --q "<task>"` |
+| `skill_router.py` | 2-stage BM25 skill & tool orchestrator with collision guard, description bloat audit & token budget | `python3 scripts/skill_router.py route --q "<task>"` |
 | `anti_slop_audit.py` | Anti-Slop linter for RU/EN prose, Work Chat/DM (`--profile chat --fix`), office docs (`--profile doc`), and UI | `python3 scripts/anti_slop_audit.py --file <path>` |
 | `skill_eval.py` | Closed-loop Cognitive Integrity evaluator (0-100 score for strategic docs) | `python3 scripts/skill_eval.py --doc <memo.md>` |
 | `market_size.py` | TAM/SAM/SOM Monte Carlo model with sensitivity & capacity caps | `python3 scripts/market_size.py --config <model.json>` |
@@ -137,7 +137,7 @@ python3 scripts/gap_audit.py --root .
 python3 benchmarks/run_benchmark.py
 ```
 
-All 69 unit tests run in ~3 seconds with zero external dependencies.
+All 72 unit tests run in ~3 seconds with zero external dependencies.
 
 ---
 

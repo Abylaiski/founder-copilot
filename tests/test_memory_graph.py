@@ -228,6 +228,29 @@ class MemoryGraphTests(unittest.TestCase):
         self.assertEqual(rep["nodes_upserted"], 3)
         self.assertGreaterEqual(rep["edges_upserted"], 1)
 
+    def test_v61_ast_capsule_and_dream_consolidation(self):
+        src_dir = os.path.join(self.tmp.name, "cap_repo")
+        os.makedirs(src_dir)
+        with open(os.path.join(src_dir, "core.py"), "w", encoding="utf-8") as fh:
+            fh.write('import math\n\ndef compute_margin(rev, cost):\n    """Compute gross margin."""\n    return (rev - cost) / rev\n')
+        with open(os.path.join(src_dir, "app.py"), "w", encoding="utf-8") as fh:
+            fh.write('from core import compute_margin\nval = compute_margin(100, 30)\n')
+
+        cap = mg.build_ast_capsule(src_dir, "compute_margin")
+        self.assertEqual(len(cap["definitions"]), 1)
+        self.assertEqual(cap["definitions"][0]["file"], "core.py")
+        self.assertEqual(cap["total_callers"], 1)
+        self.assertEqual(cap["callers"][0]["file"], "app.py")
+
+        data = mg.load_graph(self.graph_path)
+        n = mg.upsert_node(data, "core-node", "file", "Core", "Margin logic", source=os.path.join(src_dir, "core.py"), today="2026-12-26")
+        n["source_sha256"] = ""
+        mg.upsert_node(data, "goal-node", "goal", "Margin Goal", "Hit 75%", today="2026-12-26")
+        mg.upsert_edge(data, "core-node", "goal-node", "informs", provenance="ambiguous", confidence=0.4, today="2026-12-26")
+        rep = mg.dream_consolidate(data, apply=True)
+        self.assertEqual(rep["rehashed_nodes"], ["core-node"])
+        self.assertEqual(len(rep["ambiguous_edges"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

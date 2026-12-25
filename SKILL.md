@@ -4,7 +4,7 @@ description: >-
   Zero-dependency fractional C-suite OS for founders, PMs, executives, and investors: deterministic financial/DD calculators, 2nd Brain knowledge graph, RU/EN/Chat/UI Anti-Slop linter, and executive playbooks. Use for strategy, unit economics, prioritization, or high-stakes decisions.
 ---
 
-# Founder Copilot (v6.0)
+# Founder Copilot (v6.1)
 
 **Author:** Abylai B. · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
@@ -24,7 +24,7 @@ Universal operating system and fractional C-suite for founders, executives, and 
 
 | Goal | First Step | File or Tool |
 |---|---|---|
-| Agent 2nd Brain (Token Saver) | Query BM25+PageRank graph, `affected`, `path`, `ingest` + `savings.py` | `scripts/memory_graph.py`, `scripts/savings.py`, `.agent/BRAIN/MAP.md` |
+| Agent 2nd Brain (Token Saver) | Query BM25+PageRank, `capsule`, `dream`, `affected`, `path`, `ingest` + `savings.py` | `scripts/memory_graph.py`, `scripts/savings.py`, `.agent/BRAIN/MAP.md` |
 | Skill & Tool Orchestration | Route to Top-2 non-overlapping skills within budget | `scripts/skill_router.py`, `AGENTS.md` Section 6 |
 | Market Sizing (Monte Carlo) | Model factors & P10/P50/P90 bands | `scripts/market_size.py`, `assets/market-model-example.json` |
 | Cohort Retention & Payback | Transaction-level retention & payback | `scripts/cohort_analysis.py`, `assets/transactions-example.csv` |
@@ -52,6 +52,6 @@ Universal operating system and fractional C-suite for founders, executives, and 
 
 ## File Architecture
 
-- `AGENTS.md` — Constitution 6.0: Passport, Autonomous Skill Lifecycle, 7-Step Anti-Bloat Ladder, Scope Modes, C-Suite (A-I), Profit Doctrine, Hard Stops, Context/2nd Brain Orchestration, Cognitive Integrity & Pre-Send Gates, Anti-Slop (RU/EN/Chat/UI).
+- `AGENTS.md` — Constitution 6.1: Passport, Autonomous Skill Lifecycle, 7-Step Anti-Bloat Ladder, Scope Modes, C-Suite (A-I), Profit Doctrine, Hard Stops, KV-Cache-First/Observation Masking/2nd Brain Orchestration, Cognitive Integrity & Pre-Send Gates, Anti-Slop (RU/EN/Chat/UI).
 - `references/` — Playbooks (`c-suite`, `research`, `profit`, `companion`, `political-strategy`, `power-scale`) and `arsenal.md` (E001-E326 catalog).
-- `scripts/` — 22 stdlib-only Python tools · `tests/` — 69 unit tests · `skills/` — 5 focused entry workflows · `benchmarks/` — reproducible stdlib suite · `assets/` — templates, hooks, and example datasets · `CHANGELOG.md` — release history.
+- `scripts/` — 22 stdlib-only Python tools · `tests/` — 72 unit tests · `skills/` — 5 focused entry workflows · `benchmarks/` — reproducible stdlib suite · `assets/` — templates, hooks, and example datasets · `CHANGELOG.md` — release history.

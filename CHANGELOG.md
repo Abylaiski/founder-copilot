@@ -2,6 +2,13 @@
 
 **Author:** Abylai B. - GitHub: https://github.com/Abylaiski - LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 6.1
+
+- **AST Context Capsules & Offline Memory Consolidation (`scripts/memory_graph.py`):** Added `capsule --symbol <name>` (zero-dep Python `ast` extraction of signature, line range, docstring, imports, and direct callers under 1800 chars to cut orientation output tokens) and `dream --apply` (offline 2nd Brain consolidation: SHA-256 rehash, stale/missing/duplicate/ambiguous-edge audit, and consolidated `MAP.md` rebuild).
+- **Context-Engineering & Quality Doctrine (`AGENTS.md` Section 6):** Integrated KV-Cache-First prefix stability, Code-Mode multi-step batching, Observation Masking (`> 100`-line outputs routed to scratch pointers while keeping error tracebacks visible), and Skeptical Evaluator Done-Contract verification on Tier 2 builds.
+- **Always-On Skill Bloat Audit (`scripts/skill_router.py audit`):** Added `--max-desc-words` (default `60`) detection to flag oversized `SKILL.md` frontmatter descriptions taxing every turn.
+- **Real-Repo Savings & Stricter Anti-Slop (`scripts/savings.py`, `scripts/anti_slop_audit.py`, `references/profit-playbook.md`, `references/companion-playbook.md`):** Shipped real-repo `--repo .` token/cost savings calculator, LinkedIn/prose staccato triad + non-bold label-wall + engagement-bait detectors, GitHub Actions CI, and 4 playbook laws (*Old River Asymmetric Turbine*, *Persistence vs. Stubbornness*, *Client Pruning*, *Reliability Premium*) (72 unit tests passing).
+
 ## 6.0
 
 - **2nd Brain Engine v3 (`scripts/memory_graph.py`, `tests/test_memory_graph.py`):** Fixed `Top Hubs (God Nodes)` visibility bug in `helicopter` view alongside active goals; added edge `provenance` (`verified`/`inferred`/`ambiguous`) & `confidence` with `Ambiguous Links` surfacing; added `affected` (reverse impact traversal), `path` (shortest path), `--max-chars` token budgets, strict exit codes (`0`/`3`/`4`), and zero-dependency `ingest` (Python `ast` + Markdown headings/links).
