@@ -1,0 +1,190 @@
+{
+  "version": "7.0",
+  "description": "Shallow Hierarchical DAG (Root -> 6 Domains -> Leaves + 1-hop cross_edges). Zero always-on token cost.",
+  "domains": {
+    "cfo": "Finance, capital allocation, unit economics, fundraising, pricing, and investor DD",
+    "cto": "Architecture, debugging, migrations, code health, security, reliability/SLO, and AI/cloud cost",
+    "cpo": "Product strategy, scope modes, market sizing, customer discovery, UX ethics, and prioritization",
+    "cmo": "GTM, positioning, outbound communications, anti-slop prose/chat, and narrative defense",
+    "clo": "Term sheets, hostile clauses, regulatory risk, internal politics, and negotiations",
+    "ops": "2nd Brain knowledge graph, skill routing, decision log, ledger, weekly cadence, and self-audit"
+  },
+  "leaves": [
+    {
+      "id": "cfo.unit_econ",
+      "domain": "cfo",
+      "triggers": ["unit economics", "ltv", "cac", "arpa", "churn", "cohort", "payback", "margin", "gross margin", "cm2", "юнит экономика", "маржа", "отток", "когорт", "окупаемость"],
+      "playbook": "references/profit-playbook.md",
+      "scripts": ["scripts/segment_economics.py", "scripts/cohort_analysis.py"],
+      "cross_edges": ["cfo.pricing", "cpo.market"]
+    },
+    {
+      "id": "cfo.pricing",
+      "domain": "cfo",
+      "triggers": ["pricing", "discount", "price hike", "elasticity", "packaging", "tier", "цена", "ценообразование", "скидк", "тариф", "поднять цену", "эластичность"],
+      "playbook": "references/profit-playbook.md",
+      "scripts": ["scripts/pricing_sensitivity.py", "scripts/segment_economics.py"],
+      "cross_edges": ["cfo.unit_econ", "cmo.gtm"]
+    },
+    {
+      "id": "cfo.runway",
+      "domain": "cfo",
+      "triggers": ["runway", "burn rate", "cash flow", "cash", "budget", "breakeven", "survival", "ранвей", "кэш", "деньги", "расход", "бюджет", "кассов"],
+      "playbook": "references/c-suite-playbook.md",
+      "scripts": ["scripts/burn_rate_calculator.py", "scripts/fundraising_model.py"],
+      "cross_edges": ["cto.ai_cost", "cfo.dd"]
+    },
+    {
+      "id": "cfo.dd",
+      "domain": "cfo",
+      "triggers": ["investor", "due diligence", "irr", "moic", "tvpi", "dpi", "fundraising", "valuation", "dilution", "round", "инвестор", "раунд", "оценка", "размытие", "дью дилидженс", "сделка"],
+      "playbook": "references/power-scale-playbook.md",
+      "scripts": ["scripts/investor_dd.py", "scripts/fundraising_model.py"],
+      "cross_edges": ["clo.term_sheet", "cfo.runway"]
+    },
+    {
+      "id": "cto.architecture",
+      "domain": "cto",
+      "triggers": ["architecture", "adr", "rfc", "system design", "monolith", "microservice", "database", "postgres", "migration", "schema", "api design", "архитектур", "миграци", "база данных", "монолит", "микросервис", "дизайн системы", "схема бд"],
+      "playbook": "references/engineering-playbook.md#architecture",
+      "scripts": ["scripts/code_health.py", "scripts/memory_graph.py"],
+      "cross_edges": ["cto.migrations", "cto.tech_debt"]
+    },
+    {
+      "id": "cto.debugging",
+      "domain": "cto",
+      "triggers": ["bug", "debug", "root cause", "crash", "error", "traceback", "regression", "broken", "fix", "баг", "отладк", "ошибк", "упал", "сломал", "починить", "трассировк"],
+      "playbook": "references/engineering-playbook.md#debugging",
+      "scripts": ["scripts/memory_graph.py"],
+      "cross_edges": ["cto.slo", "cto.security"]
+    },
+    {
+      "id": "cto.migrations",
+      "domain": "cto",
+      "triggers": ["zero downtime", "backfill", "deploy", "rollback", "release", "rollout", "cutover", "деплой", "откат", "релиз", "без простоя", "бэкфилл"],
+      "playbook": "references/engineering-playbook.md#migrations",
+      "scripts": ["scripts/security_audit.py", "scripts/slo_budget.py"],
+      "cross_edges": ["cto.slo", "cto.architecture"]
+    },
+    {
+      "id": "cto.security",
+      "domain": "cto",
+      "triggers": ["security", "secret", "api key", "token leak", "owasp", "stride", "injection", "sql injection", "auth", "appsec", "vulnerability", "xss", "csrf", "безопасность", "уязвимость", "инъекци", "секрет", "утечк", "авторизац"],
+      "playbook": "references/engineering-playbook.md#security",
+      "scripts": ["scripts/security_audit.py"],
+      "cross_edges": ["clo.term_sheet", "cto.done"]
+    },
+    {
+      "id": "cto.slo",
+      "domain": "cto",
+      "triggers": ["slo", "sla", "sli", "uptime", "downtime", "outage", "incident", "mttr", "postmortem", "error budget", "reliability", "надежность", "простой", "инцидент", "авария", "постмортем", "аптайм"],
+      "playbook": "references/engineering-playbook.md#slo",
+      "scripts": ["scripts/slo_budget.py"],
+      "cross_edges": ["cfo.unit_econ", "cto.debugging"]
+    },
+    {
+      "id": "cto.tech_debt",
+      "domain": "cto",
+      "triggers": ["tech debt", "refactor", "complexity", "loc", "circular import", "performance", "optimize", "latency", "slow", "техдолг", "рефакторинг", "сложность", "производительность", "оптимизиров", "тормозит"],
+      "playbook": "references/engineering-playbook.md#performance",
+      "scripts": ["scripts/code_health.py", "scripts/tech_debt_analyzer.py"],
+      "cross_edges": ["cfo.runway", "cto.architecture"]
+    },
+    {
+      "id": "cto.ai_cost",
+      "domain": "cto",
+      "triggers": ["ai cost", "llm cost", "gpu", "api cost", "inference", "self host", "cloud cost", "aws", "token cost", "финопс", "облако", "сервер", "стоимость ии", "токены", "инференс"],
+      "playbook": "references/engineering-playbook.md#performance",
+      "scripts": ["scripts/ai_cost_economics.py", "scripts/savings.py"],
+      "cross_edges": ["cfo.runway", "cfo.unit_econ"]
+    },
+    {
+      "id": "cto.done",
+      "domain": "cto",
+      "triggers": ["code review", "pr review", "done contract", "verify build", "ready to ship", "ревью кода", "проверь pr", "готово к релизу"],
+      "playbook": "references/engineering-playbook.md#done",
+      "scripts": ["scripts/security_audit.py", "scripts/code_health.py"],
+      "cross_edges": ["cto.security", "ops.audit"]
+    },
+    {
+      "id": "cpo.strategy",
+      "domain": "cpo",
+      "triggers": ["roadmap", "prioritize", "score", "bet", "scope", "mvp", "strategy", "pivot", "feature", "стратег", "роадмап", "приоритет", "скоуп", "фича", "пивот", "гипотез"],
+      "playbook": "references/profit-playbook.md",
+      "scripts": ["scripts/opportunity_score.py", "scripts/skill_eval.py"],
+      "cross_edges": ["cfo.unit_econ", "cpo.market"]
+    },
+    {
+      "id": "cpo.market",
+      "domain": "cpo",
+      "triggers": ["market size", "tam", "sam", "som", "monte carlo", "jtbd", "discovery", "interview", "competitor", "рынок", "емкость", "исследован", "конкурент", "интервью"],
+      "playbook": "references/research-playbook.md",
+      "scripts": ["scripts/market_size.py", "scripts/ledger.py"],
+      "cross_edges": ["cfo.pricing", "cpo.strategy"]
+    },
+    {
+      "id": "cpo.ux_ethics",
+      "domain": "cpo",
+      "triggers": ["ux", "ui", "design", "dark pattern", "frontend", "landing", "дизайн", "интерфейс", "лендинг", "верстк", "дарк паттерн"],
+      "playbook": "references/c-suite-playbook.md",
+      "scripts": ["scripts/ethical_design_audit.py", "scripts/anti_slop_audit.py"],
+      "cross_edges": ["cmo.comms"]
+    },
+    {
+      "id": "cmo.gtm",
+      "domain": "cmo",
+      "triggers": ["gtm", "go to market", "launch", "growth", "positioning", "distribution", "channel", "seo", "запуск", "продвижен", "дистрибуц", "позиционирован", "рост", "канал продаж"],
+      "playbook": "references/profit-playbook.md",
+      "scripts": ["scripts/pricing_sensitivity.py", "scripts/anti_slop_audit.py"],
+      "cross_edges": ["cfo.pricing", "cmo.comms"]
+    },
+    {
+      "id": "cmo.comms",
+      "domain": "cmo",
+      "triggers": ["anti slop", "linkedin", "post", "email", "telegram", "slack", "dm", "copy", "pitch", "pr", "crisis pr", "текст", "пост", "письм", "чат", "рассылк", "питч", "слоп", "переписк"],
+      "playbook": "references/power-scale-playbook.md",
+      "scripts": ["scripts/anti_slop_audit.py", "scripts/skill_eval.py"],
+      "cross_edges": ["clo.politics"]
+    },
+    {
+      "id": "clo.term_sheet",
+      "domain": "clo",
+      "triggers": ["term sheet", "legal", "contract", "clause", "liquidation preference", "anti dilution", "vesting", "compliance", "gdpr", "terms", "договор", "контракт", "термшит", "юрист", "комплаенс", "штраф"],
+      "playbook": "references/c-suite-playbook.md",
+      "scripts": ["scripts/term_sheet_analyzer.py", "scripts/decision_log.py"],
+      "cross_edges": ["cfo.dd", "clo.politics"]
+    },
+    {
+      "id": "clo.politics",
+      "domain": "clo",
+      "triggers": ["politics", "board", "veto", "negotiation", "conflict", "stakeholder", "sabotage", "burnout", "solo founder", "переговор", "конфликт", "совет директоров", "политик", "манипуляц", "выгоран"],
+      "playbook": "references/political-strategy-playbook.md",
+      "scripts": ["scripts/decision_log.py"],
+      "cross_edges": ["cmo.comms", "ops.cadence"]
+    },
+    {
+      "id": "ops.brain",
+      "domain": "ops",
+      "triggers": ["2nd brain", "second brain", "memory graph", "capsule", "dream", "helicopter", "context", "token", "skill router", "память", "граф", "контекст", "роутер", "токены", "скилл"],
+      "playbook": "references/arsenal.md",
+      "scripts": ["scripts/memory_graph.py", "scripts/skill_router.py", "scripts/savings.py"],
+      "cross_edges": ["ops.audit"]
+    },
+    {
+      "id": "ops.cadence",
+      "domain": "ops",
+      "triggers": ["weekly review", "decision log", "ledger", "team registry", "retro", "blindspot", "еженедельн", "журнал решений", "реестр", "ретро"],
+      "playbook": "references/companion-playbook.md",
+      "scripts": ["scripts/weekly_review.py", "scripts/decision_log.py", "scripts/build_team_registry.py"],
+      "cross_edges": ["ops.audit", "cfo.runway"]
+    },
+    {
+      "id": "ops.audit",
+      "domain": "ops",
+      "triggers": ["gap audit", "self audit", "cleanup", "scratch", "integrity", "аудит", "самопроверк", "чистка", "целостность"],
+      "playbook": "references/arsenal.md",
+      "scripts": ["scripts/gap_audit.py", "scripts/scratch_cleanup.py"],
+      "cross_edges": ["ops.brain", "cto.security"]
+    }
+  ]
+}

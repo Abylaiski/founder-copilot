@@ -10,6 +10,7 @@ Zero external dependencies (Python 3 stdlib only).
 Commands:
   skill_router.py index --skills-dir ~/.agents/skills [--scripts-dir scripts] [--out .agent/BRAIN/skills_index.json]
   skill_router.py route --q "pricing unit economics" [--top 2] [--max-tokens 4000] [--json]
+  skill_router.py dispatch --q "postgres migration cloud cost" [--graph references/routing_graph.json] [--max-leaves 2] [--json]
   skill_router.py audit [--index .agent/BRAIN/skills_index.json] [--json]
 """
 import argparse
@@ -240,6 +241,179 @@ def route_query(index_data, query_text, top=2, max_tokens=4000):
     }
 
 
+DEFAULT_ROUTING_GRAPH = os.path.join("references", "routing_graph.json")
+
+
+def load_routing_graph(path=None):
+    target = path or DEFAULT_ROUTING_GRAPH
+    if not os.path.isfile(target):
+        base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        alt = os.path.join(base, "references", "routing_graph.json")
+        if os.path.isfile(alt):
+            target = alt
+        else:
+            raise FileNotFoundError(f"Routing graph not found: {target}")
+    with open(target, encoding="utf-8") as fh:
+        return json.load(fh), target
+
+
+def validate_routing_graph(graph, repo_root):
+    errors = []
+    domains = graph.get("domains", {})
+    leaves = graph.get("leaves", [])
+    seen = set()
+    for leaf in leaves:
+        lid = leaf.get("id", "")
+        if not lid:
+            errors.append("leaf missing id")
+            continue
+        if lid in seen:
+            errors.append(f"duplicate leaf id: {lid}")
+        seen.add(lid)
+        if leaf.get("domain") not in domains:
+            errors.append(f"{lid}: unknown domain '{leaf.get('domain')}'")
+        pb = (leaf.get("playbook") or "").split("#", 1)[0]
+        if pb and not os.path.isfile(os.path.join(repo_root, pb)):
+            errors.append(f"{lid}: missing playbook '{pb}'")
+        for sc in leaf.get("scripts", []):
+            if not os.path.isfile(os.path.join(repo_root, sc)):
+                errors.append(f"{lid}: missing script '{sc}'")
+    for leaf in leaves:
+        for edge in leaf.get("cross_edges", []):
+            if edge not in seen:
+                errors.append(f"{leaf.get('id')}: broken cross_edge '{edge}'")
+    return errors
+
+
+def dispatch_query(graph, query_text, max_leaves=2, include_cross_edge=True):
+    """Shallow Hierarchical DAG dispatch: score leaves by trigger + BM25, expand 1-hop cross-edge."""
+    leaves = graph.get("leaves", [])
+    by_id = {lf["id"]: lf for lf in leaves}
+    q_low = (query_text or "").lower()
+    q_toks = set(tokenize(query_text))
+
+    docs = []
+    for lf in leaves:
+        blob = " ".join([
+            lf["id"].replace(".", " ").replace("_", " "),
+            lf.get("domain", ""),
+            " ".join(lf.get("triggers", [])),
+            " ".join(lf.get("scripts", [])),
+        ])
+        docs.append({"item": lf, "toks": tokenize(blob)})
+
+    N = len(docs) or 1
+    df = Counter()
+    for d in docs:
+        for t in set(d["toks"]):
+            df[t] += 1
+    avgdl = sum(len(d["toks"]) for d in docs) / N or 1.0
+
+    scored = []
+    for d in docs:
+        lf = d["item"]
+        tf = Counter(d["toks"])
+        dl = len(d["toks"]) or 1
+        bm25 = 0.0
+        for qt in q_toks:
+            if qt not in tf:
+                continue
+            idf = math.log(1.0 + (N - df[qt] + 0.5) / (df[qt] + 0.5))
+            num = tf[qt] * 2.5
+            den = tf[qt] + 1.5 * (0.25 + 0.75 * (dl / avgdl))
+            bm25 += idf * (num / den)
+
+        # Direct phrase/stem trigger boost for high precision
+        trig_bonus = 0.0
+        matched_triggers = []
+        for tr in lf.get("triggers", []):
+            tl = tr.lower()
+            if tl in q_low:
+                trig_bonus += 2.5 if " " in tl else 1.5
+                matched_triggers.append(tr)
+
+        total = round(bm25 + trig_bonus, 3)
+        if total > 0:
+            scored.append((total, lf, matched_triggers))
+
+    scored.sort(key=lambda x: (-x[0], x[1]["id"]))
+    selected = []
+    selected_ids = set()
+    for score, lf, trs in scored:
+        if len(selected) >= max_leaves:
+            break
+        selected.append({
+            "id": lf["id"],
+            "domain": lf["domain"],
+            "score": score,
+            "role": "primary" if not selected else "secondary",
+            "playbook": lf.get("playbook"),
+            "scripts": lf.get("scripts", []),
+            "matched_triggers": trs[:5],
+        })
+        selected_ids.add(lf["id"])
+
+    # Fill 2nd slot with top 1-hop cross_edge from primary if only 1 strong hit
+    cross_hint = None
+    if include_cross_edge and selected:
+        primary = by_id[selected[0]["id"]]
+        for edge in primary.get("cross_edges", []):
+            if edge in by_id and edge not in selected_ids:
+                tgt = by_id[edge]
+                cross_hint = {
+                    "id": tgt["id"],
+                    "domain": tgt["domain"],
+                    "playbook": tgt.get("playbook"),
+                    "scripts": tgt.get("scripts", []),
+                }
+                break
+
+    domains_active = []
+    for s in selected:
+        if s["domain"] not in domains_active:
+            domains_active.append(s["domain"])
+
+    return {
+        "query": query_text,
+        "domains": domains_active,
+        "selected_leaves": selected,
+        "cross_edge_hint": cross_hint,
+        "max_leaves": max_leaves,
+        "spawn_subagent": False,
+        "note": "Load only listed playbook #section(s) and scripts; spawn subagent only for >3 file reads or heavy I/O.",
+    }
+
+
+def cmd_dispatch(a):
+    graph, gpath = load_routing_graph(a.graph)
+    if a.validate:
+        root = os.path.dirname(os.path.dirname(os.path.abspath(gpath)))
+        errs = validate_routing_graph(graph, root)
+        if errs:
+            for e in errs:
+                print(f"ERROR: {e}")
+            raise SystemExit(1)
+        print(f"OK: {len(graph.get('domains', {}))} domains, {len(graph.get('leaves', []))} leaves valid ({gpath})")
+        return
+    if not a.q:
+        print("error: --q is required unless --validate is used", file=sys.stderr)
+        raise SystemExit(2)
+    res = dispatch_query(graph, a.q, max_leaves=max(1, a.max_leaves))
+    if a.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return
+    if not res["selected_leaves"]:
+        print("dispatch: Tier 0 (no leaf matched; answer directly without loading extra playbooks)")
+        return
+    print(f"dispatch: domains={','.join(res['domains'])} | q={res['query']}")
+    for s in res["selected_leaves"]:
+        scr = ", ".join(s["scripts"]) if s["scripts"] else "-"
+        print(f"  [{s['role']}] {s['id']} (score={s['score']}) -> {s['playbook']} | scripts: {scr}")
+    if res["cross_edge_hint"]:
+        ch = res["cross_edge_hint"]
+        print(f"  [cross-edge] {ch['id']} ({ch['domain']}) -> {ch['playbook']} | scripts: {', '.join(ch['scripts'])}")
+
+
 def cmd_index(a):
     data = build_index(a.skills_dir, scripts_dir=a.scripts_dir)
     save_index(a.out, data)
@@ -327,6 +501,14 @@ def main(argv=None):
     p_rt.add_argument("--index", default=DEFAULT_INDEX)
     p_rt.add_argument("--json", action="store_true")
     p_rt.set_defaults(fn=cmd_route)
+
+    p_dsp = sub.add_parser("dispatch", help="Shallow DAG dispatch: map query to domain + Top-K leaves + cross-edge")
+    p_dsp.add_argument("--q", default="", help="Task description or RU/EN keywords")
+    p_dsp.add_argument("--graph", default=None, help="Path to routing_graph.json")
+    p_dsp.add_argument("--max-leaves", type=int, default=2, help="Max leaves to load (default 2)")
+    p_dsp.add_argument("--validate", action="store_true", help="Validate all graph paths and cross_edges")
+    p_dsp.add_argument("--json", action="store_true")
+    p_dsp.set_defaults(fn=cmd_dispatch)
 
     p_aud = sub.add_parser("audit", help="Audit skill catalog overhead, bloated descriptions, and overlapping collisions")
     p_aud.add_argument("--index", default=DEFAULT_INDEX)

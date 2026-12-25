@@ -2,6 +2,12 @@
 
 **Author:** Abylai B. - GitHub: https://github.com/Abylaiski - LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 7.0
+
+- **Shallow Hierarchical DAG Router (`references/routing_graph.json`, `scripts/skill_router.py dispatch`, `scripts/gap_audit.py`):** Replaced flat tool lookup with a 3-level DAG (`founder-copilot` -> 6 orthogonal domains `cfo`/`cto`/`cpo`/`cmo`/`clo`/`ops` -> 22 RU/EN leaves + 1-hop `cross_edges`). Adds zero always-on tokens while scaling to new capabilities, validates all graph paths and edges in `gap_audit.py`, and spawns subagents only for heavy I/O.
+- **Engineering & Reliability Wing (`references/engineering-playbook.md`, `scripts/security_audit.py`, `scripts/code_health.py`, `scripts/slo_budget.py`):** Closed the business-vs-tech gap with an anchor-addressable CTO/Staff Eng playbook (ADR/RFC, systematic debugging, expand-and-contract migrations, STRIDE-lite security, SLI/SLO incident protocol, Done-Contract) plus 3 zero-dep stdlib scanners: static secret/SQL/dangerous-call audit, Python AST complexity/cycle/debt analyzer, and SLO error budget linked to downtime revenue at risk.
+- **Business Pricing Simulator & Entry Skills (`scripts/pricing_sensitivity.py`, `skills/fc-arch-review`, `skills/fc-gtm-pricing`):** Added exact breakeven volume & gross-profit sensitivity matrix for price hikes and discounts, plus 2 thin entry skills (7 total, 26 stdlib scripts).
+
 ## 6.1
 
 - **AST Context Capsules & Offline Memory Consolidation (`scripts/memory_graph.py`):** Added `capsule --symbol <name>` (zero-dep Python `ast` extraction of signature, line range, docstring, imports, and direct callers under 1800 chars to cut orientation output tokens) and `dream --apply` (offline 2nd Brain consolidation: SHA-256 rehash, stale/missing/duplicate/ambiguous-edge audit, and consolidated `MAP.md` rebuild).

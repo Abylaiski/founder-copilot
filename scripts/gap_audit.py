@@ -141,7 +141,37 @@ def audit(root):
                     if int(m_cnt.group(1)) != actual_scripts:
                         errors.append(f"script count drift: doc says {m_cnt.group(1)}, actual scripts/*.py = {actual_scripts}")
 
-    # 4. универсальность и старые имена
+    # 4. проверка DAG routing_graph.json (если есть)
+    rg_path = os.path.join(root, "references", "routing_graph.json")
+    if os.path.isfile(rg_path):
+        try:
+            import json as _json
+            with open(rg_path, encoding="utf-8") as fh:
+                rg = _json.load(fh)
+            doms = rg.get("domains", {})
+            leaves = rg.get("leaves", [])
+            lids = set()
+            for lf in leaves:
+                lid = lf.get("id", "")
+                if not lid or lid in lids:
+                    errors.append(f"routing_graph.json: invalid or duplicate leaf id '{lid}'")
+                lids.add(lid)
+                if lf.get("domain") not in doms:
+                    errors.append(f"routing_graph.json: {lid} unknown domain '{lf.get('domain')}'")
+                pb = (lf.get("playbook") or "").split("#", 1)[0]
+                if pb and not os.path.exists(os.path.join(root, pb)):
+                    errors.append(f"routing_graph.json: {lid} missing playbook '{pb}'")
+                for sc in lf.get("scripts", []):
+                    if not os.path.exists(os.path.join(root, sc)):
+                        errors.append(f"routing_graph.json: {lid} missing script '{sc}'")
+            for lf in leaves:
+                for edge in lf.get("cross_edges", []):
+                    if edge not in lids:
+                        errors.append(f"routing_graph.json: {lf.get('id')} broken cross_edge '{edge}'")
+        except Exception as exc:
+            errors.append(f"routing_graph.json: parse error: {exc}")
+
+    # 5. универсальность и старые имена
     for label, text in docs.items():
         for w in VENDOR_WORDS:
             if re.search(r"\b" + re.escape(w) + r"\b", text):

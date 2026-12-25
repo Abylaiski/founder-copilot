@@ -6,3 +6,6 @@ __pycache__/
 scratchpad/
 .DS_Store
 Thumbs.db
+.env
+*.pem
+*.key

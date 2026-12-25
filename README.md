@@ -1,12 +1,12 @@
-# Founder Copilot (v6.1)
+# Founder Copilot (v7.0)
 
 ### −95.4% tokens vs smart `grep+top-3` (−99.7% vs raw scan). 5/5 recall. 0 dependencies.
 
 [![CI](https://github.com/Abylaiski/founder-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Abylaiski/founder-copilot/actions/workflows/ci.yml)
-[![Tests: 72 passing](https://img.shields.io/badge/Tests-72%20passing-brightgreen.svg)](tests/)
+[![Tests: 81 passing](https://img.shields.io/badge/Tests-81%20passing-brightgreen.svg)](tests/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20(Python%20stdlib)-brightgreen.svg)]()
 [![Skills.sh Compatible](https://img.shields.io/badge/Skills.sh-compatible-success.svg)](https://www.skills.sh/abylaiski/founder-copilot/founder-copilot)
-[![Release: v6.1.0](https://img.shields.io/badge/Release-v6.1.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases/tag/v6.1.0)
+[![Release: v7.0.0](https://img.shields.io/badge/Release-v7.0.0-blueviolet.svg)](https://github.com/Abylaiski/founder-copilot/releases/tag/v7.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ![Founder Copilot v6.0 Reproducible Benchmark and Token Savings](assets/benchmark-hero.jpg)
@@ -17,7 +17,7 @@
 
 I audited the top 10 AI agent skills on GitHub (300k+ stars). One famous YC framework burned **7.4x-11x more API tokens** on simple tasks; another dumped **346 skills** into context; meanwhile my own agent was hallucinating unit economics in prose and sending robotic corporate memos in Telegram.
 
-So I built a **zero-dependency Fractional C-Suite OS in pure Python 3 stdlib**: a local BM25 + PageRank 2nd Brain that budgets context *before* the LLM sees it, **22 deterministic calculators** (finance, cohorts, DD, IRR, token savings), and a RU/EN/Chat/UI Anti-Slop linter. No `pip install`. No API keys. No telemetry.
+So I built a **zero-dependency Fractional C-Suite & Engineering OS in pure Python 3 stdlib**: a Shallow Hierarchical DAG router (`cfo`/`cto`/`cpo`/`cmo`/`clo`/`ops` + 1-hop cross-edges, 0 always-on tokens), a local BM25 + PageRank 2nd Brain that budgets context *before* the LLM sees it, **26 deterministic calculators** (finance, pricing, cohorts, DD, IRR, security scan, AST code health, SLO error budgets, token savings), and a RU/EN/Chat/UI Anti-Slop linter. No `pip install`. No API keys. No telemetry.
 
 ---
 
@@ -35,7 +35,9 @@ Or install individual focused entry skills (`skills/`):
 
 ```bash
 npx skills add Abylaiski/founder-copilot@fc-ceo-review -y
+npx skills add Abylaiski/founder-copilot@fc-arch-review -y
 npx skills add Abylaiski/founder-copilot@fc-unit-econ -y
+npx skills add Abylaiski/founder-copilot@fc-gtm-pricing -y
 npx skills add Abylaiski/founder-copilot@fc-anti-slop -y
 npx skills add Abylaiski/founder-copilot@fc-brain -y
 npx skills add Abylaiski/founder-copilot@fc-investor-dd -y
@@ -70,9 +72,9 @@ Run locally on this **real 55-file repository** (overlapping vocabulary, zero sy
 
 ## How `founder-copilot` Compares
 
-| Capability | `founder-copilot` (v6.0) | `gstack` | `ponytail` | `graphify` | `ECC` / mega-packs |
+| Capability | `founder-copilot` (v7.0) | `gstack` | `ponytail` | `graphify` | `ECC` / mega-packs |
 |---|---|---|---|---|---|
-| **Fractional C-Suite & Unit Economics** | **22 stdlib calculators** (CFO/CLO/CTO/DD) | Review prompts only | Coding only | Code graph only | Prompt packs / Node deps |
+| **Fractional C-Suite & Engineering OS** | **26 stdlib calculators** (CFO/CTO/CLO/DD/SLO/Sec) | Review prompts only | Coding only | Code graph only | Prompt packs / Node deps |
 | **Zero External Dependencies** | **100% Python stdlib** (0 telemetry) | Bun + Node.js | Node + Band hooks | `tree-sitter` + `uvx` | Heavy `node_modules` |
 | **2nd Brain Knowledge Graph** | **Decisions + Code AST + SHA-256 + `affected`** | None | None | Code AST + PDF | Session hooks |
 | **Anti-Slop (RU / EN / Chat / UI)** | **Deterministic linter + `--fix`** | None | Code brevity only | None | None |
@@ -100,7 +102,7 @@ python3 scripts/anti_slop_audit.py --text "Привет — вот «файл»"
 
 ---
 
-## Included Tooling (22 Zero-Dependency Scripts)
+## Included Tooling (26 Zero-Dependency Scripts)
 
 | Script | Purpose | Command |
 |---|---|---|
@@ -137,7 +139,7 @@ python3 scripts/gap_audit.py --root .
 python3 benchmarks/run_benchmark.py
 ```
 
-All 72 unit tests run in ~3 seconds with zero external dependencies.
+All 81 unit tests run in ~4 seconds with zero external dependencies.
 
 ---
 
