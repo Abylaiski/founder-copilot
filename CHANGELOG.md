@@ -2,6 +2,10 @@
 
 **Author:** Abylai B. - GitHub: https://github.com/Abylaiski - LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 7.1
+
+- **Real Project-Scoped Skill Installer (`scripts/skill_installer.py`, `tests/test_skill_installer.py`):** Replaced the prose-only "Autonomous Skill Lifecycle" claim in `AGENTS.md` with a deterministic stdlib wrapper around `npx skills` (requires Node/`npx` and internet for live registry calls). Supports `find`, `install` (always passes `-p -y`, never `-g`, validates package names against flag/shell injection, requires explicit `--approve` gate, auto-scans installed skill files via `scripts/security_audit.py`, and logs to `.agent/DECISIONS.csv`), and `remove` (27 stdlib scripts, 86 unit tests passing).
+
 ## 7.0
 
 - **Shallow Hierarchical DAG Router (`references/routing_graph.json`, `scripts/skill_router.py dispatch`, `scripts/gap_audit.py`):** Replaced flat tool lookup with a 3-level DAG (`founder-copilot` -> 6 orthogonal domains `cfo`/`cto`/`cpo`/`cmo`/`clo`/`ops` -> 22 RU/EN leaves + 1-hop `cross_edges`). Adds zero always-on tokens while scaling to new capabilities, validates all graph paths and edges in `gap_audit.py`, and spawns subagents only for heavy I/O.

@@ -167,7 +167,7 @@
       "domain": "ops",
       "triggers": ["2nd brain", "second brain", "memory graph", "capsule", "dream", "helicopter", "context", "token", "skill router", "память", "граф", "контекст", "роутер", "токены", "скилл"],
       "playbook": "references/arsenal.md",
-      "scripts": ["scripts/memory_graph.py", "scripts/skill_router.py", "scripts/savings.py"],
+      "scripts": ["scripts/memory_graph.py", "scripts/skill_router.py", "scripts/skill_installer.py", "scripts/savings.py"],
       "cross_edges": ["ops.audit"]
     },
     {

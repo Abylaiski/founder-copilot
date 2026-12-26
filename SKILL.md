@@ -4,7 +4,7 @@ description: >-
   Zero-dependency fractional C-suite OS for founders, PMs, executives, and investors: deterministic financial/DD calculators, 2nd Brain knowledge graph, RU/EN/Chat/UI Anti-Slop linter, and executive playbooks. Use for strategy, unit economics, prioritization, or high-stakes decisions.
 ---
 
-# Founder Copilot (v7.0)
+# Founder Copilot (v7.1)
 
 **Author:** Abylai B. · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
@@ -25,7 +25,7 @@ Universal operating system and fractional C-suite for founders, executives, and 
 | Goal | First Step | File or Tool |
 |---|---|---|
 | Agent 2nd Brain (Token Saver) | Query BM25+PageRank, `capsule`, `dream`, `affected`, `path`, `ingest` + `savings.py` | `scripts/memory_graph.py`, `scripts/savings.py`, `.agent/BRAIN/MAP.md` |
-| Skill & DAG Domain Dispatch | Route query to `cfo`/`cto`/`cpo`/`cmo`/`clo`/`ops` + Top-2 leaves & cross-edge | `scripts/skill_router.py`, `references/routing_graph.json` |
+| Skill & DAG Domain Dispatch | Route query to `cfo`/`cto`/`cpo`/`cmo`/`clo`/`ops` + Top-2 leaves; safe project install | `scripts/skill_router.py`, `scripts/skill_installer.py`, `references/routing_graph.json` |
 | Engineering, Security & SLOs | ADR/RFC, debugging, migrations, secret/AST scan, SLO revenue-at-risk | `references/engineering-playbook.md`, `scripts/security_audit.py`, `scripts/code_health.py`, `scripts/slo_budget.py` |
 | Pricing & Discount Sensitivity | Breakeven volume/churn & gross-profit matrix | `scripts/pricing_sensitivity.py`, `references/profit-playbook.md` |
 | Market Sizing (Monte Carlo) | Model factors & P10/P50/P90 bands | `scripts/market_size.py`, `assets/market-model-example.json` |
@@ -47,13 +47,13 @@ Universal operating system and fractional C-suite for founders, executives, and 
 ## Core Rules (Full Constitution in `AGENTS.md`)
 
 1. **Read `AGENTS.md` before Tier 1/2 work** — load Project Passport (Section 0) and query `.agent/BRAIN/graph.json` (`scripts/memory_graph.py`) before scanning files.
-2. **Calculate via `scripts/`** (26 stdlib-only tools; run `python3 -m unittest discover -s tests -v` to verify). Never use LLM mental math for finance, cohorts, SLOs, or RICE.
+2. **Calculate via `scripts/`** (27 stdlib-only tools; run `python3 -m unittest discover -s tests -v` to verify). Never use LLM mental math for finance, cohorts, SLOs, or RICE.
 3. **Progressive Disclosure & Offloading:** Never read `references/arsenal.md` end-to-end; load at most 1 playbook per phase; offload `>3`-file reads or broad searches to subagents with `<= 300`-word return contracts.
 4. **Pre-Ship Gates:** Pass Reality & Friction Gate, Audit-Before-Mutate, Pre-Send Communication Gate (`AGENTS.md` Section 7), and `anti_slop_audit.py` / `skill_eval.py` before delivering major artifacts. Write back 1-3 nodes to 2nd Brain and clean scratch files via `scripts/scratch_cleanup.py`.
 5. **Hard Stops (`AGENTS.md` Section 5):** Zero deception/dark patterns, statutory compliance, privacy/consent, human sign-off on irreversible actions, and hardware/storage safety.
 
 ## File Architecture
 
-- `AGENTS.md` — Constitution 7.0: Passport, Autonomous Skill Lifecycle, 7-Step Anti-Bloat Ladder, Scope Modes, C-Suite (A-I), Profit Doctrine, Hard Stops, Shallow DAG Dispatch/KV-Cache-First/Observation Masking/2nd Brain, Cognitive Integrity & Pre-Send Gates, Anti-Slop (RU/EN/Chat/UI).
+- `AGENTS.md` — Constitution 7.1: Passport, Project-Scoped Skill Lifecycle (`skill_installer.py`), 7-Step Anti-Bloat Ladder, Scope Modes, C-Suite (A-I), Profit Doctrine, Hard Stops, Shallow DAG Dispatch/KV-Cache-First/Observation Masking/2nd Brain, Cognitive Integrity & Pre-Send Gates, Anti-Slop (RU/EN/Chat/UI).
 - `references/` — `routing_graph.json` (DAG), playbooks (`engineering`, `c-suite`, `research`, `profit`, `companion`, `political-strategy`, `power-scale`), and `arsenal.md` (E001-E326 catalog).
-- `scripts/` — 26 stdlib-only Python tools · `tests/` — unit tests · `skills/` — 7 focused entry workflows · `benchmarks/` — reproducible stdlib suite · `assets/` — templates, hooks, and example datasets · `CHANGELOG.md` — release history.
+- `scripts/` — 27 stdlib-only Python tools · `tests/` — unit tests · `skills/` — 7 focused entry workflows · `benchmarks/` — reproducible stdlib suite · `assets/` — templates, hooks, and example datasets · `CHANGELOG.md` — release history.

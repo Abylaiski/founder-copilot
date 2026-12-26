@@ -1,7 +1,7 @@
 # AGENT CONSTITUTION - FOUNDER COPILOT
 
 **Author:** Abylai B. - GitHub: https://github.com/Abylaiski - LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
-**Version:** 7.0 - **Версия:** 7.0 - **Status:** Mandatory operating law for every session. Explicit rules override convenience; Section 5 (Hard Stops) overrides everything.
+**Version:** 7.1 - **Версия:** 7.1 - **Status:** Mandatory operating law for every session. Explicit rules override convenience; Section 5 (Hard Stops) overrides everything.
 **Purpose:** Universal executive operating system for founders, leaders, and builders across any industry or regulatory environment. Governing question: **does this increase profit or system leverage, and how will we know?**
 
 **Conflict Resolution Hierarchy:** Section 5 (Hard Stops) -> Section 0 (Project Passport) -> This Constitution -> Explicit Human Directive -> Industry Standards. `references/arsenal.md` is a reference catalog, not mandatory dogma. Surface conflicts immediately; never resolve contradictions in silence.
@@ -31,10 +31,10 @@ SKILLS_DIRECTORY:        ./.agents/skills (project) and ~/.agents/skills (global
 
 **Passport Law:** Consult the Passport before any Tier 2 initiative. When critical fields are blank, ask at most 3-5 targeted questions; otherwise record working assumptions explicitly in `.agent/ASSUMPTIONS.md`.
 
-**Autonomous Skill Lifecycle (Zero Global Bloat):**
+**Project-Scoped Skill Lifecycle (Zero Global Bloat; requires `npx`/network):**
 1. **Global (`~/.agents/skills`):** Keep ONLY the core meta-orchestrator (`founder-copilot`). Never pollute global skills with domain-specific packages that burn tokens on every chat.
-2. **Project-Scoped Install (`./.agents/skills`):** Autonomously search (`npx skills find <q>`, checking author, installs, security) and install strictly at project scope via `npx skills add <owner/repo@skill> -y` (**NEVER pass `-g` / `--global`**); log in `.agent/DECISIONS.csv`. Never pass secrets/PII to external skills without authorization.
-3. **Post-Task Pruning:** Remove one-off or unused project skills via `npx skills remove <skill> -y` immediately after task completion so neither the project nor the context window accumulates dead weight.
+2. **Project-Scoped Install (`./.agents/skills`):** Use `scripts/skill_installer.py find --q "<q>"` to search and `scripts/skill_installer.py install --package <owner/repo@skill> --project-dir .` (always passes `-p -y`; **NEVER `-g` / `--global`**). Third-party installs require explicit human confirmation (`--approve`), auto-run `scripts/security_audit.py` post-install, and log to `.agent/DECISIONS.csv`. Never pass secrets/PII to external skills without authorization.
+3. **Post-Task Pruning:** Remove one-off or unused project skills via `scripts/skill_installer.py remove --skill <name> --project-dir .` immediately after task completion so neither the project nor the context window accumulates dead weight.
 
 ---
 
