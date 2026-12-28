@@ -183,6 +183,19 @@ class AntiSlopAuditTests(unittest.TestCase):
         self.assertIn("engagement_bait_closer", rules)
         self.assertGreater(res["slop_score"], 25)
 
+    def test_chat_catches_ticket_id_parens_and_inline_date(self):
+        overcited = "По DS-613 делаем фото (2-4 кадра с разных ракурсов), как писали 17.12."
+        res_bad = asa.audit_text(overcited, profile="chat")
+        rules = {f["rule"] for f in res_bad["findings"]}
+        self.assertIn("chat_ticket_id", rules)
+        self.assertIn("chat_paren_overload", rules)
+        self.assertIn("chat_inline_date", rules)
+
+        real_human = "Да, сейчас упор на фото. Те поля были для варианта без них, в эту задачу их не закладываем. Если потом понадобятся, добавим отдельно."
+        res_ok = asa.audit_text(real_human, profile="chat")
+        self.assertEqual(res_ok["slop_score"], 0)
+        self.assertEqual(res_ok["grade"], "CLEAN")
+
 
 if __name__ == "__main__":
     unittest.main()

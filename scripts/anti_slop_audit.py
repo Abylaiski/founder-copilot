@@ -284,6 +284,33 @@ def audit_text(text, profile="human"):
                 "points": 8,
                 "detail": f"Excessive exclamation marks in chat ({prose_only.count('!')}).",
             })
+        ticket_hits = re.findall(r"\b[A-Z]{2,6}-\d{2,6}\b", prose_only)
+        if ticket_hits:
+            pts = min(14, 7 * len(ticket_hits))
+            score += pts
+            findings.append({
+                "rule": "chat_ticket_id",
+                "points": pts,
+                "detail": f"Internal ticket ID in chat reply ({', '.join(ticket_hits[:3])}).",
+            })
+        paren_hits = re.findall(r"\([^()\n]{4,}\)", prose_only)
+        if paren_hits:
+            pts = min(12, 6 * len(paren_hits))
+            score += pts
+            findings.append({
+                "rule": "chat_paren_overload",
+                "points": pts,
+                "detail": f"Parenthetical side-note(s) in chat ({len(paren_hits)}).",
+            })
+        date_hits = re.findall(r"(?<![\d.])(?:\d{4}-\d{2}-\d{2}|(?:от\s+)?(?:0?[1-9]|[12]\d|3[01])\.(?:0[1-9]|1[0-2])(?:\.\d{2,4})?)(?![\d%]|\.\d)", prose_only, re.I)
+        if date_hits:
+            pts = min(12, 6 * len(date_hits))
+            score += pts
+            findings.append({
+                "rule": "chat_inline_date",
+                "points": pts,
+                "detail": f"Inline date reference in chat ({', '.join(date_hits[:3])}).",
+            })
 
     score = min(100, score)
     grade = "CLEAN" if score <= 15 else ("WARN" if score <= 35 else "SLOP")
