@@ -2,6 +2,13 @@
 
 **Author:** Abylai B. - GitHub: https://github.com/Abylaiski - LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
+## 7.2
+
+- **Full-Repo Hygiene & Anti-Drift Audit (`gap_audit.py`, `.claude-plugin/*.json`, `agents/openai.yaml`):** Fixed stale `6.1.0` / `22 calculators` / missing `fc-arch-review` and `fc-gtm-pricing` entries in `.claude-plugin/`, replaced legacy `Profit Command` / `$profit-command` in `agents/openai.yaml`, and extended `gap_audit.py` to enforce plugin manifest and `openai.yaml` consistency automatically.
+- **Expanded Live Benchmark & Real SVG Hero (`benchmarks/run_benchmark.py`, `assets/benchmark-demo.svg`):** Added benchmark checks for `DAG Dispatch (RU/EN)` (`4/4` in `1.91ms`) and `Security Audit Scan` (`48 files, 0 findings` in `114.4ms`), regenerated `assets/benchmark-demo.svg` directly from live `v7.2` output instead of an AI-generated hero image.
+- **Live Chat Anti-Slop Detectors (`scripts/anti_slop_audit.py`):** Added `chat_ticket_id`, `chat_paren_overload`, and `chat_inline_date` to `--profile chat` to stop leaking Jira IDs, parenthetical side-notes, and inline dates into casual DM replies (87/87 unit tests passing).
+- **README Landing Upgrade (`README.md`):** Rewrote README to pass `anti_slop_audit.py --profile human` (`0/100 CLEAN`), added a Role-by-Role Quick Start Matrix (CEO/CFO/CTO/CPO/CMO/CLO/Investor), documented all 27 stdlib scripts, and synced every benchmark figure to live output.
+
 ## 7.1
 
 - **Real Project-Scoped Skill Installer (`scripts/skill_installer.py`, `tests/test_skill_installer.py`):** Replaced the prose-only "Autonomous Skill Lifecycle" claim in `AGENTS.md` with a deterministic stdlib wrapper around `npx skills` (requires Node/`npx` and internet for live registry calls). Supports `find`, `install` (always passes `-p -y`, never `-g`, validates package names against flag/shell injection, requires explicit `--approve` gate, auto-scans installed skill files via `scripts/security_audit.py`, and logs to `.agent/DECISIONS.csv`), and `remove` (27 stdlib scripts, 86 unit tests passing).

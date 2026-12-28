@@ -171,7 +171,39 @@ def audit(root):
         except Exception as exc:
             errors.append(f"routing_graph.json: parse error: {exc}")
 
-    # 5. универсальность и старые имена
+    # 5. проверка метаданных плагина и openai.yaml (если есть)
+    import json as _json
+    for mp in (
+        os.path.join(root, ".claude-plugin", "plugin.json"),
+        os.path.join(root, ".claude-plugin", "marketplace.json"),
+    ):
+        if os.path.isfile(mp) and vm:
+            try:
+                with open(mp, encoding="utf-8") as fh:
+                    data = _json.load(fh)
+                ver = vm.group(1)
+                if os.path.basename(mp) == "plugin.json":
+                    pv = data.get("version", "")
+                    if not (pv == ver or pv.startswith(ver + ".")):
+                        errors.append(f"plugin.json version {pv} does not match AGENTS.md {ver}")
+                    for sk_rel in data.get("skills", []):
+                        if not os.path.isdir(os.path.join(root, sk_rel)):
+                            errors.append(f"plugin.json: missing skill dir '{sk_rel}'")
+                else:
+                    for pl in data.get("plugins", []):
+                        pv = pl.get("version", "")
+                        if not (pv == ver or pv.startswith(ver + ".")):
+                            errors.append(f"marketplace.json version {pv} does not match AGENTS.md {ver}")
+            except Exception as exc:
+                errors.append(f"{os.path.basename(mp)}: parse error: {exc}")
+    oai_path = os.path.join(root, "agents", "openai.yaml")
+    if os.path.isfile(oai_path):
+        oai_txt = read(oai_path)
+        for legacy in ("profit-command", "Profit Command"):
+            if legacy in oai_txt:
+                errors.append(f"agents/openai.yaml: legacy name '{legacy}'")
+
+    # 6. универсальность и старые имена
     for label, text in docs.items():
         for w in VENDOR_WORDS:
             if re.search(r"\b" + re.escape(w) + r"\b", text):

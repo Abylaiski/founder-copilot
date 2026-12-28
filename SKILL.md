@@ -4,7 +4,7 @@ description: >-
   Zero-dependency fractional C-suite OS for founders, PMs, executives, and investors: deterministic financial/DD calculators, 2nd Brain knowledge graph, RU/EN/Chat/UI Anti-Slop linter, and executive playbooks. Use for strategy, unit economics, prioritization, or high-stakes decisions.
 ---
 
-# Founder Copilot (v7.1)
+# Founder Copilot (v7.2)
 
 **Author:** Abylai B. · GitHub: https://github.com/Abylaiski · LinkedIn: https://www.linkedin.com/in/abylaibakhtiyarov/
 
@@ -54,6 +54,6 @@ Universal operating system and fractional C-suite for founders, executives, and 
 
 ## File Architecture
 
-- `AGENTS.md` — Constitution 7.1: Passport, Project-Scoped Skill Lifecycle (`skill_installer.py`), 7-Step Anti-Bloat Ladder, Scope Modes, C-Suite (A-I), Profit Doctrine, Hard Stops, Shallow DAG Dispatch/KV-Cache-First/Observation Masking/2nd Brain, Cognitive Integrity & Pre-Send Gates, Anti-Slop (RU/EN/Chat/UI).
+- `AGENTS.md` — Constitution 7.2: Passport, Project-Scoped Skill Lifecycle (`skill_installer.py`), 7-Step Anti-Bloat Ladder, Scope Modes, C-Suite (A-I), Profit Doctrine, Hard Stops, Shallow DAG Dispatch/KV-Cache-First/Observation Masking/2nd Brain, Cognitive Integrity & Pre-Send Gates, Anti-Slop (RU/EN/Chat/UI).
 - `references/` — `routing_graph.json` (DAG), playbooks (`engineering`, `c-suite`, `research`, `profit`, `companion`, `political-strategy`, `power-scale`), and `arsenal.md` (E001-E326 catalog).
 - `scripts/` — 27 stdlib-only Python tools · `tests/` — unit tests · `skills/` — 7 focused entry workflows · `benchmarks/` — reproducible stdlib suite · `assets/` — templates, hooks, and example datasets · `CHANGELOG.md` — release history.

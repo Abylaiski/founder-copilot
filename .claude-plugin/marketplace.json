@@ -8,8 +8,8 @@
     {
       "name": "founder-copilot",
       "source": "./",
-      "description": "Fractional C-Suite OS (v6.1.0): 22 zero-dependency Python stdlib calculators, Honeycomb 2nd Brain knowledge graph (AST capsules + dream), Anti-Slop auditor (RU/EN/Chat/UI), and 5 focused executive workflows.",
-      "version": "6.1.0",
+      "description": "Fractional C-Suite & Engineering OS (v7.2.0): Shallow DAG router, 27 zero-dependency Python stdlib calculators (CFO/CTO/CLO/DD/SLO/security/pricing), 2nd Brain knowledge graph, Anti-Slop linter (RU/EN/Chat/UI), and 7 focused executive workflows.",
+      "version": "7.2.0",
       "license": "MIT"
     }
   ]

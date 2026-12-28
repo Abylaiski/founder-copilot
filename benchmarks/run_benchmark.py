@@ -188,6 +188,49 @@ def bench_core_footprint():
     }
 
 
+def bench_dag_dispatch():
+    import skill_router
+    graph, _ = skill_router.load_routing_graph(os.path.join(ROOT, "references", "routing_graph.json"))
+    cases = [
+        ("postgres migration cloud cost", "cto.architecture"),
+        ("простой на проде sla error budget", "cto.slo"),
+        ("discount margin breakeven pricing", "cfo.pricing"),
+        ("term sheet liquidation preference", "clo.term_sheet"),
+    ]
+    t0 = time.perf_counter()
+    hits = 0
+    for q, expected in cases:
+        res = skill_router.dispatch_query(graph, q, max_leaves=2)
+        if res["selected_leaves"] and res["selected_leaves"][0]["id"] == expected:
+            hits += 1
+    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+    return {
+        "domains": len(graph.get("domains", {})),
+        "leaves": len(graph.get("leaves", [])),
+        "hits": hits,
+        "cases": len(cases),
+        "elapsed_ms": elapsed_ms,
+        "passed": hits == len(cases),
+    }
+
+
+def bench_security_audit():
+    import security_audit
+    t0 = time.perf_counter()
+    res = security_audit.scan_repo(ROOT)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+    c = res["counts"]
+    return {
+        "files_scanned": res["files_scanned"],
+        "critical": c["critical"],
+        "high": c["high"],
+        "medium": c["medium"],
+        "low": c["low"],
+        "elapsed_ms": elapsed_ms,
+        "passed": c["critical"] == 0 and c["high"] == 0,
+    }
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Founder Copilot reproducible benchmark suite")
     ap.add_argument("--json", action="store_true")
@@ -197,6 +240,8 @@ def main(argv=None):
         "2nd_brain": bench_2nd_brain(),
         "cfo_dd_math": bench_cfo_dd_math(),
         "anti_slop": bench_anti_slop(),
+        "dag_dispatch": bench_dag_dispatch(),
+        "security_audit": bench_security_audit(),
         "core_footprint": bench_core_footprint(),
     }
     all_ok = all(v["passed"] for v in results.values())
@@ -208,15 +253,19 @@ def main(argv=None):
         b = results["2nd_brain"]
         m = results["cfo_dd_math"]
         s = results["anti_slop"]
+        d = results["dag_dispatch"]
+        sec = results["security_audit"]
         f = results["core_footprint"]
-        print("Founder Copilot v6.0 Reproducible Benchmark (Real Repo)")
+        print("Founder Copilot v7.2 Reproducible Benchmark (Real Repo)")
         print(f"  1. 2nd Brain ({b['repo_files']} real files, {b['recall_hits']}/{b['queries_tested']} recall, {b['elapsed_ms']}ms) [{'PASS' if b['passed'] else 'FAIL'}]:")
         print(f"     - vs smart grep+top-3 read: {b['grep_top3_tokens']} -> {b['graph_query_tokens']} tokens (-{b['reduction_vs_grep_top3_pct']}%)")
         print(f"     - vs grep+read all matches: {b['grep_all_tokens']} -> {b['graph_query_tokens']} tokens (-{b['reduction_vs_grep_all_pct']}%)")
         print(f"     - vs raw full-repo scan:    {b['raw_scan_tokens']} -> {b['graph_query_tokens']} tokens (-{b['reduction_vs_raw_pct']}%)")
         print(f"  2. CFO/DD Math Accuracy:  IRR={m['irr_computed']} (expected {m['irr_expected']}), {m['red_flags_caught']} red flags caught in {m['elapsed_ms']}ms [{'PASS' if m['passed'] else 'FAIL'}]")
         print(f"  3. Anti-Slop (RU/EN/UI):  {s['correct']}/{s['cases']} ({s['accuracy_pct']}%) in {s['elapsed_ms']}ms [{'PASS' if s['passed'] else 'FAIL'}]")
-        print(f"  4. Core Prompt Footprint: SKILL.md={f['skill_md_lines']} lines (~{f['skill_md_tokens_est']} tok), AGENTS.md={f['agents_md_lines']} lines (~{f['agents_md_tokens_est']} tok) [{'PASS' if f['passed'] else 'FAIL'}]")
+        print(f"  4. DAG Dispatch (RU/EN):  {d['hits']}/{d['cases']} ({d['domains']} domains, {d['leaves']} leaves) in {d['elapsed_ms']}ms [{'PASS' if d['passed'] else 'FAIL'}]")
+        print(f"  5. Security Audit Scan:   {sec['files_scanned']} files, C={sec['critical']} H={sec['high']} M={sec['medium']} L={sec['low']} in {sec['elapsed_ms']}ms [{'PASS' if sec['passed'] else 'FAIL'}]")
+        print(f"  6. Core Prompt Footprint: SKILL.md={f['skill_md_lines']} lines (~{f['skill_md_tokens_est']} tok), AGENTS.md={f['agents_md_lines']} lines (~{f['agents_md_tokens_est']} tok) [{'PASS' if f['passed'] else 'FAIL'}]")
     sys.exit(0 if all_ok else 1)
 
 
