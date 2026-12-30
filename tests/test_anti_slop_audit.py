@@ -196,6 +196,19 @@ class AntiSlopAuditTests(unittest.TestCase):
         self.assertEqual(res_ok["slop_score"], 0)
         self.assertEqual(res_ok["grade"], "CLEAN")
 
+    def test_chat_catches_pronoun_mix_double_address_meta_intro_status_and_repeat_tic(self):
+        bad_chat = (
+            "Коллеги, два коротких вопроса:\n"
+            "@Monti0110 Манат, подскажи как там дела по обновленному файлу и когда вам удобно скинуть пж"
+        )
+        res = asa.audit_text(bad_chat, profile="chat", recent_texts=["скинь пж сюда ссылку"])
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("chat_meta_intro", rules)
+        self.assertIn("chat_double_address", rules)
+        self.assertIn("chat_ai_status_opener", rules)
+        self.assertIn("chat_pronoun_mix", rules)
+        self.assertIn("chat_repeat_tic", rules)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -152,7 +152,7 @@ def sentence_burstiness(md):
     return round(cv, 3), len(lengths)
 
 
-def audit_text(text, profile="human"):
+def audit_text(text, profile="human", recent_texts=None):
     score = 0
     findings = []
 
@@ -311,6 +311,50 @@ def audit_text(text, profile="human"):
                 "points": pts,
                 "detail": f"Inline date reference in chat ({', '.join(date_hits[:3])}).",
             })
+        formal_you = re.findall(r"\b(?:вы|вас|вам|вами|ваш|ваша|ваше|ваши|вашего|вашему)\b", prose_only, re.I)
+        informal_you = re.findall(r"\b(?:ты|тебя|тебе|тобой|твой|твоя|твое|твои|подскажи|скинь|глянь|посмотри)\b", prose_only, re.I)
+        if formal_you and informal_you:
+            score += 12
+            findings.append({
+                "rule": "chat_pronoun_mix",
+                "points": 12,
+                "detail": f"Mixed formal/informal RU address ('{formal_you[0]}' + '{informal_you[0]}').",
+            })
+        if re.search(r"@[A-Za-z0-9_]{3,}\s+[А-ЯЁA-Z][а-яёa-z]{2,}\s*,", prose_only):
+            score += 8
+            findings.append({
+                "rule": "chat_double_address",
+                "points": 8,
+                "detail": "Redundant '@username Name,' double-address in chat.",
+            })
+        if re.search(r"(?:\bколлеги,?\s+(?:два|три|пара|несколько)\s+(?:коротких\s+)?вопрос(?:а|ов)?|\bпара\s+коротких\s+вопрос(?:а|ов)?|\bкороткий\s+вопрос:|\ba\s+couple\s+of\s+quick\s+questions?:|\bquick\s+questions?:)", prose_only, re.I):
+            score += 10
+            findings.append({
+                "rule": "chat_meta_intro",
+                "points": 10,
+                "detail": "AI meta-framing opener ('two quick questions:') in chat.",
+            })
+        if re.search(r"\b(?:как\s+там\s+дела\s+по|как\s+обстоят\s+дела\s+(?:с|по))\b", prose_only, re.I):
+            score += 8
+            findings.append({
+                "rule": "chat_ai_status_opener",
+                "points": 8,
+                "detail": "Stiff AI status-check phrasing ('как там дела по...').",
+            })
+        if recent_texts:
+            tic_pat = re.compile(r"\b(пж|пожалуйста|подскажи|привет|салем|ок|кстати)\b", re.I)
+            cur_tics = {t.lower() for t in tic_pat.findall(prose_only)}
+            recent_blob = " ".join(recent_texts)
+            prev_tics = {t.lower() for t in tic_pat.findall(recent_blob)}
+            repeated = sorted(cur_tics & prev_tics)
+            if repeated:
+                pts = min(14, 7 * len(repeated))
+                score += pts
+                findings.append({
+                    "rule": "chat_repeat_tic",
+                    "points": pts,
+                    "detail": f"Repeated verbal tic across recent messages ({', '.join(repeated)}).",
+                })
 
     score = min(100, score)
     grade = "CLEAN" if score <= 15 else ("WARN" if score <= 35 else "SLOP")
@@ -414,6 +458,7 @@ def main(argv=None):
     p.add_argument("--profile", choices=["human", "chat", "doc"], default="human",
                    help="human: strict keyboard-native check; chat: strict TG/Slack/DM voice & anti-memo check; doc: allows native Word/Excel/PDF typography")
     p.add_argument("--fix", action="store_true", help="Convert non-keyboard Unicode to keyboard-native chars (in-place for --file, stdout/json for --text/--stdin)")
+    p.add_argument("--recent", action="append", default=[], help="Recent outbound chat message(s) to catch repeated verbal tics (repeatable)")
     p.add_argument("--max-slop", type=int, default=20, help="Maximum allowed slop score (exit 1 if exceeded)")
     p.add_argument("--json", action="store_true")
     a = p.parse_args(argv)
@@ -438,7 +483,7 @@ def main(argv=None):
                 fh.write(cleaned)
         content = cleaned
 
-    res = audit_ui(content) if mode == "ui" else audit_text(content, profile=a.profile)
+    res = audit_ui(content) if mode == "ui" else audit_text(content, profile=a.profile, recent_texts=a.recent or None)
     if a.fix and not a.file and mode == "text":
         res["cleaned_text"] = content
     if a.json:
