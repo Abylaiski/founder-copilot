@@ -62,6 +62,9 @@ TEXT_CLICHES = [
     (re.compile(r"\bбесшовн\w+\b", re.I), "RU calque buzzword: 'бесшовный'"),
     (re.compile(r"\b(?:эксперты считают|некоторые аналитики утверждают)\b", re.I), "RU vague attribution"),
     (re.compile(r"\bключевой поворотный момент\b", re.I), "RU puffery: 'ключевой поворотный момент'"),
+    (re.compile(r"\bединый источник правды\b", re.I), "RU corporate AI cliche: 'единый источник правды'"),
+    (re.compile(r"\b(?:образцовый ответ|системный ответ|обоснование оценки|структурированн(?:ый|ое)\s+отч[её]т)\b", re.I), "RU HR/report AI stamp"),
+    (re.compile(r"\b(?:зона|точка)\s+роста\b", re.I), "RU HR/coaching AI cliche: 'зона/точка роста'"),
 ]
 
 BOLD_BULLET_RE = re.compile(r"^\s*[-*]\s+\*\*[^*]{2,80}(?:[:—-]\*\*|\*\*\s*[:—-])")
@@ -217,6 +220,35 @@ def audit_text(text, profile="human", recent_texts=None):
             "rule": "engagement_bait_closer",
             "points": 10,
             "detail": "Formulaic social engagement-bait closer detected.",
+        })
+    if re.search(r"\(1\)\s+\S.{3,120}\(2\)\s+\S.{3,120}\(3\)\s+\S", text, re.S):
+        score += 10
+        findings.append({
+            "rule": "inline_paren_numbering",
+            "points": 10,
+            "detail": "Inline '(1) ... (2) ... (3) ...' LLM numbering inside prose.",
+        })
+    sq_ru_hits = re.findall(r"(?<![A-Za-zА-Яа-яЁё0-9])'[А-Яа-яЁё][^'\n]{1,45}'(?![A-Za-zА-Яа-яЁё0-9])", text)
+    if sq_ru_hits:
+        pts = min(12, 4 * len(sq_ru_hits))
+        score += pts
+        findings.append({
+            "rule": "single_quoted_ru",
+            "points": pts,
+            "detail": f"Single-quoted Russian term(s) ({len(sq_ru_hits)}); use standard quotes or plain prose.",
+        })
+    plain_label_lines = sum(
+        1 for ln in text.splitlines()
+        if re.match(r"^[А-ЯЁA-Z][А-ЯЁа-яёA-Za-z\s/()-]{2,34}:\s+\S", ln.strip())
+        and not ln.strip().startswith(("http://", "https://", "```", "|", "#"))
+        and not re.search(r"^\d{1,2}:\d{2}", ln.strip())
+    )
+    if plain_label_lines >= 5:
+        score += 12
+        findings.append({
+            "rule": "plain_label_paragraph_wall",
+            "points": 12,
+            "detail": f"{plain_label_lines} paragraphs follow rigid 'Label: text' report template.",
         })
 
     # 4. Emoji-prefixed formal lines/bullets

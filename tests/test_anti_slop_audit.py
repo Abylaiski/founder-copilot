@@ -209,6 +209,22 @@ class AntiSlopAuditTests(unittest.TestCase):
         self.assertIn("chat_pronoun_mix", rules)
         self.assertIn("chat_repeat_tic", rules)
 
+    def test_report_catches_hr_cliches_paren_numbering_single_quotes_and_label_wall(self):
+        report_slop = (
+            "Интервьюер: Абылай\n"
+            "Собеседник: Арман\n"
+            "Дата: 02.01.2027\n"
+            "Обоснование оценки: системный ответ про 'единый источник правды'.\n"
+            "Зона роста: нужен процесс (1) бриф (2) ревью (3) запуск."
+        )
+        res = asa.audit_text(report_slop, profile="doc")
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("cliche", rules)
+        self.assertIn("inline_paren_numbering", rules)
+        self.assertIn("single_quoted_ru", rules)
+        self.assertIn("plain_label_paragraph_wall", rules)
+        self.assertGreater(res["slop_score"], 35)
+
 
 if __name__ == "__main__":
     unittest.main()
